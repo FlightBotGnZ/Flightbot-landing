@@ -45,15 +45,15 @@
         "puesto": "🥉",
         "aerolinea": "Aerolíneas Argentinas",
         "escalas": "Directo (AEP ➔ BRC)",
-        "fechas": "19 Ene - 25 Ene 2027",
-        "noches": 6,
-        "precio": "$ 224.980 ARS (US$ 135 aprox)",
+        "fechas": "04 Feb - 11 Feb 2027",
+        "noches": 7,
+        "precio": "$ 174.236 ARS (US$ 105 aprox)",
         "destacado": "Equipaje de mano y bodega incluido",
-        "fecha_ida": "2027-01-19",
-        "fecha_vuelta": "2027-01-25",
+        "fecha_ida": "2027-02-04",
+        "fecha_vuelta": "2027-02-11",
         "actualizado_en_vivo": true,
-        "precio_ars": 224980,
-        "precio_usd": 135
+        "precio_ars": 174236,
+        "precio_usd": 105
       }
     ],
     "hoteles": [
@@ -111,7 +111,7 @@
       "posicion_pct": 8,
       "rango_min": "$ 165.974 ARS",
       "rango_max": "$ 238.679 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (65 lecturas).",
       "texto_pin": "$ 172.129 ARS · mínimo vigente",
       "consejo": "JetSMART directo desde Aeroparque. Al haber purgado a Flybondi por concurso, JetSMART lidera las tarifas más confiables con flota A320neo.",
       "historial_dias": [
@@ -122,14 +122,14 @@
         "Hoy"
       ],
       "historial_valores": [
-        166647,
         173046,
         173046,
+        172129,
         172129,
         172129
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 64,
+      "observaciones_reales": 65,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
@@ -137,31 +137,31 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 81 días · Detectado por Rolli hace 18 hs",
-      "aerolinea": "Clickavia",
+      "subtitulo": "Salida en 16 días · Detectado por Rolli hace 9 hs",
+      "aerolinea": "Kiwi.com",
       "escalas": "Directo (AEP/EZE ➔ BRC)",
-      "fechas": "17 Feb - 21 Feb 2027",
-      "fecha_ida": "2027-02-17",
-      "fecha_vuelta": "2027-02-21",
-      "noches": 4,
-      "dias_para_el_vuelo": 81,
-      "precio": "$ 218.300 ARS",
-      "precio_usd": "US$ 131 aprox",
-      "precio_ars": 218300,
-      "precio_usd_num": 131,
+      "fechas": "14 Dic - 17 Dic 2026",
+      "fecha_ida": "2026-12-14",
+      "fecha_vuelta": "2026-12-17",
+      "noches": 3,
+      "dias_para_el_vuelo": 16,
+      "precio": "$ 274.000 ARS",
+      "precio_usd": "US$ 165 aprox",
+      "precio_ars": 274000,
+      "precio_usd_num": 165,
       "ahorro_porcentaje": "35% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-02-17%20through%202027-02-21&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-02-17/2027-02-21?affilid=flightbot",
-      "fechas_texto": "17 Feb - 21 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:36.761473+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202026-12-14%20through%202026-12-17&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-14/2026-12-17?affilid=flightbot",
+      "fechas_texto": "14 Dic - 17 Dic 2026",
+      "actualizado_at": "2026-11-28T20:09:36.058764+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T23:21:02",
-      "antiguedad_hs": 17.8
+      "found_at": "2026-11-28T10:49:07",
+      "antiguedad_hs": 9.3
     },
     "salidas_reales_cazadas": {
       "iata": "BRC",
       "ciudad": "Bariloche & Región de los Lagos",
-      "actualizado_at": "2026-11-28T17:08:36.761473+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.058764+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -174,24 +174,6 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2027-02-17",
-            "fecha_vuelta": "2027-02-21",
-            "fechas_texto": "17 Feb - 21 Feb 2027",
-            "noches": 4,
-            "dias_restantes": 81,
-            "precio_usd": 131,
-            "precio_ars": 218300,
-            "precio_texto": "$ 218.300 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-02-17%20through%202027-02-21&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-02-17/2027-02-21?affilid=flightbot",
-            "aerolinea_gate": "Clickavia",
-            "found_at": "2026-11-27T23:21:02",
-            "antiguedad_hs": 17.8,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2026-12-14",
             "fecha_vuelta": "2026-12-17",
             "fechas_texto": "14 Dic - 17 Dic 2026",
@@ -204,25 +186,43 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-14/2026-12-17?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T10:49:07",
-            "antiguedad_hs": 6.3,
+            "antiguedad_hs": 9.3,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
+            "fecha_ida": "2027-01-01",
+            "fecha_vuelta": "2027-01-06",
+            "fechas_texto": "01 Ene - 06 Ene 2027",
+            "noches": 5,
+            "dias_restantes": 34,
+            "precio_usd": 189,
+            "precio_ars": 313900,
+            "precio_texto": "$ 313.900 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-06&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-06?affilid=flightbot",
+            "aerolinea_gate": "Aviakassa",
+            "found_at": "2026-11-28T13:03:47",
+            "antiguedad_hs": 7.1,
             "es_real_aviasales": true
           },
           {
             "opcion": 3,
             "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2027-01-01",
-            "fecha_vuelta": "2027-01-10",
-            "fechas_texto": "01 Ene - 10 Ene 2027",
-            "noches": 9,
-            "dias_restantes": 34,
-            "precio_usd": 179,
-            "precio_ars": 297300,
-            "precio_texto": "$ 297.300 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-10&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-10?affilid=flightbot",
-            "aerolinea_gate": "Flightnetwork",
-            "found_at": "2026-11-27T23:23:29",
-            "antiguedad_hs": 17.8,
+            "fecha_ida": "2026-12-07",
+            "fecha_vuelta": "2026-12-10",
+            "fechas_texto": "07 Dic - 10 Dic 2026",
+            "noches": 3,
+            "dias_restantes": 9,
+            "precio_usd": 309,
+            "precio_ars": 512800,
+            "precio_texto": "$ 512.800 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202026-12-07%20through%202026-12-10&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-07/2026-12-10?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T19:13:50",
+            "antiguedad_hs": 0.9,
             "es_real_aviasales": true
           }
         ]
@@ -249,7 +249,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-03-13/2027-03-21?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T06:11:27",
-            "antiguedad_hs": 11.0,
+            "antiguedad_hs": 14.0,
             "es_real_aviasales": true
           }
         ]
@@ -266,24 +266,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2027-02-17",
-              "fecha_vuelta": "2027-02-21",
-              "fechas_texto": "17 Feb - 21 Feb 2027",
-              "noches": 4,
-              "dias_restantes": 81,
-              "precio_usd": 131,
-              "precio_ars": 218300,
-              "precio_texto": "$ 218.300 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-02-17%20through%202027-02-21&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-02-17/2027-02-21?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:21:02",
-              "antiguedad_hs": 17.8,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2026-12-14",
               "fecha_vuelta": "2026-12-17",
               "fechas_texto": "14 Dic - 17 Dic 2026",
@@ -296,25 +278,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-14/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T10:49:07",
-              "antiguedad_hs": 6.3,
+              "antiguedad_hs": 9.3,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2027-01-01",
+              "fecha_vuelta": "2027-01-06",
+              "fechas_texto": "01 Ene - 06 Ene 2027",
+              "noches": 5,
+              "dias_restantes": 34,
+              "precio_usd": 189,
+              "precio_ars": 313900,
+              "precio_texto": "$ 313.900 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-06&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-06?affilid=flightbot",
+              "aerolinea_gate": "Aviakassa",
+              "found_at": "2026-11-28T13:03:47",
+              "antiguedad_hs": 7.1,
               "es_real_aviasales": true
             },
             {
               "opcion": 3,
               "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-01",
-              "fecha_vuelta": "2027-01-10",
-              "fechas_texto": "01 Ene - 10 Ene 2027",
-              "noches": 9,
-              "dias_restantes": 34,
-              "precio_usd": 179,
-              "precio_ars": 297300,
-              "precio_texto": "$ 297.300 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-10&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-10?affilid=flightbot",
-              "aerolinea_gate": "Flightnetwork",
-              "found_at": "2026-11-27T23:23:29",
-              "antiguedad_hs": 17.8,
+              "fecha_ida": "2026-12-07",
+              "fecha_vuelta": "2026-12-10",
+              "fechas_texto": "07 Dic - 10 Dic 2026",
+              "noches": 3,
+              "dias_restantes": 9,
+              "precio_usd": 309,
+              "precio_ars": 512800,
+              "precio_texto": "$ 512.800 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202026-12-07%20through%202026-12-10&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-07/2026-12-10?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:13:50",
+              "antiguedad_hs": 0.9,
               "es_real_aviasales": true
             }
           ]
@@ -342,7 +342,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-03-13/2027-03-21?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T06:11:27",
-            "antiguedad_hs": 11.0,
+            "antiguedad_hs": 14.0,
             "es_real_aviasales": true
           }
         ]
@@ -362,7 +362,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-03-13/2027-03-21?affilid=flightbot",
         "aerolinea_gate": "Kiwi.com",
         "found_at": "2026-11-28T06:11:27",
-        "antiguedad_hs": 11.0,
+        "antiguedad_hs": 14.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -377,24 +377,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2027-02-17",
-              "fecha_vuelta": "2027-02-21",
-              "fechas_texto": "17 Feb - 21 Feb 2027",
-              "noches": 4,
-              "dias_restantes": 81,
-              "precio_usd": 131,
-              "precio_ars": 218300,
-              "precio_texto": "$ 218.300 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-02-17%20through%202027-02-21&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-02-17/2027-02-21?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:21:02",
-              "antiguedad_hs": 17.8,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2026-12-14",
               "fecha_vuelta": "2026-12-17",
               "fechas_texto": "14 Dic - 17 Dic 2026",
@@ -407,25 +389,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-14/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T10:49:07",
-              "antiguedad_hs": 6.3,
+              "antiguedad_hs": 9.3,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2027-01-01",
+              "fecha_vuelta": "2027-01-06",
+              "fechas_texto": "01 Ene - 06 Ene 2027",
+              "noches": 5,
+              "dias_restantes": 34,
+              "precio_usd": 189,
+              "precio_ars": 313900,
+              "precio_texto": "$ 313.900 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-06&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-06?affilid=flightbot",
+              "aerolinea_gate": "Aviakassa",
+              "found_at": "2026-11-28T13:03:47",
+              "antiguedad_hs": 7.1,
               "es_real_aviasales": true
             },
             {
               "opcion": 3,
               "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-01",
-              "fecha_vuelta": "2027-01-10",
-              "fechas_texto": "01 Ene - 10 Ene 2027",
-              "noches": 9,
-              "dias_restantes": 34,
-              "precio_usd": 179,
-              "precio_ars": 297300,
-              "precio_texto": "$ 297.300 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202027-01-01%20through%202027-01-10&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-01-01/2027-01-10?affilid=flightbot",
-              "aerolinea_gate": "Flightnetwork",
-              "found_at": "2026-11-27T23:23:29",
-              "antiguedad_hs": 17.8,
+              "fecha_ida": "2026-12-07",
+              "fecha_vuelta": "2026-12-10",
+              "fechas_texto": "07 Dic - 10 Dic 2026",
+              "noches": 3,
+              "dias_restantes": 9,
+              "precio_usd": 309,
+              "precio_ars": 512800,
+              "precio_texto": "$ 512.800 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BRC%20from%20AEP%20on%202026-12-07%20through%202026-12-10&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2026-12-07/2026-12-10?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:13:50",
+              "antiguedad_hs": 0.9,
               "es_real_aviasales": true
             }
           ]
@@ -452,7 +452,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/brc/2027-03-13/2027-03-21?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T06:11:27",
-              "antiguedad_hs": 11.0,
+              "antiguedad_hs": 14.0,
               "es_real_aviasales": true
             }
           ]
@@ -571,7 +571,7 @@
       "posicion_pct": 63,
       "rango_min": "$ 86.043 ARS",
       "rango_max": "$ 121.528 ARS",
-      "mensaje": "Tarifa habitual frente a la mediana reciente ($ 105.724 ARS).",
+      "mensaje": "Tarifa habitual frente a la mediana reciente ($ 106.525 ARS).",
       "texto_pin": "$ 108.295 ARS · tarifa vigente",
       "consejo": "Vuelo de solo 1h 15m ideal para fin de semana largo o turismo corporativo.",
       "historial_dias": [
@@ -584,38 +584,38 @@
       "historial_valores": [
         99477,
         99477,
-        99477,
         98950,
+        108295,
         108295
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 20 hs",
+      "subtitulo": "Salida en 12 días · Detectado por Rolli hace 3 días",
       "aerolinea": "Kiwi.com",
       "escalas": "Directo (AEP ➔ COR)",
-      "fechas": "05 Ene - 09 Ene 2027",
-      "fecha_ida": "2027-01-05",
-      "fecha_vuelta": "2027-01-09",
-      "noches": 4,
-      "dias_para_el_vuelo": 38,
-      "precio": "$ 97.200 ARS",
-      "precio_usd": "US$ 59 aprox",
-      "precio_ars": 97200,
-      "precio_usd_num": 59,
+      "fechas": "10 Dic - 20 Dic 2026",
+      "fecha_ida": "2026-12-10",
+      "fecha_vuelta": "2026-12-20",
+      "noches": 10,
+      "dias_para_el_vuelo": 12,
+      "precio": "$ 95.600 ARS",
+      "precio_usd": "US$ 58 aprox",
+      "precio_ars": 95600,
+      "precio_usd_num": 58,
       "ahorro_porcentaje": "28% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202027-01-05%20through%202027-01-09&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-01-05/2027-01-09?affilid=flightbot",
-      "fechas_texto": "05 Ene - 09 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:36.951971+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-10%20through%202026-12-20&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-10/2026-12-20?affilid=flightbot",
+      "fechas_texto": "10 Dic - 20 Dic 2026",
+      "actualizado_at": "2026-11-28T20:09:36.255714+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T21:18:32",
-      "antiguedad_hs": 19.8,
+      "found_at": "2026-11-25T23:25:49",
+      "antiguedad_hs": 68.7,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 21,
       "precio_promedio_7d": 109217
@@ -623,7 +623,7 @@
     "salidas_reales_cazadas": {
       "iata": "COR",
       "ciudad": "Córdoba & Sierras",
-      "actualizado_at": "2026-11-28T17:08:36.951971+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.255714+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -636,24 +636,6 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2026-12-08",
-            "fecha_vuelta": "2026-12-13",
-            "fechas_texto": "08 Dic - 13 Dic 2026",
-            "noches": 5,
-            "dias_restantes": 10,
-            "precio_usd": 102,
-            "precio_ars": 168900,
-            "precio_texto": "$ 168.900 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-08%20through%202026-12-13&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-08/2026-12-13?affilid=flightbot",
-            "aerolinea_gate": "Kiwi.com",
-            "found_at": "2026-11-27T23:29:11",
-            "antiguedad_hs": 17.7,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2027-01-05",
             "fecha_vuelta": "2027-01-09",
             "fechas_texto": "05 Ene - 09 Ene 2027",
@@ -666,7 +648,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-01-05/2027-01-09?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-27T21:18:32",
-            "antiguedad_hs": 19.8,
+            "antiguedad_hs": 22.9,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
+            "fecha_ida": "2026-12-10",
+            "fecha_vuelta": "2026-12-20",
+            "fechas_texto": "10 Dic - 20 Dic 2026",
+            "noches": 10,
+            "dias_restantes": 12,
+            "precio_usd": 58,
+            "precio_ars": 95600,
+            "precio_texto": "$ 95.600 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-10%20through%202026-12-20&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-10/2026-12-20?affilid=flightbot",
+            "aerolinea_gate": "Kiwi.com",
+            "found_at": "2026-11-25T23:25:49",
+            "antiguedad_hs": 68.7,
             "es_real_aviasales": true
           },
           {
@@ -684,7 +684,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-02-15/2027-02-20?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-26T01:02:09",
-            "antiguedad_hs": 64.1,
+            "antiguedad_hs": 67.1,
             "es_real_aviasales": true
           }
         ]
@@ -711,7 +711,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-03-19/2027-03-22?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T16:17:00",
-            "antiguedad_hs": 0.9,
+            "antiguedad_hs": 3.9,
             "es_real_aviasales": true
           }
         ]
@@ -728,24 +728,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-13",
-              "fechas_texto": "08 Dic - 13 Dic 2026",
-              "noches": 5,
-              "dias_restantes": 10,
-              "precio_usd": 102,
-              "precio_ars": 168900,
-              "precio_texto": "$ 168.900 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-08%20through%202026-12-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-08/2026-12-13?affilid=flightbot",
-              "aerolinea_gate": "Kiwi.com",
-              "found_at": "2026-11-27T23:29:11",
-              "antiguedad_hs": 17.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-05",
               "fecha_vuelta": "2027-01-09",
               "fechas_texto": "05 Ene - 09 Ene 2027",
@@ -758,7 +740,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-01-05/2027-01-09?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-27T21:18:32",
-              "antiguedad_hs": 19.8,
+              "antiguedad_hs": 22.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-10",
+              "fecha_vuelta": "2026-12-20",
+              "fechas_texto": "10 Dic - 20 Dic 2026",
+              "noches": 10,
+              "dias_restantes": 12,
+              "precio_usd": 58,
+              "precio_ars": 95600,
+              "precio_texto": "$ 95.600 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-10%20through%202026-12-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-10/2026-12-20?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-25T23:25:49",
+              "antiguedad_hs": 68.7,
               "es_real_aviasales": true
             },
             {
@@ -776,7 +776,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-02-15/2027-02-20?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T01:02:09",
-              "antiguedad_hs": 64.1,
+              "antiguedad_hs": 67.1,
               "es_real_aviasales": true
             }
           ]
@@ -804,7 +804,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-03-19/2027-03-22?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T16:17:00",
-            "antiguedad_hs": 0.9,
+            "antiguedad_hs": 3.9,
             "es_real_aviasales": true
           }
         ]
@@ -824,7 +824,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-03-19/2027-03-22?affilid=flightbot",
         "aerolinea_gate": "Clickavia",
         "found_at": "2026-11-28T16:17:00",
-        "antiguedad_hs": 0.9,
+        "antiguedad_hs": 3.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -839,24 +839,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-13",
-              "fechas_texto": "08 Dic - 13 Dic 2026",
-              "noches": 5,
-              "dias_restantes": 10,
-              "precio_usd": 102,
-              "precio_ars": 168900,
-              "precio_texto": "$ 168.900 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-08%20through%202026-12-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-08/2026-12-13?affilid=flightbot",
-              "aerolinea_gate": "Kiwi.com",
-              "found_at": "2026-11-27T23:29:11",
-              "antiguedad_hs": 17.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-05",
               "fecha_vuelta": "2027-01-09",
               "fechas_texto": "05 Ene - 09 Ene 2027",
@@ -869,7 +851,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-01-05/2027-01-09?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-27T21:18:32",
-              "antiguedad_hs": 19.8,
+              "antiguedad_hs": 22.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-10",
+              "fecha_vuelta": "2026-12-20",
+              "fechas_texto": "10 Dic - 20 Dic 2026",
+              "noches": 10,
+              "dias_restantes": 12,
+              "precio_usd": 58,
+              "precio_ars": 95600,
+              "precio_texto": "$ 95.600 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20COR%20from%20AEP%20on%202026-12-10%20through%202026-12-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2026-12-10/2026-12-20?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-25T23:25:49",
+              "antiguedad_hs": 68.7,
               "es_real_aviasales": true
             },
             {
@@ -887,7 +887,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-02-15/2027-02-20?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T01:02:09",
-              "antiguedad_hs": 64.1,
+              "antiguedad_hs": 67.1,
               "es_real_aviasales": true
             }
           ]
@@ -914,7 +914,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cor/2027-03-19/2027-03-22?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T16:17:00",
-              "antiguedad_hs": 0.9,
+              "antiguedad_hs": 3.9,
               "es_real_aviasales": true
             }
           ]
@@ -1033,7 +1033,7 @@
       "posicion_pct": 24,
       "rango_min": "$ 249.562 ARS",
       "rango_max": "$ 285.326 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (52 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (53 lecturas).",
       "texto_pin": "$ 257.989 ARS · mínimo vigente",
       "consejo": "Octubre y noviembre ofrecen clima ideal y pasarelas con menos concurrencia masiva.",
       "historial_dias": [
@@ -1046,19 +1046,19 @@
       "historial_valores": [
         259374,
         259374,
-        259374,
+        257989,
         257989,
         257989
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 52,
+      "observaciones_reales": 53,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 61 días · Detectado por Rolli hace 1 hs",
+      "subtitulo": "Salida en 61 días · Detectado por Rolli hace 4 hs",
       "aerolinea": "Clickavia",
       "escalas": "Directo (AEP ➔ FTE)",
       "fechas": "28 Ene - 05 Feb 2027",
@@ -1074,15 +1074,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-01-28%20through%202027-02-05&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-01-28/2027-02-05?affilid=flightbot",
       "fechas_texto": "28 Ene - 05 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:37.145164+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.458805+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T16:06:04",
-      "antiguedad_hs": 1.0
+      "antiguedad_hs": 4.1
     },
     "salidas_reales_cazadas": {
       "iata": "FTE",
       "ciudad": "El Calafate & Glaciares",
-      "actualizado_at": "2026-11-28T17:08:37.145164+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.458805+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1107,7 +1107,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-01-28/2027-02-05?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T16:06:04",
-            "antiguedad_hs": 1.0,
+            "antiguedad_hs": 4.1,
             "es_real_aviasales": true
           },
           {
@@ -1125,7 +1125,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-02-19/2027-02-22?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T14:47:25",
-            "antiguedad_hs": 2.4,
+            "antiguedad_hs": 5.4,
             "es_real_aviasales": true
           },
           {
@@ -1143,14 +1143,14 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2026-12-08/2026-12-11?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T16:22:08",
-            "antiguedad_hs": 0.8,
+            "antiguedad_hs": 3.8,
             "es_real_aviasales": true
           }
         ]
       },
       "para_planificar": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Abr 2027)",
+        "nombre": "Para planificar (Jun 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "27% OFF",
         "ahorro_pct_num": 27,
@@ -1158,24 +1158,6 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-04-17",
-            "fecha_vuelta": "2027-04-25",
-            "fechas_texto": "17 Abr - 25 Abr 2027",
-            "noches": 8,
-            "dias_restantes": 140,
-            "precio_usd": 155,
-            "precio_ars": 258000,
-            "precio_texto": "$ 258.000 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-27T23:43:14",
-            "antiguedad_hs": 17.4,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-06-26",
             "fecha_vuelta": "2027-07-03",
             "fechas_texto": "26 Jun - 03 Jul 2027",
@@ -1188,7 +1170,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-06-26/2027-07-03?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T12:21:58",
-            "antiguedad_hs": 4.8,
+            "antiguedad_hs": 7.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
+            "fecha_ida": "2027-04-17",
+            "fecha_vuelta": "2027-04-25",
+            "fechas_texto": "17 Abr - 25 Abr 2027",
+            "noches": 8,
+            "dias_restantes": 140,
+            "precio_usd": 155,
+            "precio_ars": 258000,
+            "precio_texto": "$ 258.000 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-27T23:43:14",
+            "antiguedad_hs": 20.4,
             "es_real_aviasales": true
           },
           {
@@ -1206,7 +1206,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-05-14/2027-05-17?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T23:35:47",
-            "antiguedad_hs": 41.5,
+            "antiguedad_hs": 44.6,
             "es_real_aviasales": true
           }
         ]
@@ -1235,7 +1235,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-01-28/2027-02-05?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T16:06:04",
-              "antiguedad_hs": 1.0,
+              "antiguedad_hs": 4.1,
               "es_real_aviasales": true
             },
             {
@@ -1253,7 +1253,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-02-19/2027-02-22?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T14:47:25",
-              "antiguedad_hs": 2.4,
+              "antiguedad_hs": 5.4,
               "es_real_aviasales": true
             },
             {
@@ -1271,7 +1271,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2026-12-08/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:22:08",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.8,
               "es_real_aviasales": true
             }
           ]
@@ -1279,7 +1279,7 @@
       ],
       "early_bird": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Abr 2027)",
+        "nombre": "Para planificar (Jun 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "27% OFF",
         "ahorro_pct_num": 27,
@@ -1287,24 +1287,6 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-04-17",
-            "fecha_vuelta": "2027-04-25",
-            "fechas_texto": "17 Abr - 25 Abr 2027",
-            "noches": 8,
-            "dias_restantes": 140,
-            "precio_usd": 155,
-            "precio_ars": 258000,
-            "precio_texto": "$ 258.000 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-27T23:43:14",
-            "antiguedad_hs": 17.4,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-06-26",
             "fecha_vuelta": "2027-07-03",
             "fechas_texto": "26 Jun - 03 Jul 2027",
@@ -1317,7 +1299,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-06-26/2027-07-03?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T12:21:58",
-            "antiguedad_hs": 4.8,
+            "antiguedad_hs": 7.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
+            "fecha_ida": "2027-04-17",
+            "fecha_vuelta": "2027-04-25",
+            "fechas_texto": "17 Abr - 25 Abr 2027",
+            "noches": 8,
+            "dias_restantes": 140,
+            "precio_usd": 155,
+            "precio_ars": 258000,
+            "precio_texto": "$ 258.000 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-27T23:43:14",
+            "antiguedad_hs": 20.4,
             "es_real_aviasales": true
           },
           {
@@ -1335,7 +1335,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-05-14/2027-05-17?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T23:35:47",
-            "antiguedad_hs": 41.5,
+            "antiguedad_hs": 44.6,
             "es_real_aviasales": true
           }
         ]
@@ -1343,19 +1343,19 @@
       "early_bird_6_meses": {
         "opcion": 1,
         "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-04-17",
-        "fecha_vuelta": "2027-04-25",
-        "fechas_texto": "17 Abr - 25 Abr 2027",
-        "noches": 8,
-        "dias_restantes": 140,
-        "precio_usd": 155,
-        "precio_ars": 258000,
-        "precio_texto": "$ 258.000 ARS",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
+        "fecha_ida": "2027-06-26",
+        "fecha_vuelta": "2027-07-03",
+        "fechas_texto": "26 Jun - 03 Jul 2027",
+        "noches": 7,
+        "dias_restantes": 210,
+        "precio_usd": 188,
+        "precio_ars": 312800,
+        "precio_texto": "$ 312.800 ARS",
+        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-06-26%20through%202027-07-03&hl=es",
+        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-06-26/2027-07-03?affilid=flightbot",
         "aerolinea_gate": "Trip.com",
-        "found_at": "2026-11-27T23:43:14",
-        "antiguedad_hs": 17.4,
+        "found_at": "2026-11-28T12:21:58",
+        "antiguedad_hs": 7.8,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -1382,7 +1382,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-01-28/2027-02-05?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T16:06:04",
-              "antiguedad_hs": 1.0,
+              "antiguedad_hs": 4.1,
               "es_real_aviasales": true
             },
             {
@@ -1400,7 +1400,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-02-19/2027-02-22?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T14:47:25",
-              "antiguedad_hs": 2.4,
+              "antiguedad_hs": 5.4,
               "es_real_aviasales": true
             },
             {
@@ -1418,14 +1418,14 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2026-12-08/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:22:08",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.8,
               "es_real_aviasales": true
             }
           ]
         },
         "planificar_6m": {
           "key": "planificar_6m",
-          "nombre": "Para planificar (Abr 2027)",
+          "nombre": "Para planificar (Jun 2027)",
           "nombre_corto": "+3 Meses",
           "ahorro_porcentaje": "27% OFF",
           "ahorro_pct_num": 27,
@@ -1433,24 +1433,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🗓️ Para planificar",
-              "fecha_ida": "2027-04-17",
-              "fecha_vuelta": "2027-04-25",
-              "fechas_texto": "17 Abr - 25 Abr 2027",
-              "noches": 8,
-              "dias_restantes": 140,
-              "precio_usd": 155,
-              "precio_ars": 258000,
-              "precio_texto": "$ 258.000 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-27T23:43:14",
-              "antiguedad_hs": 17.4,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "🗓️ Opción 2",
               "fecha_ida": "2027-06-26",
               "fecha_vuelta": "2027-07-03",
               "fechas_texto": "26 Jun - 03 Jul 2027",
@@ -1463,7 +1445,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-06-26/2027-07-03?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T12:21:58",
-              "antiguedad_hs": 4.8,
+              "antiguedad_hs": 7.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "🗓️ Opción 2",
+              "fecha_ida": "2027-04-17",
+              "fecha_vuelta": "2027-04-25",
+              "fechas_texto": "17 Abr - 25 Abr 2027",
+              "noches": 8,
+              "dias_restantes": 140,
+              "precio_usd": 155,
+              "precio_ars": 258000,
+              "precio_texto": "$ 258.000 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FTE%20from%20AEP%20on%202027-04-17%20through%202027-04-25&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-04-17/2027-04-25?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-27T23:43:14",
+              "antiguedad_hs": 20.4,
               "es_real_aviasales": true
             },
             {
@@ -1481,7 +1481,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fte/2027-05-14/2027-05-17?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T23:35:47",
-              "antiguedad_hs": 41.5,
+              "antiguedad_hs": 44.6,
               "es_real_aviasales": true
             }
           ]
@@ -1600,7 +1600,7 @@
       "posicion_pct": 92,
       "rango_min": "$ 173.634 ARS",
       "rango_max": "$ 190.682 ARS",
-      "mensaje": "Precio por encima de la mediana histórica ($ 176.252 ARS). Conviene activar alerta.",
+      "mensaje": "Precio por encima de la mediana histórica ($ 176.262 ARS). Conviene activar alerta.",
       "texto_pin": "$ 189.668 ARS · tarifa vigente",
       "consejo": "Combinar vuelo a Jujuy con regreso desde Salta permite recorrer toda la quebrada en auto alquilado sin retroceder.",
       "historial_dias": [
@@ -1613,19 +1613,19 @@
       "historial_valores": [
         190682,
         190682,
-        190682,
+        189668,
         189668,
         189668
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 46 hs",
+      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 2 días",
       "aerolinea": "Trip.com",
       "escalas": "Directo (AEP ➔ JUJ)",
       "fechas": "05 Ene - 12 Ene 2027",
@@ -1641,15 +1641,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20JUJ%20from%20AEP%20on%202027-01-05%20through%202027-01-12&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2027-01-05/2027-01-12?affilid=flightbot",
       "fechas_texto": "05 Ene - 12 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:37.339828+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.709430+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T19:30:16",
-      "antiguedad_hs": 45.6
+      "antiguedad_hs": 48.7
     },
     "salidas_reales_cazadas": {
       "iata": "JUJ",
       "ciudad": "Jujuy & Quebrada de Humahuaca",
-      "actualizado_at": "2026-11-28T17:08:37.339828+00:00",
+      "actualizado_at": "2026-11-28T20:09:36.709430+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1674,7 +1674,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2026-12-06/2026-12-09?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T07:53:14",
-            "antiguedad_hs": 9.3,
+            "antiguedad_hs": 12.3,
             "es_real_aviasales": true
           },
           {
@@ -1692,7 +1692,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2027-01-05/2027-01-12?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T19:30:16",
-            "antiguedad_hs": 45.6,
+            "antiguedad_hs": 48.7,
             "es_real_aviasales": true
           }
         ]
@@ -1729,7 +1729,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2026-12-06/2026-12-09?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T07:53:14",
-              "antiguedad_hs": 9.3,
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
@@ -1747,7 +1747,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T19:30:16",
-              "antiguedad_hs": 45.6,
+              "antiguedad_hs": 48.7,
               "es_real_aviasales": true
             }
           ]
@@ -1786,7 +1786,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2026-12-06/2026-12-09?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T07:53:14",
-              "antiguedad_hs": 9.3,
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
@@ -1804,7 +1804,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/juj/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T19:30:16",
-              "antiguedad_hs": 45.6,
+              "antiguedad_hs": 48.7,
               "es_real_aviasales": true
             }
           ]
@@ -1930,7 +1930,7 @@
       "posicion_pct": 8,
       "rango_min": "$ 122.654 ARS",
       "rango_max": "$ 161.720 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (65 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (66 lecturas).",
       "texto_pin": "$ 122.654 ARS · mínimo vigente",
       "consejo": "Tarifa ideal para escapadas de enoturismo a bodegas de Valle de Uco. Aerolíneas Argentinas y JetSMART compiten fuerte en este corredor.",
       "historial_dias": [
@@ -1943,12 +1943,12 @@
       "historial_valores": [
         123298,
         123298,
-        123298,
+        122654,
         122654,
         122654
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 65,
+      "observaciones_reales": 66,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
@@ -1956,7 +1956,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 11 días · Detectado por Rolli hace 15 hs",
+      "subtitulo": "Salida en 11 días · Detectado por Rolli hace 18 hs",
       "aerolinea": "Kiwi.com",
       "escalas": "Directo (AEP ➔ MDZ)",
       "fechas": "09 Dic - 13 Dic 2026",
@@ -1972,15 +1972,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MDZ%20from%20AEP%20on%202026-12-09%20through%202026-12-13&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-09/2026-12-13?affilid=flightbot",
       "fechas_texto": "09 Dic - 13 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:37.536163+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.054114+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T02:31:04",
-      "antiguedad_hs": 14.6
+      "antiguedad_hs": 17.6
     },
     "salidas_reales_cazadas": {
       "iata": "MDZ",
       "ciudad": "Mendoza & Valle de Uco",
-      "actualizado_at": "2026-11-28T17:08:37.536163+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.054114+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2005,7 +2005,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-09/2026-12-13?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T02:31:04",
-            "antiguedad_hs": 14.6,
+            "antiguedad_hs": 17.6,
             "es_real_aviasales": true
           },
           {
@@ -2023,7 +2023,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-31/2027-01-06?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T13:11:10",
-            "antiguedad_hs": 4.0,
+            "antiguedad_hs": 7.0,
             "es_real_aviasales": true
           },
           {
@@ -2041,7 +2041,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-03/2026-12-10?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-28T11:56:10",
-            "antiguedad_hs": 5.2,
+            "antiguedad_hs": 8.2,
             "es_real_aviasales": true
           }
         ]
@@ -2078,7 +2078,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-09/2026-12-13?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T02:31:04",
-              "antiguedad_hs": 14.6,
+              "antiguedad_hs": 17.6,
               "es_real_aviasales": true
             },
             {
@@ -2096,7 +2096,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-31/2027-01-06?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T13:11:10",
-              "antiguedad_hs": 4.0,
+              "antiguedad_hs": 7.0,
               "es_real_aviasales": true
             },
             {
@@ -2114,7 +2114,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-03/2026-12-10?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-28T11:56:10",
-              "antiguedad_hs": 5.2,
+              "antiguedad_hs": 8.2,
               "es_real_aviasales": true
             }
           ]
@@ -2153,7 +2153,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-09/2026-12-13?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T02:31:04",
-              "antiguedad_hs": 14.6,
+              "antiguedad_hs": 17.6,
               "es_real_aviasales": true
             },
             {
@@ -2171,7 +2171,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-31/2027-01-06?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T13:11:10",
-              "antiguedad_hs": 4.0,
+              "antiguedad_hs": 7.0,
               "es_real_aviasales": true
             },
             {
@@ -2189,7 +2189,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mdz/2026-12-03/2026-12-10?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-28T11:56:10",
-              "antiguedad_hs": 5.2,
+              "antiguedad_hs": 8.2,
               "es_real_aviasales": true
             }
           ]
@@ -2316,7 +2316,7 @@
       "posicion_pct": 14,
       "rango_min": "$ 152.751 ARS",
       "rango_max": "$ 165.682 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (65 lecturas).",
       "texto_pin": "$ 154.610 ARS · mínimo vigente",
       "consejo": "Excelente base para conectar con el circuito de bodegas de San Patricio del Chañar a 45 minutos.",
       "historial_dias": [
@@ -2329,19 +2329,19 @@
       "historial_valores": [
         155429,
         155429,
-        155429,
+        154610,
         154610,
         154610
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 64,
+      "observaciones_reales": 65,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 9 días · Detectado por Rolli hace 21 hs",
+      "subtitulo": "Salida en 9 días · Detectado por Rolli hace 24 hs",
       "aerolinea": "Tickets",
       "escalas": "Directo (AEP ➔ NQN)",
       "fechas": "07 Dic - 14 Dic 2026",
@@ -2357,15 +2357,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NQN%20from%20AEP%20on%202026-12-07%20through%202026-12-14&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-07/2026-12-14?affilid=flightbot",
       "fechas_texto": "07 Dic - 14 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:37.756342+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.368497+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T20:21:56",
-      "antiguedad_hs": 20.8
+      "antiguedad_hs": 23.8
     },
     "salidas_reales_cazadas": {
       "iata": "NQN",
       "ciudad": "Neuquén & Alto Valle",
-      "actualizado_at": "2026-11-28T17:08:37.756342+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.368497+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2390,7 +2390,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-07/2026-12-14?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-27T20:21:56",
-            "antiguedad_hs": 20.8,
+            "antiguedad_hs": 23.8,
             "es_real_aviasales": true
           },
           {
@@ -2408,7 +2408,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-12/2026-12-17?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-25T22:08:40",
-            "antiguedad_hs": 67.0,
+            "antiguedad_hs": 70.0,
             "es_real_aviasales": true
           }
         ]
@@ -2445,7 +2445,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-07/2026-12-14?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-27T20:21:56",
-              "antiguedad_hs": 20.8,
+              "antiguedad_hs": 23.8,
               "es_real_aviasales": true
             },
             {
@@ -2463,7 +2463,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-12/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-25T22:08:40",
-              "antiguedad_hs": 67.0,
+              "antiguedad_hs": 70.0,
               "es_real_aviasales": true
             }
           ]
@@ -2502,7 +2502,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-07/2026-12-14?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-27T20:21:56",
-              "antiguedad_hs": 20.8,
+              "antiguedad_hs": 23.8,
               "es_real_aviasales": true
             },
             {
@@ -2520,7 +2520,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nqn/2026-12-12/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-25T22:08:40",
-              "antiguedad_hs": 67.0,
+              "antiguedad_hs": 70.0,
               "es_real_aviasales": true
             }
           ]
@@ -2646,7 +2646,7 @@
       "posicion_pct": 22,
       "rango_min": "$ 120.358 ARS",
       "rango_max": "$ 156.520 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (65 lecturas).",
       "texto_pin": "$ 128.390 ARS · mínimo vigente",
       "consejo": "Excelente momento para comprar tickets de primavera. Horarios ideales saliendo de mañana temprano desde Aeroparque.",
       "historial_dias": [
@@ -2659,12 +2659,12 @@
       "historial_valores": [
         129073,
         129073,
-        129073,
+        128390,
         128390,
         128390
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 64,
+      "observaciones_reales": 65,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
@@ -2672,31 +2672,31 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 60 días · Detectado por Rolli hace 18 hs",
-      "aerolinea": "Clickavia",
+      "subtitulo": "Salida en 66 días · Detectado por Rolli hace minutos",
+      "aerolinea": "Trip.com",
       "escalas": "Directo (AEP ➔ IGR)",
-      "fechas": "27 Ene - 30 Ene 2027",
-      "fecha_ida": "2027-01-27",
-      "fecha_vuelta": "2027-01-30",
-      "noches": 3,
-      "dias_para_el_vuelo": 60,
-      "precio": "$ 162.900 ARS",
-      "precio_usd": "US$ 98 aprox",
-      "precio_ars": 162900,
-      "precio_usd_num": 98,
+      "fechas": "02 Feb - 04 Feb 2027",
+      "fecha_ida": "2027-02-02",
+      "fecha_vuelta": "2027-02-04",
+      "noches": 2,
+      "dias_para_el_vuelo": 66,
+      "precio": "$ 126.800 ARS",
+      "precio_usd": "US$ 76 aprox",
+      "precio_ars": 126800,
+      "precio_usd_num": 76,
       "ahorro_porcentaje": "32% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-01-27%20through%202027-01-30&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-01-27/2027-01-30?affilid=flightbot",
-      "fechas_texto": "27 Ene - 30 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:38.101376+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-02%20through%202027-02-04&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-02/2027-02-04?affilid=flightbot",
+      "fechas_texto": "02 Feb - 04 Feb 2027",
+      "actualizado_at": "2026-11-28T20:09:37.728475+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T23:27:41",
-      "antiguedad_hs": 17.7
+      "found_at": "2026-11-28T19:39:57",
+      "antiguedad_hs": 0.5
     },
     "salidas_reales_cazadas": {
       "iata": "IGR",
       "ciudad": "Puerto Iguazú & Triple Frontera",
-      "actualizado_at": "2026-11-28T17:08:38.101376+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.728475+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2709,6 +2709,42 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
+            "fecha_ida": "2027-02-02",
+            "fecha_vuelta": "2027-02-04",
+            "fechas_texto": "02 Feb - 04 Feb 2027",
+            "noches": 2,
+            "dias_restantes": 66,
+            "precio_usd": 76,
+            "precio_ars": 126800,
+            "precio_texto": "$ 126.800 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-02%20through%202027-02-04&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-02/2027-02-04?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T19:39:57",
+            "antiguedad_hs": 0.5,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
+            "fecha_ida": "2026-12-23",
+            "fecha_vuelta": "2026-12-26",
+            "fechas_texto": "23 Dic - 26 Dic 2026",
+            "noches": 3,
+            "dias_restantes": 25,
+            "precio_usd": 142,
+            "precio_ars": 235900,
+            "precio_texto": "$ 235.900 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-23%20through%202026-12-26&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-23/2026-12-26?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T17:09:20",
+            "antiguedad_hs": 3.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2027-01-27",
             "fecha_vuelta": "2027-01-30",
             "fechas_texto": "27 Ene - 30 Ene 2027",
@@ -2721,43 +2757,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-01-27/2027-01-30?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-27T23:27:41",
-            "antiguedad_hs": 17.7,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
-            "fecha_ida": "2026-12-12",
-            "fecha_vuelta": "2026-12-14",
-            "fechas_texto": "12 Dic - 14 Dic 2026",
-            "noches": 2,
-            "dias_restantes": 14,
-            "precio_usd": 120,
-            "precio_ars": 200200,
-            "precio_texto": "$ 200.200 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-12%20through%202026-12-14&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-12/2026-12-14?affilid=flightbot",
-            "aerolinea_gate": "Clickavia",
-            "found_at": "2026-11-27T23:42:24",
-            "antiguedad_hs": 17.4,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2027-02-07",
-            "fecha_vuelta": "2027-02-09",
-            "fechas_texto": "07 Feb - 09 Feb 2027",
-            "noches": 2,
-            "dias_restantes": 71,
-            "precio_usd": 168,
-            "precio_ars": 279400,
-            "precio_texto": "$ 279.400 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-07%20through%202027-02-09&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-07/2027-02-09?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-27T23:40:18",
-            "antiguedad_hs": 17.5,
+            "antiguedad_hs": 20.7,
             "es_real_aviasales": true
           }
         ]
@@ -2784,7 +2784,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-04-10/2027-04-13?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-27T23:16:58",
-            "antiguedad_hs": 17.9,
+            "antiguedad_hs": 20.9,
             "es_real_aviasales": true
           }
         ]
@@ -2801,6 +2801,42 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-02-02",
+              "fecha_vuelta": "2027-02-04",
+              "fechas_texto": "02 Feb - 04 Feb 2027",
+              "noches": 2,
+              "dias_restantes": 66,
+              "precio_usd": 76,
+              "precio_ars": 126800,
+              "precio_texto": "$ 126.800 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-02%20through%202027-02-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-02/2027-02-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:39:57",
+              "antiguedad_hs": 0.5,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-23",
+              "fecha_vuelta": "2026-12-26",
+              "fechas_texto": "23 Dic - 26 Dic 2026",
+              "noches": 3,
+              "dias_restantes": 25,
+              "precio_usd": 142,
+              "precio_ars": 235900,
+              "precio_texto": "$ 235.900 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-23%20through%202026-12-26&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-23/2026-12-26?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:09:20",
+              "antiguedad_hs": 3.0,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-27",
               "fecha_vuelta": "2027-01-30",
               "fechas_texto": "27 Ene - 30 Ene 2027",
@@ -2813,43 +2849,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-01-27/2027-01-30?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-27T23:27:41",
-              "antiguedad_hs": 17.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2026-12-12",
-              "fecha_vuelta": "2026-12-14",
-              "fechas_texto": "12 Dic - 14 Dic 2026",
-              "noches": 2,
-              "dias_restantes": 14,
-              "precio_usd": 120,
-              "precio_ars": 200200,
-              "precio_texto": "$ 200.200 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-12%20through%202026-12-14&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-12/2026-12-14?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:42:24",
-              "antiguedad_hs": 17.4,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-02-07",
-              "fecha_vuelta": "2027-02-09",
-              "fechas_texto": "07 Feb - 09 Feb 2027",
-              "noches": 2,
-              "dias_restantes": 71,
-              "precio_usd": 168,
-              "precio_ars": 279400,
-              "precio_texto": "$ 279.400 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-07%20through%202027-02-09&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-07/2027-02-09?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-27T23:40:18",
-              "antiguedad_hs": 17.5,
+              "antiguedad_hs": 20.7,
               "es_real_aviasales": true
             }
           ]
@@ -2877,7 +2877,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-04-10/2027-04-13?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-27T23:16:58",
-            "antiguedad_hs": 17.9,
+            "antiguedad_hs": 20.9,
             "es_real_aviasales": true
           }
         ]
@@ -2897,7 +2897,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-04-10/2027-04-13?affilid=flightbot",
         "aerolinea_gate": "Clickavia",
         "found_at": "2026-11-27T23:16:58",
-        "antiguedad_hs": 17.9,
+        "antiguedad_hs": 20.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -2912,6 +2912,42 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-02-02",
+              "fecha_vuelta": "2027-02-04",
+              "fechas_texto": "02 Feb - 04 Feb 2027",
+              "noches": 2,
+              "dias_restantes": 66,
+              "precio_usd": 76,
+              "precio_ars": 126800,
+              "precio_texto": "$ 126.800 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-02%20through%202027-02-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-02/2027-02-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:39:57",
+              "antiguedad_hs": 0.5,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-23",
+              "fecha_vuelta": "2026-12-26",
+              "fechas_texto": "23 Dic - 26 Dic 2026",
+              "noches": 3,
+              "dias_restantes": 25,
+              "precio_usd": 142,
+              "precio_ars": 235900,
+              "precio_texto": "$ 235.900 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-23%20through%202026-12-26&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-23/2026-12-26?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:09:20",
+              "antiguedad_hs": 3.0,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-27",
               "fecha_vuelta": "2027-01-30",
               "fechas_texto": "27 Ene - 30 Ene 2027",
@@ -2924,43 +2960,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-01-27/2027-01-30?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-27T23:27:41",
-              "antiguedad_hs": 17.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2026-12-12",
-              "fecha_vuelta": "2026-12-14",
-              "fechas_texto": "12 Dic - 14 Dic 2026",
-              "noches": 2,
-              "dias_restantes": 14,
-              "precio_usd": 120,
-              "precio_ars": 200200,
-              "precio_texto": "$ 200.200 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202026-12-12%20through%202026-12-14&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2026-12-12/2026-12-14?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:42:24",
-              "antiguedad_hs": 17.4,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-02-07",
-              "fecha_vuelta": "2027-02-09",
-              "fechas_texto": "07 Feb - 09 Feb 2027",
-              "noches": 2,
-              "dias_restantes": 71,
-              "precio_usd": 168,
-              "precio_ars": 279400,
-              "precio_texto": "$ 279.400 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IGR%20from%20AEP%20on%202027-02-07%20through%202027-02-09&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-02-07/2027-02-09?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-27T23:40:18",
-              "antiguedad_hs": 17.5,
+              "antiguedad_hs": 20.7,
               "es_real_aviasales": true
             }
           ]
@@ -2987,7 +2987,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/igr/2027-04-10/2027-04-13?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-27T23:16:58",
-              "antiguedad_hs": 17.9,
+              "antiguedad_hs": 20.9,
               "es_real_aviasales": true
             }
           ]
@@ -3106,7 +3106,7 @@
       "posicion_pct": 8,
       "rango_min": "$ 196.789 ARS",
       "rango_max": "$ 197.842 ARS",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (5 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (6 lecturas).",
       "texto_pin": "$ 196.789 ARS · mínimo vigente",
       "consejo": "Octubre y noviembre es el pico máximo de avistaje de ballenas con sus crías en el Golfo Nuevo.",
       "historial_dias": [
@@ -3119,12 +3119,12 @@
       "historial_valores": [
         197842,
         197842,
-        197842,
+        196789,
         196789,
         196789
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 5,
+      "observaciones_reales": 6,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
@@ -3155,7 +3155,7 @@
     "salidas_reales_cazadas": {
       "iata": "REL",
       "ciudad": "Puerto Madryn & Península Valdés",
-      "actualizado_at": "2026-11-28T17:08:38.315435+00:00",
+      "actualizado_at": "2026-11-28T20:09:37.915451+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3188,7 +3188,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rel/2027-06-22/2027-06-27?affilid=flightbot",
             "aerolinea_gate": "eSky",
             "found_at": "2026-11-28T02:54:43",
-            "antiguedad_hs": 14.2,
+            "antiguedad_hs": 17.2,
             "es_real_aviasales": true
           }
         ]
@@ -3216,7 +3216,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rel/2027-06-22/2027-06-27?affilid=flightbot",
             "aerolinea_gate": "eSky",
             "found_at": "2026-11-28T02:54:43",
-            "antiguedad_hs": 14.2,
+            "antiguedad_hs": 17.2,
             "es_real_aviasales": true
           }
         ]
@@ -3236,7 +3236,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rel/2027-06-22/2027-06-27?affilid=flightbot",
         "aerolinea_gate": "eSky",
         "found_at": "2026-11-28T02:54:43",
-        "antiguedad_hs": 14.2,
+        "antiguedad_hs": 17.2,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -3271,7 +3271,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rel/2027-06-22/2027-06-27?affilid=flightbot",
               "aerolinea_gate": "eSky",
               "found_at": "2026-11-28T02:54:43",
-              "antiguedad_hs": 14.2,
+              "antiguedad_hs": 17.2,
               "es_real_aviasales": true
             }
           ]
@@ -3390,7 +3390,7 @@
       "posicion_pct": 92,
       "rango_min": "$ 111.527 ARS",
       "rango_max": "$ 142.885 ARS",
-      "mensaje": "Precio por encima de la mediana histórica ($ 135.504 ARS). Conviene activar alerta.",
+      "mensaje": "Precio por encima de la mediana histórica ($ 135.542 ARS). Conviene activar alerta.",
       "texto_pin": "$ 142.124 ARS · tarifa vigente",
       "consejo": "JetSMART ofrece tarifas imbatibles para primavera. Salidas ideales desde Aeroparque.",
       "historial_dias": [
@@ -3403,19 +3403,19 @@
       "historial_valores": [
         142885,
         142885,
-        142885,
+        142124,
         142124,
         142124
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 46 hs",
+      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 2 días",
       "aerolinea": "Kiwi.com",
       "escalas": "Directo (AEP ➔ SLA)",
       "fechas": "05 Ene - 12 Ene 2027",
@@ -3431,15 +3431,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SLA%20from%20AEP%20on%202027-01-05%20through%202027-01-12&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-01-05/2027-01-12?affilid=flightbot",
       "fechas_texto": "05 Ene - 12 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:38.650715+00:00",
+      "actualizado_at": "2026-11-28T20:09:38.252014+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T19:29:17",
-      "antiguedad_hs": 45.7
+      "antiguedad_hs": 48.7
     },
     "salidas_reales_cazadas": {
       "iata": "SLA",
       "ciudad": "Salta & Valles Calchaquíes",
-      "actualizado_at": "2026-11-28T17:08:38.650715+00:00",
+      "actualizado_at": "2026-11-28T20:09:38.252014+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3464,7 +3464,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2026-12-04/2026-12-09?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T07:54:15",
-            "antiguedad_hs": 9.2,
+            "antiguedad_hs": 12.3,
             "es_real_aviasales": true
           },
           {
@@ -3482,7 +3482,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-01-05/2027-01-12?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-26T19:29:17",
-            "antiguedad_hs": 45.7,
+            "antiguedad_hs": 48.7,
             "es_real_aviasales": true
           }
         ]
@@ -3509,7 +3509,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-05-20/2027-05-23?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-27T23:19:42",
-            "antiguedad_hs": 17.8,
+            "antiguedad_hs": 20.8,
             "es_real_aviasales": true
           }
         ]
@@ -3538,7 +3538,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2026-12-04/2026-12-09?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T07:54:15",
-              "antiguedad_hs": 9.2,
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
@@ -3556,7 +3556,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T19:29:17",
-              "antiguedad_hs": 45.7,
+              "antiguedad_hs": 48.7,
               "es_real_aviasales": true
             }
           ]
@@ -3584,7 +3584,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-05-20/2027-05-23?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-27T23:19:42",
-            "antiguedad_hs": 17.8,
+            "antiguedad_hs": 20.8,
             "es_real_aviasales": true
           }
         ]
@@ -3604,7 +3604,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-05-20/2027-05-23?affilid=flightbot",
         "aerolinea_gate": "Clickavia",
         "found_at": "2026-11-27T23:19:42",
-        "antiguedad_hs": 17.8,
+        "antiguedad_hs": 20.8,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -3631,7 +3631,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2026-12-04/2026-12-09?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T07:54:15",
-              "antiguedad_hs": 9.2,
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
@@ -3649,7 +3649,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T19:29:17",
-              "antiguedad_hs": 45.7,
+              "antiguedad_hs": 48.7,
               "es_real_aviasales": true
             }
           ]
@@ -3676,7 +3676,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sla/2027-05-20/2027-05-23?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-27T23:19:42",
-              "antiguedad_hs": 17.8,
+              "antiguedad_hs": 20.8,
               "es_real_aviasales": true
             }
           ]
@@ -3836,15 +3836,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CPC%20from%20AEP%20on%202027-01-23%20through%202027-01-30&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-23/2027-01-30?affilid=flightbot",
       "fechas_texto": "23 Ene - 30 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:38.980209+00:00",
+      "actualizado_at": "2026-11-28T20:09:38.635370+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T10:34:27",
-      "antiguedad_hs": 54.6
+      "antiguedad_hs": 57.6
     },
     "salidas_reales_cazadas": {
       "iata": "CPC",
       "ciudad": "San Martín de los Andes & Chapelco",
-      "actualizado_at": "2026-11-28T17:08:38.980209+00:00",
+      "actualizado_at": "2026-11-28T20:09:38.635370+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3857,6 +3857,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
+            "fecha_ida": "2027-01-04",
+            "fecha_vuelta": "2027-01-08",
+            "fechas_texto": "04 Ene - 08 Ene 2027",
+            "noches": 4,
+            "dias_restantes": 37,
+            "precio_usd": 414,
+            "precio_ars": 688100,
+            "precio_texto": "$ 688.100 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CPC%20from%20AEP%20on%202027-01-04%20through%202027-01-08&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-04/2027-01-08?affilid=flightbot",
+            "aerolinea_gate": "Clickavia",
+            "found_at": "2026-11-28T18:21:15",
+            "antiguedad_hs": 1.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2027-01-17",
             "fecha_vuelta": "2027-01-24",
             "fechas_texto": "17 Ene - 24 Ene 2027",
@@ -3869,12 +3887,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-17/2027-01-24?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T21:05:08",
-            "antiguedad_hs": 20.1,
+            "antiguedad_hs": 23.1,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2027-01-23",
             "fecha_vuelta": "2027-01-30",
             "fechas_texto": "23 Ene - 30 Ene 2027",
@@ -3887,7 +3905,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-23/2027-01-30?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-26T10:34:27",
-            "antiguedad_hs": 54.6,
+            "antiguedad_hs": 57.6,
             "es_real_aviasales": true
           }
         ]
@@ -3912,6 +3930,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-04",
+              "fecha_vuelta": "2027-01-08",
+              "fechas_texto": "04 Ene - 08 Ene 2027",
+              "noches": 4,
+              "dias_restantes": 37,
+              "precio_usd": 414,
+              "precio_ars": 688100,
+              "precio_texto": "$ 688.100 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CPC%20from%20AEP%20on%202027-01-04%20through%202027-01-08&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-04/2027-01-08?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-28T18:21:15",
+              "antiguedad_hs": 1.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-17",
               "fecha_vuelta": "2027-01-24",
               "fechas_texto": "17 Ene - 24 Ene 2027",
@@ -3924,12 +3960,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-17/2027-01-24?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T21:05:08",
-              "antiguedad_hs": 20.1,
+              "antiguedad_hs": 23.1,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-23",
               "fecha_vuelta": "2027-01-30",
               "fechas_texto": "23 Ene - 30 Ene 2027",
@@ -3942,7 +3978,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-23/2027-01-30?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T10:34:27",
-              "antiguedad_hs": 54.6,
+              "antiguedad_hs": 57.6,
               "es_real_aviasales": true
             }
           ]
@@ -3969,6 +4005,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-04",
+              "fecha_vuelta": "2027-01-08",
+              "fechas_texto": "04 Ene - 08 Ene 2027",
+              "noches": 4,
+              "dias_restantes": 37,
+              "precio_usd": 414,
+              "precio_ars": 688100,
+              "precio_texto": "$ 688.100 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CPC%20from%20AEP%20on%202027-01-04%20through%202027-01-08&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-04/2027-01-08?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-28T18:21:15",
+              "antiguedad_hs": 1.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-17",
               "fecha_vuelta": "2027-01-24",
               "fechas_texto": "17 Ene - 24 Ene 2027",
@@ -3981,12 +4035,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-17/2027-01-24?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T21:05:08",
-              "antiguedad_hs": 20.1,
+              "antiguedad_hs": 23.1,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-23",
               "fecha_vuelta": "2027-01-30",
               "fechas_texto": "23 Ene - 30 Ene 2027",
@@ -3999,7 +4053,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpc/2027-01-23/2027-01-30?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-26T10:34:27",
-              "antiguedad_hs": 54.6,
+              "antiguedad_hs": 57.6,
               "es_real_aviasales": true
             }
           ]
@@ -4126,7 +4180,7 @@
       "posicion_pct": 54,
       "rango_min": "$ 231.346 ARS",
       "rango_max": "$ 257.287 ARS",
-      "mensaje": "Precio por encima de la mediana histórica ($ 242.729 ARS). Conviene activar alerta.",
+      "mensaje": "Precio por encima de la mediana histórica ($ 242.732 ARS). Conviene activar alerta.",
       "texto_pin": "$ 245.445 ARS · tarifa vigente",
       "consejo": "Para Ushuaia esta tarifa en vuelo directo representa un ahorro de más del 30% respecto al promedio habitual.",
       "historial_dias": [
@@ -4139,43 +4193,43 @@
       "historial_valores": [
         246752,
         246752,
-        246752,
+        245445,
         245445,
         245445
       ],
       "historial_formato": "$ ",
-      "observaciones_reales": 65,
+      "observaciones_reales": 66,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ar",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 55 días · Detectado por Rolli hace 18 hs",
-      "aerolinea": "Aviakassa",
+      "subtitulo": "Salida en 59 días · Detectado por Rolli hace 4 hs",
+      "aerolinea": "Clickavia",
       "escalas": "Directo (AEP ➔ USH)",
-      "fechas": "22 Ene - 28 Ene 2027",
-      "fecha_ida": "2027-01-22",
-      "fecha_vuelta": "2027-01-28",
-      "noches": 6,
-      "dias_para_el_vuelo": 55,
-      "precio": "$ 297.500 ARS",
-      "precio_usd": "US$ 179 aprox",
-      "precio_ars": 297500,
-      "precio_usd_num": 179,
+      "fechas": "26 Ene - 30 Ene 2027",
+      "fecha_ida": "2027-01-26",
+      "fecha_vuelta": "2027-01-30",
+      "noches": 4,
+      "dias_para_el_vuelo": 59,
+      "precio": "$ 403.700 ARS",
+      "precio_usd": "US$ 243 aprox",
+      "precio_ars": 403700,
+      "precio_usd_num": 243,
       "ahorro_porcentaje": "30% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-22%20through%202027-01-28&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-22/2027-01-28?affilid=flightbot",
-      "fechas_texto": "22 Ene - 28 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:39.327300+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-26%20through%202027-01-30&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-26/2027-01-30?affilid=flightbot",
+      "fechas_texto": "26 Ene - 30 Ene 2027",
+      "actualizado_at": "2026-11-28T20:09:39.057862+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T23:36:17",
-      "antiguedad_hs": 17.5
+      "found_at": "2026-11-28T16:32:42",
+      "antiguedad_hs": 3.6
     },
     "salidas_reales_cazadas": {
       "iata": "USH",
       "ciudad": "Ushuaia & Tierra del Fuego",
-      "actualizado_at": "2026-11-28T17:08:39.327300+00:00",
+      "actualizado_at": "2026-11-28T20:09:39.057862+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4188,19 +4242,19 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2027-01-22",
-            "fecha_vuelta": "2027-01-28",
-            "fechas_texto": "22 Ene - 28 Ene 2027",
-            "noches": 6,
-            "dias_restantes": 55,
-            "precio_usd": 179,
-            "precio_ars": 297500,
-            "precio_texto": "$ 297.500 ARS",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-22%20through%202027-01-28&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-22/2027-01-28?affilid=flightbot",
-            "aerolinea_gate": "Aviakassa",
-            "found_at": "2026-11-27T23:36:17",
-            "antiguedad_hs": 17.5,
+            "fecha_ida": "2027-01-26",
+            "fecha_vuelta": "2027-01-30",
+            "fechas_texto": "26 Ene - 30 Ene 2027",
+            "noches": 4,
+            "dias_restantes": 59,
+            "precio_usd": 243,
+            "precio_ars": 403700,
+            "precio_texto": "$ 403.700 ARS",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-26%20through%202027-01-30&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-26/2027-01-30?affilid=flightbot",
+            "aerolinea_gate": "Clickavia",
+            "found_at": "2026-11-28T16:32:42",
+            "antiguedad_hs": 3.6,
             "es_real_aviasales": true
           },
           {
@@ -4218,7 +4272,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-02-05/2027-02-13?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T15:16:08",
-            "antiguedad_hs": 1.9,
+            "antiguedad_hs": 4.9,
             "es_real_aviasales": true
           },
           {
@@ -4236,7 +4290,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2026-12-05/2026-12-12?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T07:12:47",
-            "antiguedad_hs": 9.9,
+            "antiguedad_hs": 12.9,
             "es_real_aviasales": true
           }
         ]
@@ -4263,7 +4317,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-05/2027-03-11?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T03:24:38",
-            "antiguedad_hs": 13.7,
+            "antiguedad_hs": 16.8,
             "es_real_aviasales": true
           },
           {
@@ -4281,7 +4335,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-04-06/2027-04-10?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T23:33:02",
-            "antiguedad_hs": 17.6,
+            "antiguedad_hs": 20.6,
             "es_real_aviasales": true
           },
           {
@@ -4299,7 +4353,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-22/2027-03-30?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T08:22:48",
-            "antiguedad_hs": 32.8,
+            "antiguedad_hs": 35.8,
             "es_real_aviasales": true
           }
         ]
@@ -4316,19 +4370,19 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2027-01-22",
-              "fecha_vuelta": "2027-01-28",
-              "fechas_texto": "22 Ene - 28 Ene 2027",
-              "noches": 6,
-              "dias_restantes": 55,
-              "precio_usd": 179,
-              "precio_ars": 297500,
-              "precio_texto": "$ 297.500 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-22%20through%202027-01-28&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-22/2027-01-28?affilid=flightbot",
-              "aerolinea_gate": "Aviakassa",
-              "found_at": "2026-11-27T23:36:17",
-              "antiguedad_hs": 17.5,
+              "fecha_ida": "2027-01-26",
+              "fecha_vuelta": "2027-01-30",
+              "fechas_texto": "26 Ene - 30 Ene 2027",
+              "noches": 4,
+              "dias_restantes": 59,
+              "precio_usd": 243,
+              "precio_ars": 403700,
+              "precio_texto": "$ 403.700 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-26%20through%202027-01-30&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-26/2027-01-30?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-28T16:32:42",
+              "antiguedad_hs": 3.6,
               "es_real_aviasales": true
             },
             {
@@ -4346,7 +4400,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-02-05/2027-02-13?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T15:16:08",
-              "antiguedad_hs": 1.9,
+              "antiguedad_hs": 4.9,
               "es_real_aviasales": true
             },
             {
@@ -4364,7 +4418,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2026-12-05/2026-12-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T07:12:47",
-              "antiguedad_hs": 9.9,
+              "antiguedad_hs": 12.9,
               "es_real_aviasales": true
             }
           ]
@@ -4392,7 +4446,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-05/2027-03-11?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T03:24:38",
-            "antiguedad_hs": 13.7,
+            "antiguedad_hs": 16.8,
             "es_real_aviasales": true
           },
           {
@@ -4410,7 +4464,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-04-06/2027-04-10?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T23:33:02",
-            "antiguedad_hs": 17.6,
+            "antiguedad_hs": 20.6,
             "es_real_aviasales": true
           },
           {
@@ -4428,7 +4482,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-22/2027-03-30?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T08:22:48",
-            "antiguedad_hs": 32.8,
+            "antiguedad_hs": 35.8,
             "es_real_aviasales": true
           }
         ]
@@ -4448,7 +4502,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-05/2027-03-11?affilid=flightbot",
         "aerolinea_gate": "Kiwi.com",
         "found_at": "2026-11-28T03:24:38",
-        "antiguedad_hs": 13.7,
+        "antiguedad_hs": 16.8,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -4463,19 +4517,19 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2027-01-22",
-              "fecha_vuelta": "2027-01-28",
-              "fechas_texto": "22 Ene - 28 Ene 2027",
-              "noches": 6,
-              "dias_restantes": 55,
-              "precio_usd": 179,
-              "precio_ars": 297500,
-              "precio_texto": "$ 297.500 ARS",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-22%20through%202027-01-28&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-22/2027-01-28?affilid=flightbot",
-              "aerolinea_gate": "Aviakassa",
-              "found_at": "2026-11-27T23:36:17",
-              "antiguedad_hs": 17.5,
+              "fecha_ida": "2027-01-26",
+              "fecha_vuelta": "2027-01-30",
+              "fechas_texto": "26 Ene - 30 Ene 2027",
+              "noches": 4,
+              "dias_restantes": 59,
+              "precio_usd": 243,
+              "precio_ars": 403700,
+              "precio_texto": "$ 403.700 ARS",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20USH%20from%20AEP%20on%202027-01-26%20through%202027-01-30&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-01-26/2027-01-30?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-28T16:32:42",
+              "antiguedad_hs": 3.6,
               "es_real_aviasales": true
             },
             {
@@ -4493,7 +4547,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-02-05/2027-02-13?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T15:16:08",
-              "antiguedad_hs": 1.9,
+              "antiguedad_hs": 4.9,
               "es_real_aviasales": true
             },
             {
@@ -4511,7 +4565,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2026-12-05/2026-12-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T07:12:47",
-              "antiguedad_hs": 9.9,
+              "antiguedad_hs": 12.9,
               "es_real_aviasales": true
             }
           ]
@@ -4538,7 +4592,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-05/2027-03-11?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T03:24:38",
-              "antiguedad_hs": 13.7,
+              "antiguedad_hs": 16.8,
               "es_real_aviasales": true
             },
             {
@@ -4556,7 +4610,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-04-06/2027-04-10?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T23:33:02",
-              "antiguedad_hs": 17.6,
+              "antiguedad_hs": 20.6,
               "es_real_aviasales": true
             },
             {
@@ -4574,7 +4628,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ush/2027-03-22/2027-03-30?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T08:22:48",
-              "antiguedad_hs": 32.8,
+              "antiguedad_hs": 35.8,
               "es_real_aviasales": true
             }
           ]
@@ -4629,13 +4683,13 @@
         "escalas": "Directo (AEP ➔ FLN)",
         "fechas": "09 Mar - 20 Mar 2027",
         "noches": 11,
-        "precio": "US$ 176 (aprox. $ 292.494 ARS)",
+        "precio": "US$ 229 (aprox. $ 380.575 ARS)",
         "destacado": "Equipaje y atención directa",
         "fecha_ida": "2027-03-09",
         "fecha_vuelta": "2027-03-20",
         "actualizado_en_vivo": true,
-        "precio_ars": 292494,
-        "precio_usd": 176
+        "precio_ars": 380575,
+        "precio_usd": 229
       }
     ],
     "hoteles": [
@@ -4693,7 +4747,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 173",
       "rango_max": "US$ 299",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (60 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
       "texto_pin": "US$ 173 · mínimo vigente",
       "consejo": "Vuelo directo con JetSMART por menos de US$ 250 ida y vuelta es ideal para anticipar compras de verano.",
       "historial_dias": [
@@ -4706,46 +4760,46 @@
       "historial_valores": [
         174,
         174,
-        174,
+        173,
         173,
         173
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 60,
+      "observaciones_reales": 61,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 10 días · Detectado por Rolli hace 18 hs",
+      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 32 hs",
       "aerolinea": "Trip.com",
       "escalas": "Directo (EZE ➔ Brasil)",
-      "fechas": "08 Dic - 19 Dic 2026",
-      "fecha_ida": "2026-12-08",
-      "fecha_vuelta": "2026-12-19",
-      "noches": 11,
-      "dias_para_el_vuelo": 10,
-      "precio": "US$ 224",
-      "precio_usd": "aprox. $ 372.300 ARS",
-      "precio_ars": 372300,
-      "precio_usd_num": 224,
+      "fechas": "06 Ene - 13 Ene 2027",
+      "fecha_ida": "2027-01-06",
+      "fecha_vuelta": "2027-01-13",
+      "noches": 7,
+      "dias_para_el_vuelo": 39,
+      "precio": "US$ 188",
+      "precio_usd": "aprox. $ 312.400 ARS",
+      "precio_ars": 312400,
+      "precio_usd_num": 188,
       "ahorro_porcentaje": "24% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
-      "fechas_texto": "08 Dic - 19 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:39.707888+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-06/2027-01-13?affilid=flightbot",
+      "fechas_texto": "06 Ene - 13 Ene 2027",
+      "actualizado_at": "2026-11-28T20:09:39.411240+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T23:21:52",
-      "antiguedad_hs": 17.8,
+      "found_at": "2026-11-27T12:39:31",
+      "antiguedad_hs": 31.5,
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 34,
-      "precio_promedio_7d": 261
+      "descuento_pct": 33,
+      "precio_promedio_7d": 259
     },
     "salidas_reales_cazadas": {
       "iata": "FLN",
       "ciudad": "Florianópolis & Ilha da Magia",
-      "actualizado_at": "2026-11-28T17:08:39.707888+00:00",
+      "actualizado_at": "2026-11-28T20:09:39.411240+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4758,42 +4812,6 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2026-12-08",
-            "fecha_vuelta": "2026-12-19",
-            "fechas_texto": "08 Dic - 19 Dic 2026",
-            "noches": 11,
-            "dias_restantes": 10,
-            "precio_usd": 224,
-            "precio_ars": 372300,
-            "precio_texto": "US$ 224",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-27T23:21:52",
-            "antiguedad_hs": 17.8,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
-            "fecha_ida": "2027-01-04",
-            "fecha_vuelta": "2027-01-10",
-            "fechas_texto": "04 Ene - 10 Ene 2027",
-            "noches": 6,
-            "dias_restantes": 37,
-            "precio_usd": 308,
-            "precio_ars": 511900,
-            "precio_texto": "US$ 308",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-04%20through%202027-01-10&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-04/2027-01-10?affilid=flightbot",
-            "aerolinea_gate": "Clickavia",
-            "found_at": "2026-11-27T23:41:36",
-            "antiguedad_hs": 17.5,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2027-02-01",
             "fecha_vuelta": "2027-02-10",
             "fechas_texto": "01 Feb - 10 Feb 2027",
@@ -4806,7 +4824,43 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-02-01/2027-02-10?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-28T14:04:56",
-            "antiguedad_hs": 3.1,
+            "antiguedad_hs": 6.1,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
+            "fecha_ida": "2026-12-08",
+            "fecha_vuelta": "2026-12-19",
+            "fechas_texto": "08 Dic - 19 Dic 2026",
+            "noches": 11,
+            "dias_restantes": 10,
+            "precio_usd": 224,
+            "precio_ars": 372300,
+            "precio_texto": "US$ 224",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-27T23:21:52",
+            "antiguedad_hs": 20.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
+            "fecha_ida": "2027-01-06",
+            "fecha_vuelta": "2027-01-13",
+            "fechas_texto": "06 Ene - 13 Ene 2027",
+            "noches": 7,
+            "dias_restantes": 39,
+            "precio_usd": 188,
+            "precio_ars": 312400,
+            "precio_texto": "US$ 188",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-06/2027-01-13?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-27T12:39:31",
+            "antiguedad_hs": 31.5,
             "es_real_aviasales": true
           }
         ]
@@ -4821,19 +4875,19 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-03-10",
+            "fecha_ida": "2027-03-09",
             "fecha_vuelta": "2027-03-20",
-            "fechas_texto": "10 Mar - 20 Mar 2027",
-            "noches": 10,
-            "dias_restantes": 102,
-            "precio_usd": 173,
-            "precio_ars": 287500,
-            "precio_texto": "US$ 173",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-10%20through%202027-03-20&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-10/2027-03-20?affilid=flightbot",
+            "fechas_texto": "09 Mar - 20 Mar 2027",
+            "noches": 11,
+            "dias_restantes": 101,
+            "precio_usd": 229,
+            "precio_ars": 380600,
+            "precio_texto": "US$ 229",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-09%20through%202027-03-20&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-09/2027-03-20?affilid=flightbot",
             "aerolinea_gate": "Farera",
-            "found_at": "2026-11-27T23:33:17",
-            "antiguedad_hs": 17.6,
+            "found_at": "2026-11-28T19:53:51",
+            "antiguedad_hs": 0.3,
             "es_real_aviasales": true
           }
         ]
@@ -4850,42 +4904,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-19",
-              "fechas_texto": "08 Dic - 19 Dic 2026",
-              "noches": 11,
-              "dias_restantes": 10,
-              "precio_usd": 224,
-              "precio_ars": 372300,
-              "precio_texto": "US$ 224",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-27T23:21:52",
-              "antiguedad_hs": 17.8,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2027-01-04",
-              "fecha_vuelta": "2027-01-10",
-              "fechas_texto": "04 Ene - 10 Ene 2027",
-              "noches": 6,
-              "dias_restantes": 37,
-              "precio_usd": 308,
-              "precio_ars": 511900,
-              "precio_texto": "US$ 308",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-04%20through%202027-01-10&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-04/2027-01-10?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:41:36",
-              "antiguedad_hs": 17.5,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-02-01",
               "fecha_vuelta": "2027-02-10",
               "fechas_texto": "01 Feb - 10 Feb 2027",
@@ -4898,7 +4916,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-02-01/2027-02-10?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-28T14:04:56",
-              "antiguedad_hs": 3.1,
+              "antiguedad_hs": 6.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-08",
+              "fecha_vuelta": "2026-12-19",
+              "fechas_texto": "08 Dic - 19 Dic 2026",
+              "noches": 11,
+              "dias_restantes": 10,
+              "precio_usd": 224,
+              "precio_ars": 372300,
+              "precio_texto": "US$ 224",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-27T23:21:52",
+              "antiguedad_hs": 20.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
+              "fecha_ida": "2027-01-06",
+              "fecha_vuelta": "2027-01-13",
+              "fechas_texto": "06 Ene - 13 Ene 2027",
+              "noches": 7,
+              "dias_restantes": 39,
+              "precio_usd": 188,
+              "precio_ars": 312400,
+              "precio_texto": "US$ 188",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-06/2027-01-13?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-27T12:39:31",
+              "antiguedad_hs": 31.5,
               "es_real_aviasales": true
             }
           ]
@@ -4914,19 +4968,19 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-03-10",
+            "fecha_ida": "2027-03-09",
             "fecha_vuelta": "2027-03-20",
-            "fechas_texto": "10 Mar - 20 Mar 2027",
-            "noches": 10,
-            "dias_restantes": 102,
-            "precio_usd": 173,
-            "precio_ars": 287500,
-            "precio_texto": "US$ 173",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-10%20through%202027-03-20&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-10/2027-03-20?affilid=flightbot",
+            "fechas_texto": "09 Mar - 20 Mar 2027",
+            "noches": 11,
+            "dias_restantes": 101,
+            "precio_usd": 229,
+            "precio_ars": 380600,
+            "precio_texto": "US$ 229",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-09%20through%202027-03-20&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-09/2027-03-20?affilid=flightbot",
             "aerolinea_gate": "Farera",
-            "found_at": "2026-11-27T23:33:17",
-            "antiguedad_hs": 17.6,
+            "found_at": "2026-11-28T19:53:51",
+            "antiguedad_hs": 0.3,
             "es_real_aviasales": true
           }
         ]
@@ -4934,19 +4988,19 @@
       "early_bird_6_meses": {
         "opcion": 1,
         "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-03-10",
+        "fecha_ida": "2027-03-09",
         "fecha_vuelta": "2027-03-20",
-        "fechas_texto": "10 Mar - 20 Mar 2027",
-        "noches": 10,
-        "dias_restantes": 102,
-        "precio_usd": 173,
-        "precio_ars": 287500,
-        "precio_texto": "US$ 173",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-10%20through%202027-03-20&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-10/2027-03-20?affilid=flightbot",
+        "fechas_texto": "09 Mar - 20 Mar 2027",
+        "noches": 11,
+        "dias_restantes": 101,
+        "precio_usd": 229,
+        "precio_ars": 380600,
+        "precio_texto": "US$ 229",
+        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-09%20through%202027-03-20&hl=es",
+        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-09/2027-03-20?affilid=flightbot",
         "aerolinea_gate": "Farera",
-        "found_at": "2026-11-27T23:33:17",
-        "antiguedad_hs": 17.6,
+        "found_at": "2026-11-28T19:53:51",
+        "antiguedad_hs": 0.3,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -4961,42 +5015,6 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-19",
-              "fechas_texto": "08 Dic - 19 Dic 2026",
-              "noches": 11,
-              "dias_restantes": 10,
-              "precio_usd": 224,
-              "precio_ars": 372300,
-              "precio_texto": "US$ 224",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-27T23:21:52",
-              "antiguedad_hs": 17.8,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2027-01-04",
-              "fecha_vuelta": "2027-01-10",
-              "fechas_texto": "04 Ene - 10 Ene 2027",
-              "noches": 6,
-              "dias_restantes": 37,
-              "precio_usd": 308,
-              "precio_ars": 511900,
-              "precio_texto": "US$ 308",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-04%20through%202027-01-10&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-04/2027-01-10?affilid=flightbot",
-              "aerolinea_gate": "Clickavia",
-              "found_at": "2026-11-27T23:41:36",
-              "antiguedad_hs": 17.5,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-02-01",
               "fecha_vuelta": "2027-02-10",
               "fechas_texto": "01 Feb - 10 Feb 2027",
@@ -5009,7 +5027,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-02-01/2027-02-10?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-28T14:04:56",
-              "antiguedad_hs": 3.1,
+              "antiguedad_hs": 6.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2026-12-08",
+              "fecha_vuelta": "2026-12-19",
+              "fechas_texto": "08 Dic - 19 Dic 2026",
+              "noches": 11,
+              "dias_restantes": 10,
+              "precio_usd": 224,
+              "precio_ars": 372300,
+              "precio_texto": "US$ 224",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202026-12-08%20through%202026-12-19&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2026-12-08/2026-12-19?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-27T23:21:52",
+              "antiguedad_hs": 20.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
+              "fecha_ida": "2027-01-06",
+              "fecha_vuelta": "2027-01-13",
+              "fechas_texto": "06 Ene - 13 Ene 2027",
+              "noches": 7,
+              "dias_restantes": 39,
+              "precio_usd": 188,
+              "precio_ars": 312400,
+              "precio_texto": "US$ 188",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-01-06/2027-01-13?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-27T12:39:31",
+              "antiguedad_hs": 31.5,
               "es_real_aviasales": true
             }
           ]
@@ -5024,19 +5078,19 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🗓️ Para planificar",
-              "fecha_ida": "2027-03-10",
+              "fecha_ida": "2027-03-09",
               "fecha_vuelta": "2027-03-20",
-              "fechas_texto": "10 Mar - 20 Mar 2027",
-              "noches": 10,
-              "dias_restantes": 102,
-              "precio_usd": 173,
-              "precio_ars": 287500,
-              "precio_texto": "US$ 173",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-10%20through%202027-03-20&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-10/2027-03-20?affilid=flightbot",
+              "fechas_texto": "09 Mar - 20 Mar 2027",
+              "noches": 11,
+              "dias_restantes": 101,
+              "precio_usd": 229,
+              "precio_ars": 380600,
+              "precio_texto": "US$ 229",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FLN%20from%20EZE%20on%202027-03-09%20through%202027-03-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fln/2027-03-09/2027-03-20?affilid=flightbot",
               "aerolinea_gate": "Farera",
-              "found_at": "2026-11-27T23:33:17",
-              "antiguedad_hs": 17.6,
+              "found_at": "2026-11-28T19:53:51",
+              "antiguedad_hs": 0.3,
               "es_real_aviasales": true
             }
           ]
@@ -5155,7 +5209,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 438",
       "rango_max": "US$ 491",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (16 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (17 lecturas).",
       "texto_pin": "US$ 438 · mínimo vigente",
       "consejo": "Para visitar las piscinas naturales de Maragogi se recomienda viajar con tabla de mareas en luna nueva o llena.",
       "historial_dias": [
@@ -5166,21 +5220,21 @@
         "Hoy"
       ],
       "historial_valores": [
-        491,
         440,
         440,
+        438,
         438,
         438
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 16,
+      "observaciones_reales": 17,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 46 hs",
+      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 2 días",
       "aerolinea": "Tickets",
       "escalas": "Directo (EZE ➔ Brasil)",
       "fechas": "06 Ene - 13 Ene 2027",
@@ -5196,15 +5250,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MCZ%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-06/2027-01-13?affilid=flightbot",
       "fechas_texto": "06 Ene - 13 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:39.898347+00:00",
+      "actualizado_at": "2026-11-28T20:09:39.620528+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T19:22:46",
-      "antiguedad_hs": 45.8
+      "antiguedad_hs": 48.8
     },
     "salidas_reales_cazadas": {
       "iata": "MCZ",
       "ciudad": "Maceió & Maragogi (Caribe Brasileño)",
-      "actualizado_at": "2026-11-28T17:08:39.898347+00:00",
+      "actualizado_at": "2026-11-28T20:09:39.620528+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5229,7 +5283,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2026-12-19/2026-12-28?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T16:18:16",
-            "antiguedad_hs": 0.8,
+            "antiguedad_hs": 3.9,
             "es_real_aviasales": true
           },
           {
@@ -5247,7 +5301,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-06/2027-01-13?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T19:22:46",
-            "antiguedad_hs": 45.8,
+            "antiguedad_hs": 48.8,
             "es_real_aviasales": true
           },
           {
@@ -5265,7 +5319,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-30/2027-02-16?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T00:07:50",
-            "antiguedad_hs": 65.0,
+            "antiguedad_hs": 68.0,
             "es_real_aviasales": true
           }
         ]
@@ -5292,7 +5346,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-13/2027-03-21?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-28T06:09:28",
-            "antiguedad_hs": 11.0,
+            "antiguedad_hs": 14.0,
             "es_real_aviasales": true
           },
           {
@@ -5310,7 +5364,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-23/2027-04-05?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-28T06:02:02",
-            "antiguedad_hs": 11.1,
+            "antiguedad_hs": 14.1,
             "es_real_aviasales": true
           }
         ]
@@ -5339,7 +5393,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2026-12-19/2026-12-28?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T16:18:16",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.9,
               "es_real_aviasales": true
             },
             {
@@ -5357,7 +5411,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-06/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T19:22:46",
-              "antiguedad_hs": 45.8,
+              "antiguedad_hs": 48.8,
               "es_real_aviasales": true
             },
             {
@@ -5375,7 +5429,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-30/2027-02-16?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T00:07:50",
-              "antiguedad_hs": 65.0,
+              "antiguedad_hs": 68.0,
               "es_real_aviasales": true
             }
           ]
@@ -5403,7 +5457,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-13/2027-03-21?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-28T06:09:28",
-            "antiguedad_hs": 11.0,
+            "antiguedad_hs": 14.0,
             "es_real_aviasales": true
           },
           {
@@ -5421,7 +5475,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-23/2027-04-05?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-28T06:02:02",
-            "antiguedad_hs": 11.1,
+            "antiguedad_hs": 14.1,
             "es_real_aviasales": true
           }
         ]
@@ -5441,7 +5495,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-13/2027-03-21?affilid=flightbot",
         "aerolinea_gate": "Tickets",
         "found_at": "2026-11-28T06:09:28",
-        "antiguedad_hs": 11.0,
+        "antiguedad_hs": 14.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -5468,7 +5522,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2026-12-19/2026-12-28?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T16:18:16",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.9,
               "es_real_aviasales": true
             },
             {
@@ -5486,7 +5540,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-06/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T19:22:46",
-              "antiguedad_hs": 45.8,
+              "antiguedad_hs": 48.8,
               "es_real_aviasales": true
             },
             {
@@ -5504,7 +5558,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-01-30/2027-02-16?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T00:07:50",
-              "antiguedad_hs": 65.0,
+              "antiguedad_hs": 68.0,
               "es_real_aviasales": true
             }
           ]
@@ -5531,7 +5585,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-13/2027-03-21?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-28T06:09:28",
-              "antiguedad_hs": 11.0,
+              "antiguedad_hs": 14.0,
               "es_real_aviasales": true
             },
             {
@@ -5549,7 +5603,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mcz/2027-03-23/2027-04-05?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-28T06:02:02",
-              "antiguedad_hs": 11.1,
+              "antiguedad_hs": 14.1,
               "es_real_aviasales": true
             }
           ]
@@ -5668,7 +5722,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 432",
       "rango_max": "US$ 520",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
       "texto_pin": "US$ 432 · mínimo vigente",
       "consejo": "Pipa se ubica a 1h 15m del aeropuerto de Natal; se recomienda transfer directo para alojarse en la villa.",
       "historial_dias": [
@@ -5681,43 +5735,43 @@
       "historial_valores": [
         434,
         434,
-        434,
+        432,
         432,
         432
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 28 días · Detectado por Rolli hace 5 hs",
-      "aerolinea": "Gotogate",
+      "subtitulo": "Salida en 53 días · Detectado por Rolli hace 1 hs",
+      "aerolinea": "Trip.com",
       "escalas": "Directo (EZE ➔ Brasil)",
-      "fechas": "26 Dic - 05 Ene 2027",
-      "fecha_ida": "2026-12-26",
-      "fecha_vuelta": "2027-01-05",
-      "noches": 10,
-      "dias_para_el_vuelo": 28,
-      "precio": "US$ 684",
-      "precio_usd": "aprox. $ 1.136.700 ARS",
-      "precio_ars": 1136700,
-      "precio_usd_num": 684,
+      "fechas": "20 Ene - 27 Ene 2027",
+      "fecha_ida": "2027-01-20",
+      "fecha_vuelta": "2027-01-27",
+      "noches": 7,
+      "dias_para_el_vuelo": 53,
+      "precio": "US$ 604",
+      "precio_usd": "aprox. $ 1.003.800 ARS",
+      "precio_ars": 1003800,
+      "precio_usd_num": 604,
       "ahorro_porcentaje": "24% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NAT%20from%20EZE%20on%202026-12-26%20through%202027-01-05&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2026-12-26/2027-01-05?affilid=flightbot",
-      "fechas_texto": "26 Dic - 05 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:40.119601+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NAT%20from%20EZE%20on%202027-01-20%20through%202027-01-27&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-01-20/2027-01-27?affilid=flightbot",
+      "fechas_texto": "20 Ene - 27 Ene 2027",
+      "actualizado_at": "2026-11-28T20:09:39.833992+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-28T12:19:04",
-      "antiguedad_hs": 4.8
+      "found_at": "2026-11-28T19:05:56",
+      "antiguedad_hs": 1.1
     },
     "salidas_reales_cazadas": {
       "iata": "NAT",
       "ciudad": "Natal & Praia da Pipa",
-      "actualizado_at": "2026-11-28T17:08:40.119601+00:00",
+      "actualizado_at": "2026-11-28T20:09:39.833992+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5730,6 +5784,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
+            "fecha_ida": "2027-01-20",
+            "fecha_vuelta": "2027-01-27",
+            "fechas_texto": "20 Ene - 27 Ene 2027",
+            "noches": 7,
+            "dias_restantes": 53,
+            "precio_usd": 604,
+            "precio_ars": 1003800,
+            "precio_texto": "US$ 604",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NAT%20from%20EZE%20on%202027-01-20%20through%202027-01-27&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-01-20/2027-01-27?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T19:05:56",
+            "antiguedad_hs": 1.1,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2026-12-26",
             "fecha_vuelta": "2027-01-05",
             "fechas_texto": "26 Dic - 05 Ene 2027",
@@ -5742,7 +5814,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2026-12-26/2027-01-05?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T12:19:04",
-            "antiguedad_hs": 4.8,
+            "antiguedad_hs": 7.8,
             "es_real_aviasales": true
           }
         ]
@@ -5769,7 +5841,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-03-10/2027-03-23?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-25T21:58:39",
-            "antiguedad_hs": 67.2,
+            "antiguedad_hs": 70.2,
             "es_real_aviasales": true
           }
         ]
@@ -5786,6 +5858,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-20",
+              "fecha_vuelta": "2027-01-27",
+              "fechas_texto": "20 Ene - 27 Ene 2027",
+              "noches": 7,
+              "dias_restantes": 53,
+              "precio_usd": 604,
+              "precio_ars": 1003800,
+              "precio_texto": "US$ 604",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NAT%20from%20EZE%20on%202027-01-20%20through%202027-01-27&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-01-20/2027-01-27?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:05:56",
+              "antiguedad_hs": 1.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2026-12-26",
               "fecha_vuelta": "2027-01-05",
               "fechas_texto": "26 Dic - 05 Ene 2027",
@@ -5798,7 +5888,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2026-12-26/2027-01-05?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T12:19:04",
-              "antiguedad_hs": 4.8,
+              "antiguedad_hs": 7.8,
               "es_real_aviasales": true
             }
           ]
@@ -5826,7 +5916,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-03-10/2027-03-23?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-25T21:58:39",
-            "antiguedad_hs": 67.2,
+            "antiguedad_hs": 70.2,
             "es_real_aviasales": true
           }
         ]
@@ -5846,7 +5936,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-03-10/2027-03-23?affilid=flightbot",
         "aerolinea_gate": "Farera",
         "found_at": "2026-11-25T21:58:39",
-        "antiguedad_hs": 67.2,
+        "antiguedad_hs": 70.2,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -5861,6 +5951,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-20",
+              "fecha_vuelta": "2027-01-27",
+              "fechas_texto": "20 Ene - 27 Ene 2027",
+              "noches": 7,
+              "dias_restantes": 53,
+              "precio_usd": 604,
+              "precio_ars": 1003800,
+              "precio_texto": "US$ 604",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NAT%20from%20EZE%20on%202027-01-20%20through%202027-01-27&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-01-20/2027-01-27?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T19:05:56",
+              "antiguedad_hs": 1.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2026-12-26",
               "fecha_vuelta": "2027-01-05",
               "fechas_texto": "26 Dic - 05 Ene 2027",
@@ -5873,7 +5981,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2026-12-26/2027-01-05?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T12:19:04",
-              "antiguedad_hs": 4.8,
+              "antiguedad_hs": 7.8,
               "es_real_aviasales": true
             }
           ]
@@ -5900,7 +6008,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nat/2027-03-10/2027-03-23?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-25T21:58:39",
-              "antiguedad_hs": 67.2,
+              "antiguedad_hs": 70.2,
               "es_real_aviasales": true
             }
           ]
@@ -5917,7 +6025,7 @@
     "tipo_ruta": "Internacional / Regional",
     "es_cabotaje": false,
     "categoria_region": "brasil",
-    "precio_desde": "US$ 415",
+    "precio_desde": "US$ 516",
     "comando_tg": "/recife",
     "resena": "Las célebres piscinas naturales de aguas cristalinas de Porto de Galinhas, corales vivos, paseos en jangada tradicional y el encanto arquitectónico virreinal de Olinda.",
     "vuelos": [
@@ -5925,24 +6033,10 @@
         "puesto": "🥇",
         "aerolinea": "GOL Linhas Aéreas",
         "escalas": "1 escala corta (GRU)",
-        "fechas": "29 Ene - 12 Feb 2027",
-        "noches": 14,
-        "precio": "US$ 415 (aprox. $ 689.688 ARS)",
-        "destacado": "Tarifa récord más baja",
-        "fecha_ida": "2027-01-29",
-        "fecha_vuelta": "2027-02-12",
-        "actualizado_en_vivo": true,
-        "precio_ars": 689688,
-        "precio_usd": 415
-      },
-      {
-        "puesto": "🥈",
-        "aerolinea": "LATAM Airlines",
-        "escalas": "1 escala (GIG)",
         "fechas": "22 Ene - 08 Feb 2027",
         "noches": 17,
         "precio": "US$ 516 (aprox. $ 857.540 ARS)",
-        "destacado": "Equipaje carry-on incluido",
+        "destacado": "Tarifa récord más baja",
         "fecha_ida": "2027-01-22",
         "fecha_vuelta": "2027-02-08",
         "actualizado_en_vivo": true,
@@ -5950,18 +6044,32 @@
         "precio_usd": 516
       },
       {
-        "puesto": "🥉",
-        "aerolinea": "Azul Linhas Aéreas",
-        "escalas": "Directo o escala VCP",
-        "fechas": "12 Feb - 26 Feb 2027",
+        "puesto": "🥈",
+        "aerolinea": "LATAM Airlines",
+        "escalas": "1 escala (GIG)",
+        "fechas": "29 Ene - 12 Feb 2027",
         "noches": 14,
         "precio": "US$ 415 (aprox. $ 689.688 ARS)",
-        "destacado": "Hub principal en Recife",
-        "fecha_ida": "2027-02-12",
-        "fecha_vuelta": "2027-02-26",
+        "destacado": "Equipaje carry-on incluido",
+        "fecha_ida": "2027-01-29",
+        "fecha_vuelta": "2027-02-12",
         "actualizado_en_vivo": true,
         "precio_ars": 689688,
         "precio_usd": 415
+      },
+      {
+        "puesto": "🥉",
+        "aerolinea": "Azul Linhas Aéreas",
+        "escalas": "Directo o escala VCP",
+        "fechas": "05 Feb - 22 Feb 2027",
+        "noches": 17,
+        "precio": "US$ 516 (aprox. $ 857.540 ARS)",
+        "destacado": "Hub principal en Recife",
+        "fecha_ida": "2027-02-05",
+        "fecha_vuelta": "2027-02-22",
+        "actualizado_en_vivo": true,
+        "precio_ars": 857540,
+        "precio_usd": 516
       }
     ],
     "hoteles": [
@@ -6015,12 +6123,12 @@
       }
     ],
     "termometro": {
-      "nivel": "bajo",
-      "posicion_pct": 17,
+      "nivel": "alto",
+      "posicion_pct": 92,
       "rango_min": "US$ 401",
-      "rango_max": "US$ 482",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
-      "texto_pin": "US$ 415 · mínimo vigente",
+      "rango_max": "US$ 516",
+      "mensaje": "Precio por encima de la mediana histórica (US$ 444). Conviene activar alerta.",
+      "texto_pin": "US$ 516 · tarifa vigente",
       "consejo": "Porto de Galinhas queda a solo 50 minutos por autopista del aeropuerto de Recife.",
       "historial_dias": [
         "Hace 52 d",
@@ -6032,19 +6140,19 @@
       "historial_valores": [
         417,
         417,
-        417,
         415,
-        415
+        415,
+        516
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 62 días · Detectado por Rolli hace 23 hs",
+      "subtitulo": "Salida en 62 días · Detectado por Rolli hace 26 hs",
       "aerolinea": "Trip.com",
       "escalas": "Directo (EZE ➔ Brasil)",
       "fechas": "29 Ene - 12 Feb 2027",
@@ -6060,15 +6168,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20REC%20from%20EZE%20on%202027-01-29%20through%202027-02-12&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-29/2027-02-12?affilid=flightbot",
       "fechas_texto": "29 Ene - 12 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:40.325959+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.033081+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T18:06:54",
-      "antiguedad_hs": 23.0
+      "antiguedad_hs": 26.0
     },
     "salidas_reales_cazadas": {
       "iata": "REC",
       "ciudad": "Recife & Porto de Galinhas",
-      "actualizado_at": "2026-11-28T17:08:40.325959+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.033081+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6093,7 +6201,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-22/2027-02-08?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T13:58:22",
-            "antiguedad_hs": 3.2,
+            "antiguedad_hs": 6.2,
             "es_real_aviasales": true
           },
           {
@@ -6111,7 +6219,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-29/2027-02-12?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T18:06:54",
-            "antiguedad_hs": 23.0,
+            "antiguedad_hs": 26.0,
             "es_real_aviasales": true
           }
         ]
@@ -6148,7 +6256,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-22/2027-02-08?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T13:58:22",
-              "antiguedad_hs": 3.2,
+              "antiguedad_hs": 6.2,
               "es_real_aviasales": true
             },
             {
@@ -6166,7 +6274,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-29/2027-02-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T18:06:54",
-              "antiguedad_hs": 23.0,
+              "antiguedad_hs": 26.0,
               "es_real_aviasales": true
             }
           ]
@@ -6205,7 +6313,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-22/2027-02-08?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T13:58:22",
-              "antiguedad_hs": 3.2,
+              "antiguedad_hs": 6.2,
               "es_real_aviasales": true
             },
             {
@@ -6223,7 +6331,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/rec/2027-01-29/2027-02-12?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T18:06:54",
-              "antiguedad_hs": 23.0,
+              "antiguedad_hs": 26.0,
               "es_real_aviasales": true
             }
           ]
@@ -6247,7 +6355,7 @@
     "iata": "GIG",
     "tipo_ruta": "Internacional / Regional",
     "es_cabotaje": false,
-    "precio_desde": "US$ 262",
+    "precio_desde": "US$ 249",
     "comando_tg": "/rio",
     "resena": "El Cristo Redentor, el teleférico del Pan de Azúcar y las playas míticas de Ipanema y Copacabana. A solo 2h 40m de los paraísos caribeños brasileños de Arraial do Cabo y Búzios.",
     "vuelos": [
@@ -6255,43 +6363,43 @@
         "puesto": "🥇",
         "aerolinea": "JetSMART",
         "escalas": "Directo (EZE/AEP ➔ GIG)",
-        "fechas": "06 Jun - 11 Jun 2027",
-        "noches": 5,
-        "precio": "US$ 262 (aprox. $ 435.418 ARS)",
+        "fechas": "16 Abr - 25 Abr 2027",
+        "noches": 9,
+        "precio": "US$ 249 (aprox. $ 413.813 ARS)",
         "destacado": "Tarifa récord regional",
-        "fecha_ida": "2027-06-06",
-        "fecha_vuelta": "2027-06-11",
+        "fecha_ida": "2027-04-16",
+        "fecha_vuelta": "2027-04-25",
         "actualizado_en_vivo": true,
-        "precio_ars": 435418,
-        "precio_usd": 262
+        "precio_ars": 413813,
+        "precio_usd": 249
       },
       {
         "puesto": "🥈",
         "aerolinea": "JetSMART",
         "escalas": "Directo (EZE ➔ GIG)",
-        "fechas": "06 Jun - 12 Jun 2027",
-        "noches": 6,
-        "precio": "US$ 262 (aprox. $ 435.418 ARS)",
+        "fechas": "03 Mar - 07 Mar 2027",
+        "noches": 4,
+        "precio": "US$ 275 (aprox. $ 457.022 ARS)",
         "destacado": "Flota de aviones modernos",
-        "fecha_ida": "2027-06-06",
-        "fecha_vuelta": "2027-06-12",
+        "fecha_ida": "2027-03-03",
+        "fecha_vuelta": "2027-03-07",
         "actualizado_en_vivo": true,
-        "precio_ars": 435418,
-        "precio_usd": 262
+        "precio_ars": 457022,
+        "precio_usd": 275
       },
       {
         "puesto": "🥉",
         "aerolinea": "Aerolíneas Argentinas",
         "escalas": "Directo (AEP ➔ GIG)",
-        "fechas": "07 Jun - 11 Jun 2027",
-        "noches": 4,
-        "precio": "US$ 262 (aprox. $ 435.418 ARS)",
+        "fechas": "02 Mar - 16 Mar 2027",
+        "noches": 14,
+        "precio": "US$ 289 (aprox. $ 480.289 ARS)",
         "destacado": "Sale desde Aeroparque",
-        "fecha_ida": "2027-06-07",
-        "fecha_vuelta": "2027-06-11",
+        "fecha_ida": "2027-03-02",
+        "fecha_vuelta": "2027-03-16",
         "actualizado_en_vivo": true,
-        "precio_ars": 435418,
-        "precio_usd": 262
+        "precio_ars": 480289,
+        "precio_usd": 289
       }
     ],
     "hoteles": [
@@ -6347,10 +6455,10 @@
     "termometro": {
       "nivel": "bajo",
       "posicion_pct": 8,
-      "rango_min": "US$ 262",
+      "rango_min": "US$ 249",
       "rango_max": "US$ 341",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (60 lecturas).",
-      "texto_pin": "US$ 262 · mínimo vigente",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "texto_pin": "US$ 249 · mínimo vigente",
       "consejo": "Vuelo directo con JetSMART saliendo de Aeroparque. Para fines de semana largos, esta tarifa suele duplicarse.",
       "historial_dias": [
         "Hace 52 d",
@@ -6362,12 +6470,12 @@
       "historial_valores": [
         263,
         263,
-        263,
         262,
-        262
+        262,
+        249
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 60,
+      "observaciones_reales": 61,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
@@ -6375,7 +6483,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 64 días · Detectado por Rolli hace 13 hs",
+      "subtitulo": "Salida en 64 días · Detectado por Rolli hace 16 hs",
       "aerolinea": "City.Travel",
       "escalas": "Directo (EZE ➔ Brasil)",
       "fechas": "31 Ene - 07 Feb 2027",
@@ -6391,15 +6499,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-01-31%20through%202027-02-07&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-01-31/2027-02-07?affilid=flightbot",
       "fechas_texto": "31 Ene - 07 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:40.681270+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.400002+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T04:13:58",
-      "antiguedad_hs": 12.9
+      "antiguedad_hs": 15.9
     },
     "salidas_reales_cazadas": {
       "iata": "GIG",
       "ciudad": "Río de Janeiro",
-      "actualizado_at": "2026-11-28T17:08:40.681270+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.400002+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6424,7 +6532,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-01-31/2027-02-07?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T04:13:58",
-            "antiguedad_hs": 12.9,
+            "antiguedad_hs": 15.9,
             "es_real_aviasales": true
           },
           {
@@ -6442,7 +6550,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-31/2027-01-07?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T13:44:45",
-            "antiguedad_hs": 3.4,
+            "antiguedad_hs": 6.4,
             "es_real_aviasales": true
           },
           {
@@ -6460,14 +6568,14 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-06/2026-12-12?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-28T13:31:52",
-            "antiguedad_hs": 3.6,
+            "antiguedad_hs": 6.6,
             "es_real_aviasales": true
           }
         ]
       },
       "para_planificar": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (Abr 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "22% OFF",
         "ahorro_pct_num": 22,
@@ -6475,6 +6583,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-04-16",
+            "fecha_vuelta": "2027-04-25",
+            "fechas_texto": "16 Abr - 25 Abr 2027",
+            "noches": 9,
+            "dias_restantes": 139,
+            "precio_usd": 249,
+            "precio_ars": 413800,
+            "precio_texto": "US$ 249",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-04-16%20through%202027-04-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-04-16/2027-04-25?affilid=flightbot",
+            "aerolinea_gate": "Kiwi.com",
+            "found_at": "2026-11-28T18:13:37",
+            "antiguedad_hs": 1.9,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-02",
             "fecha_vuelta": "2027-03-16",
             "fechas_texto": "02 Mar - 16 Mar 2027",
@@ -6487,12 +6613,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-03-02/2027-03-16?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T06:42:37",
-            "antiguedad_hs": 10.4,
+            "antiguedad_hs": 13.5,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-07-07",
             "fecha_vuelta": "2027-07-14",
             "fechas_texto": "07 Jul - 14 Jul 2027",
@@ -6505,25 +6631,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-07/2027-07-14?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T15:08:37",
-            "antiguedad_hs": 2.0,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
-            "fecha_ida": "2027-07-31",
-            "fecha_vuelta": "2027-08-08",
-            "fechas_texto": "31 Jul - 08 Ago 2027",
-            "noches": 8,
-            "dias_restantes": 245,
-            "precio_usd": 353,
-            "precio_ars": 586700,
-            "precio_texto": "US$ 353",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-07-31%20through%202027-08-08&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-31/2027-08-08?affilid=flightbot",
-            "aerolinea_gate": "Gotogate",
-            "found_at": "2026-11-28T11:52:20",
-            "antiguedad_hs": 5.3,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           }
         ]
@@ -6552,7 +6660,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-01-31/2027-02-07?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T04:13:58",
-              "antiguedad_hs": 12.9,
+              "antiguedad_hs": 15.9,
               "es_real_aviasales": true
             },
             {
@@ -6570,7 +6678,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-31/2027-01-07?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T13:44:45",
-              "antiguedad_hs": 3.4,
+              "antiguedad_hs": 6.4,
               "es_real_aviasales": true
             },
             {
@@ -6588,7 +6696,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-06/2026-12-12?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-28T13:31:52",
-              "antiguedad_hs": 3.6,
+              "antiguedad_hs": 6.6,
               "es_real_aviasales": true
             }
           ]
@@ -6596,7 +6704,7 @@
       ],
       "early_bird": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (Abr 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "22% OFF",
         "ahorro_pct_num": 22,
@@ -6604,6 +6712,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-04-16",
+            "fecha_vuelta": "2027-04-25",
+            "fechas_texto": "16 Abr - 25 Abr 2027",
+            "noches": 9,
+            "dias_restantes": 139,
+            "precio_usd": 249,
+            "precio_ars": 413800,
+            "precio_texto": "US$ 249",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-04-16%20through%202027-04-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-04-16/2027-04-25?affilid=flightbot",
+            "aerolinea_gate": "Kiwi.com",
+            "found_at": "2026-11-28T18:13:37",
+            "antiguedad_hs": 1.9,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-02",
             "fecha_vuelta": "2027-03-16",
             "fechas_texto": "02 Mar - 16 Mar 2027",
@@ -6616,12 +6742,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-03-02/2027-03-16?affilid=flightbot",
             "aerolinea_gate": "Clickavia",
             "found_at": "2026-11-28T06:42:37",
-            "antiguedad_hs": 10.4,
+            "antiguedad_hs": 13.5,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-07-07",
             "fecha_vuelta": "2027-07-14",
             "fechas_texto": "07 Jul - 14 Jul 2027",
@@ -6634,25 +6760,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-07/2027-07-14?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T15:08:37",
-            "antiguedad_hs": 2.0,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
-            "fecha_ida": "2027-07-31",
-            "fecha_vuelta": "2027-08-08",
-            "fechas_texto": "31 Jul - 08 Ago 2027",
-            "noches": 8,
-            "dias_restantes": 245,
-            "precio_usd": 353,
-            "precio_ars": 586700,
-            "precio_texto": "US$ 353",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-07-31%20through%202027-08-08&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-31/2027-08-08?affilid=flightbot",
-            "aerolinea_gate": "Gotogate",
-            "found_at": "2026-11-28T11:52:20",
-            "antiguedad_hs": 5.3,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           }
         ]
@@ -6660,19 +6768,19 @@
       "early_bird_6_meses": {
         "opcion": 1,
         "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-03-02",
-        "fecha_vuelta": "2027-03-16",
-        "fechas_texto": "02 Mar - 16 Mar 2027",
-        "noches": 14,
-        "dias_restantes": 94,
-        "precio_usd": 289,
-        "precio_ars": 480300,
-        "precio_texto": "US$ 289",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-03-02%20through%202027-03-16&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-03-02/2027-03-16?affilid=flightbot",
-        "aerolinea_gate": "Clickavia",
-        "found_at": "2026-11-28T06:42:37",
-        "antiguedad_hs": 10.4,
+        "fecha_ida": "2027-04-16",
+        "fecha_vuelta": "2027-04-25",
+        "fechas_texto": "16 Abr - 25 Abr 2027",
+        "noches": 9,
+        "dias_restantes": 139,
+        "precio_usd": 249,
+        "precio_ars": 413800,
+        "precio_texto": "US$ 249",
+        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-04-16%20through%202027-04-25&hl=es",
+        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-04-16/2027-04-25?affilid=flightbot",
+        "aerolinea_gate": "Kiwi.com",
+        "found_at": "2026-11-28T18:13:37",
+        "antiguedad_hs": 1.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -6699,7 +6807,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-01-31/2027-02-07?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T04:13:58",
-              "antiguedad_hs": 12.9,
+              "antiguedad_hs": 15.9,
               "es_real_aviasales": true
             },
             {
@@ -6717,7 +6825,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-31/2027-01-07?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T13:44:45",
-              "antiguedad_hs": 3.4,
+              "antiguedad_hs": 6.4,
               "es_real_aviasales": true
             },
             {
@@ -6735,14 +6843,14 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2026-12-06/2026-12-12?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-28T13:31:52",
-              "antiguedad_hs": 3.6,
+              "antiguedad_hs": 6.6,
               "es_real_aviasales": true
             }
           ]
         },
         "planificar_6m": {
           "key": "planificar_6m",
-          "nombre": "Para planificar (Mar 2027)",
+          "nombre": "Para planificar (Abr 2027)",
           "nombre_corto": "+3 Meses",
           "ahorro_porcentaje": "22% OFF",
           "ahorro_pct_num": 22,
@@ -6750,6 +6858,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🗓️ Para planificar",
+              "fecha_ida": "2027-04-16",
+              "fecha_vuelta": "2027-04-25",
+              "fechas_texto": "16 Abr - 25 Abr 2027",
+              "noches": 9,
+              "dias_restantes": 139,
+              "precio_usd": 249,
+              "precio_ars": 413800,
+              "precio_texto": "US$ 249",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-04-16%20through%202027-04-25&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-04-16/2027-04-25?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-28T18:13:37",
+              "antiguedad_hs": 1.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "🗓️ Opción 2",
               "fecha_ida": "2027-03-02",
               "fecha_vuelta": "2027-03-16",
               "fechas_texto": "02 Mar - 16 Mar 2027",
@@ -6762,12 +6888,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-03-02/2027-03-16?affilid=flightbot",
               "aerolinea_gate": "Clickavia",
               "found_at": "2026-11-28T06:42:37",
-              "antiguedad_hs": 10.4,
+              "antiguedad_hs": 13.5,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "🗓️ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "🗓️ Opción 3",
               "fecha_ida": "2027-07-07",
               "fecha_vuelta": "2027-07-14",
               "fechas_texto": "07 Jul - 14 Jul 2027",
@@ -6780,25 +6906,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-07/2027-07-14?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T15:08:37",
-              "antiguedad_hs": 2.0,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "🗓️ Opción 3",
-              "fecha_ida": "2027-07-31",
-              "fecha_vuelta": "2027-08-08",
-              "fechas_texto": "31 Jul - 08 Ago 2027",
-              "noches": 8,
-              "dias_restantes": 245,
-              "precio_usd": 353,
-              "precio_ars": 586700,
-              "precio_texto": "US$ 353",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20GIG%20from%20EZE%20on%202027-07-31%20through%202027-08-08&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/gig/2027-07-31/2027-08-08?affilid=flightbot",
-              "aerolinea_gate": "Gotogate",
-              "found_at": "2026-11-28T11:52:20",
-              "antiguedad_hs": 5.3,
+              "antiguedad_hs": 5.0,
               "es_real_aviasales": true
             }
           ]
@@ -6815,7 +6923,7 @@
     "tipo_ruta": "Internacional / Regional",
     "es_cabotaje": false,
     "categoria_region": "brasil",
-    "precio_desde": "US$ 448",
+    "precio_desde": "US$ 457",
     "comando_tg": "/salvador",
     "resena": "Epicentro de la cultura afrobrasileña con las fachadas coloniales del Pelourinho, ritmo de Olodum y excursiones a las playas idílicas y piscinas naturales de Praia do Forte.",
     "vuelos": [
@@ -6823,24 +6931,10 @@
         "puesto": "🥇",
         "aerolinea": "GOL Linhas Aéreas",
         "escalas": "1 escala corta (GIG)",
-        "fechas": "05 Abr - 19 Abr 2027",
-        "noches": 14,
-        "precio": "US$ 448 (aprox. $ 744.531 ARS)",
-        "destacado": "Tarifa récord más baja",
-        "fecha_ida": "2027-04-05",
-        "fecha_vuelta": "2027-04-19",
-        "actualizado_en_vivo": true,
-        "precio_ars": 744531,
-        "precio_usd": 448
-      },
-      {
-        "puesto": "🥈",
-        "aerolinea": "LATAM Airlines",
-        "escalas": "1 escala (GRU)",
         "fechas": "06 Ene - 13 Ene 2027",
         "noches": 7,
         "precio": "US$ 457 (aprox. $ 759.488 ARS)",
-        "destacado": "Conexión eficiente",
+        "destacado": "Tarifa récord más baja",
         "fecha_ida": "2027-01-06",
         "fecha_vuelta": "2027-01-13",
         "actualizado_en_vivo": true,
@@ -6848,18 +6942,32 @@
         "precio_usd": 457
       },
       {
-        "puesto": "🥉",
-        "aerolinea": "Aerolíneas Argentinas",
-        "escalas": "Directo de temporada (AEP ➔ SSA)",
+        "puesto": "🥈",
+        "aerolinea": "LATAM Airlines",
+        "escalas": "1 escala (GRU)",
         "fechas": "05 Ene - 12 Ene 2027",
         "noches": 7,
         "precio": "US$ 491 (aprox. $ 815.993 ARS)",
-        "destacado": "Vuelo directo sin escalas",
+        "destacado": "Conexión eficiente",
         "fecha_ida": "2027-01-05",
         "fecha_vuelta": "2027-01-12",
         "actualizado_en_vivo": true,
         "precio_ars": 815993,
         "precio_usd": 491
+      },
+      {
+        "puesto": "🥉",
+        "aerolinea": "Aerolíneas Argentinas",
+        "escalas": "Directo de temporada (AEP ➔ SSA)",
+        "fechas": "20 Ene - 27 Ene 2027",
+        "noches": 7,
+        "precio": "US$ 457 (aprox. $ 759.488 ARS)",
+        "destacado": "Vuelo directo sin escalas",
+        "fecha_ida": "2027-01-20",
+        "fecha_vuelta": "2027-01-27",
+        "actualizado_en_vivo": true,
+        "precio_ars": 759488,
+        "precio_usd": 457
       }
     ],
     "hoteles": [
@@ -6913,12 +7021,12 @@
       }
     ],
     "termometro": {
-      "nivel": "bajo",
-      "posicion_pct": 30,
+      "nivel": "alto",
+      "posicion_pct": 39,
       "rango_min": "US$ 417",
       "rango_max": "US$ 519",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
-      "texto_pin": "US$ 448 · mínimo vigente",
+      "mensaje": "Precio por encima de la mediana histórica (US$ 448). Conviene activar alerta.",
+      "texto_pin": "US$ 457 · tarifa vigente",
       "consejo": "Tarifa excelente con escala breve en Río. Permite combinar cultura colonial con el relax de Praia do Forte.",
       "historial_dias": [
         "Hace 52 d",
@@ -6930,19 +7038,19 @@
       "historial_valores": [
         450,
         450,
-        450,
         448,
-        448
+        448,
+        457
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "br",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 46 hs",
+      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 2 días",
       "aerolinea": "Tickets",
       "escalas": "Directo (EZE ➔ Brasil)",
       "fechas": "06 Ene - 13 Ene 2027",
@@ -6958,15 +7066,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SSA%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-01-06/2027-01-13?affilid=flightbot",
       "fechas_texto": "06 Ene - 13 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:40.872249+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.644774+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T19:23:50",
-      "antiguedad_hs": 45.7
+      "antiguedad_hs": 48.8
     },
     "salidas_reales_cazadas": {
       "iata": "SSA",
       "ciudad": "Salvador de Bahía & Costa dos Coqueiros",
-      "actualizado_at": "2026-11-28T17:08:40.872249+00:00",
+      "actualizado_at": "2026-11-28T20:09:40.644774+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6991,37 +7099,18 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-01-06/2027-01-13?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T19:23:50",
-            "antiguedad_hs": 45.7,
+            "antiguedad_hs": 48.8,
             "es_real_aviasales": true
           }
         ]
       },
       "para_planificar": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Abr 2027)",
+        "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "22% OFF",
         "ahorro_pct_num": 22,
-        "salidas": [
-          {
-            "opcion": 1,
-            "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-04-05",
-            "fecha_vuelta": "2027-04-19",
-            "fechas_texto": "05 Abr - 19 Abr 2027",
-            "noches": 14,
-            "dias_restantes": 128,
-            "precio_usd": 448,
-            "precio_ars": 744500,
-            "precio_texto": "US$ 448",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SSA%20from%20EZE%20on%202027-04-05%20through%202027-04-19&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-04-05/2027-04-19?affilid=flightbot",
-            "aerolinea_gate": "Tickets",
-            "found_at": "2026-11-25T19:17:22",
-            "antiguedad_hs": 69.9,
-            "es_real_aviasales": true
-          }
-        ]
+        "salidas": []
       },
       "meses": [
         {
@@ -7047,7 +7136,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-01-06/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T19:23:50",
-              "antiguedad_hs": 45.7,
+              "antiguedad_hs": 48.8,
               "es_real_aviasales": true
             }
           ]
@@ -7055,49 +7144,13 @@
       ],
       "early_bird": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Abr 2027)",
+        "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "22% OFF",
         "ahorro_pct_num": 22,
-        "salidas": [
-          {
-            "opcion": 1,
-            "etiqueta_opcion": "🗓️ Para planificar",
-            "fecha_ida": "2027-04-05",
-            "fecha_vuelta": "2027-04-19",
-            "fechas_texto": "05 Abr - 19 Abr 2027",
-            "noches": 14,
-            "dias_restantes": 128,
-            "precio_usd": 448,
-            "precio_ars": 744500,
-            "precio_texto": "US$ 448",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SSA%20from%20EZE%20on%202027-04-05%20through%202027-04-19&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-04-05/2027-04-19?affilid=flightbot",
-            "aerolinea_gate": "Tickets",
-            "found_at": "2026-11-25T19:17:22",
-            "antiguedad_hs": 69.9,
-            "es_real_aviasales": true
-          }
-        ]
+        "salidas": []
       },
-      "early_bird_6_meses": {
-        "opcion": 1,
-        "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-04-05",
-        "fecha_vuelta": "2027-04-19",
-        "fechas_texto": "05 Abr - 19 Abr 2027",
-        "noches": 14,
-        "dias_restantes": 128,
-        "precio_usd": 448,
-        "precio_ars": 744500,
-        "precio_texto": "US$ 448",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SSA%20from%20EZE%20on%202027-04-05%20through%202027-04-19&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-04-05/2027-04-19?affilid=flightbot",
-        "aerolinea_gate": "Tickets",
-        "found_at": "2026-11-25T19:17:22",
-        "antiguedad_hs": 69.9,
-        "es_real_aviasales": true
-      },
+      "early_bird_6_meses": null,
       "mapa_tabs": {
         "proximos_3m": {
           "key": "proximos_3m",
@@ -7122,37 +7175,18 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-01-06/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T19:23:50",
-              "antiguedad_hs": 45.7,
+              "antiguedad_hs": 48.8,
               "es_real_aviasales": true
             }
           ]
         },
         "planificar_6m": {
           "key": "planificar_6m",
-          "nombre": "Para planificar (Abr 2027)",
+          "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
           "ahorro_porcentaje": "22% OFF",
           "ahorro_pct_num": 22,
-          "salidas": [
-            {
-              "opcion": 1,
-              "etiqueta_opcion": "🗓️ Para planificar",
-              "fecha_ida": "2027-04-05",
-              "fecha_vuelta": "2027-04-19",
-              "fechas_texto": "05 Abr - 19 Abr 2027",
-              "noches": 14,
-              "dias_restantes": 128,
-              "precio_usd": 448,
-              "precio_ars": 744500,
-              "precio_texto": "US$ 448",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SSA%20from%20EZE%20on%202027-04-05%20through%202027-04-19&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ssa/2027-04-05/2027-04-19?affilid=flightbot",
-              "aerolinea_gate": "Tickets",
-              "found_at": "2026-11-25T19:17:22",
-              "antiguedad_hs": 69.9,
-              "es_real_aviasales": true
-            }
-          ]
+          "salidas": []
         }
       }
     }
@@ -7268,7 +7302,7 @@
       "posicion_pct": 14,
       "rango_min": "US$ 179",
       "rango_max": "US$ 235",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (60 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
       "texto_pin": "US$ 187 · mínimo vigente",
       "consejo": "SKY Airline y JetSMART compiten agresivamente en este corredor directo de apenas 2 horas.",
       "historial_dias": [
@@ -7281,43 +7315,43 @@
       "historial_valores": [
         188,
         188,
-        188,
+        187,
         187,
         187
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 60,
+      "observaciones_reales": 61,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "cl",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 11 días · Detectado por Rolli hace 17 hs",
-      "aerolinea": "Vayama",
+      "subtitulo": "Salida en 80 días · Detectado por Rolli hace 37 hs",
+      "aerolinea": "Clickavia",
       "escalas": "1 escala corta",
-      "fechas": "09 Dic - 14 Dic 2026",
-      "fecha_ida": "2026-12-09",
-      "fecha_vuelta": "2026-12-14",
-      "noches": 5,
-      "dias_para_el_vuelo": 11,
+      "fechas": "16 Feb - 20 Feb 2027",
+      "fecha_ida": "2027-02-16",
+      "fecha_vuelta": "2027-02-20",
+      "noches": 4,
+      "dias_para_el_vuelo": 80,
       "precio": "US$ 187",
       "precio_usd": "aprox. $ 310.800 ARS",
       "precio_ars": 310800,
       "precio_usd_num": 187,
       "ahorro_porcentaje": "22% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-09%20through%202026-12-14&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-09/2026-12-14?affilid=flightbot",
-      "fechas_texto": "09 Dic - 14 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:41.221001+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202027-02-16%20through%202027-02-20&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-02-16/2027-02-20?affilid=flightbot",
+      "fechas_texto": "16 Feb - 20 Feb 2027",
+      "actualizado_at": "2026-11-28T20:09:41.156483+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-27T23:43:48",
-      "antiguedad_hs": 17.4
+      "found_at": "2026-11-27T07:01:02",
+      "antiguedad_hs": 37.1
     },
     "salidas_reales_cazadas": {
       "iata": "SCL",
       "ciudad": "Santiago de Chile & Cordillera",
-      "actualizado_at": "2026-11-28T17:08:41.221001+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.156483+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7330,42 +7364,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2026-12-09",
-            "fecha_vuelta": "2026-12-14",
-            "fechas_texto": "09 Dic - 14 Dic 2026",
-            "noches": 5,
-            "dias_restantes": 11,
-            "precio_usd": 187,
-            "precio_ars": 310800,
-            "precio_texto": "US$ 187",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-09%20through%202026-12-14&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-09/2026-12-14?affilid=flightbot",
-            "aerolinea_gate": "Vayama",
-            "found_at": "2026-11-27T23:43:48",
-            "antiguedad_hs": 17.4,
+            "fecha_ida": "2026-12-05",
+            "fecha_vuelta": "2026-12-09",
+            "fechas_texto": "05 Dic - 09 Dic 2026",
+            "noches": 4,
+            "dias_restantes": 7,
+            "precio_usd": 238,
+            "precio_ars": 395500,
+            "precio_texto": "US$ 238",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-05%20through%202026-12-09&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-05/2026-12-09?affilid=flightbot",
+            "aerolinea_gate": "Kiwi.com",
+            "found_at": "2026-11-28T07:52:11",
+            "antiguedad_hs": 12.3,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "⚡ Opción 2",
-            "fecha_ida": "2026-12-03",
-            "fecha_vuelta": "2026-12-07",
-            "fechas_texto": "03 Dic - 07 Dic 2026",
-            "noches": 4,
-            "dias_restantes": 5,
-            "precio_usd": 264,
-            "precio_ars": 438700,
-            "precio_texto": "US$ 264",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-03%20through%202026-12-07&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-03/2026-12-07?affilid=flightbot",
-            "aerolinea_gate": "Kiwi.com",
-            "found_at": "2026-11-28T07:42:43",
-            "antiguedad_hs": 9.4,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2027-01-02",
             "fecha_vuelta": "2027-01-06",
             "fechas_texto": "02 Ene - 06 Ene 2027",
@@ -7378,7 +7394,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-01-02/2027-01-06?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T14:03:57",
-            "antiguedad_hs": 3.1,
+            "antiguedad_hs": 6.1,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
+            "fecha_ida": "2027-02-16",
+            "fecha_vuelta": "2027-02-20",
+            "fechas_texto": "16 Feb - 20 Feb 2027",
+            "noches": 4,
+            "dias_restantes": 80,
+            "precio_usd": 187,
+            "precio_ars": 310800,
+            "precio_texto": "US$ 187",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202027-02-16%20through%202027-02-20&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-02-16/2027-02-20?affilid=flightbot",
+            "aerolinea_gate": "Clickavia",
+            "found_at": "2026-11-27T07:01:02",
+            "antiguedad_hs": 37.1,
             "es_real_aviasales": true
           }
         ]
@@ -7403,42 +7437,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-09",
-              "fecha_vuelta": "2026-12-14",
-              "fechas_texto": "09 Dic - 14 Dic 2026",
-              "noches": 5,
-              "dias_restantes": 11,
-              "precio_usd": 187,
-              "precio_ars": 310800,
-              "precio_texto": "US$ 187",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-09%20through%202026-12-14&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-09/2026-12-14?affilid=flightbot",
-              "aerolinea_gate": "Vayama",
-              "found_at": "2026-11-27T23:43:48",
-              "antiguedad_hs": 17.4,
+              "fecha_ida": "2026-12-05",
+              "fecha_vuelta": "2026-12-09",
+              "fechas_texto": "05 Dic - 09 Dic 2026",
+              "noches": 4,
+              "dias_restantes": 7,
+              "precio_usd": 238,
+              "precio_ars": 395500,
+              "precio_texto": "US$ 238",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-05%20through%202026-12-09&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-05/2026-12-09?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-28T07:52:11",
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2026-12-03",
-              "fecha_vuelta": "2026-12-07",
-              "fechas_texto": "03 Dic - 07 Dic 2026",
-              "noches": 4,
-              "dias_restantes": 5,
-              "precio_usd": 264,
-              "precio_ars": 438700,
-              "precio_texto": "US$ 264",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-03%20through%202026-12-07&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-03/2026-12-07?affilid=flightbot",
-              "aerolinea_gate": "Kiwi.com",
-              "found_at": "2026-11-28T07:42:43",
-              "antiguedad_hs": 9.4,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-02",
               "fecha_vuelta": "2027-01-06",
               "fechas_texto": "02 Ene - 06 Ene 2027",
@@ -7451,7 +7467,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-01-02/2027-01-06?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T14:03:57",
-              "antiguedad_hs": 3.1,
+              "antiguedad_hs": 6.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
+              "fecha_ida": "2027-02-16",
+              "fecha_vuelta": "2027-02-20",
+              "fechas_texto": "16 Feb - 20 Feb 2027",
+              "noches": 4,
+              "dias_restantes": 80,
+              "precio_usd": 187,
+              "precio_ars": 310800,
+              "precio_texto": "US$ 187",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202027-02-16%20through%202027-02-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-02-16/2027-02-20?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-27T07:01:02",
+              "antiguedad_hs": 37.1,
               "es_real_aviasales": true
             }
           ]
@@ -7478,42 +7512,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-09",
-              "fecha_vuelta": "2026-12-14",
-              "fechas_texto": "09 Dic - 14 Dic 2026",
-              "noches": 5,
-              "dias_restantes": 11,
-              "precio_usd": 187,
-              "precio_ars": 310800,
-              "precio_texto": "US$ 187",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-09%20through%202026-12-14&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-09/2026-12-14?affilid=flightbot",
-              "aerolinea_gate": "Vayama",
-              "found_at": "2026-11-27T23:43:48",
-              "antiguedad_hs": 17.4,
+              "fecha_ida": "2026-12-05",
+              "fecha_vuelta": "2026-12-09",
+              "fechas_texto": "05 Dic - 09 Dic 2026",
+              "noches": 4,
+              "dias_restantes": 7,
+              "precio_usd": 238,
+              "precio_ars": 395500,
+              "precio_texto": "US$ 238",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-05%20through%202026-12-09&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-05/2026-12-09?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-28T07:52:11",
+              "antiguedad_hs": 12.3,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2026-12-03",
-              "fecha_vuelta": "2026-12-07",
-              "fechas_texto": "03 Dic - 07 Dic 2026",
-              "noches": 4,
-              "dias_restantes": 5,
-              "precio_usd": 264,
-              "precio_ars": 438700,
-              "precio_texto": "US$ 264",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202026-12-03%20through%202026-12-07&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2026-12-03/2026-12-07?affilid=flightbot",
-              "aerolinea_gate": "Kiwi.com",
-              "found_at": "2026-11-28T07:42:43",
-              "antiguedad_hs": 9.4,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-01-02",
               "fecha_vuelta": "2027-01-06",
               "fechas_texto": "02 Ene - 06 Ene 2027",
@@ -7526,7 +7542,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-01-02/2027-01-06?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T14:03:57",
-              "antiguedad_hs": 3.1,
+              "antiguedad_hs": 6.1,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
+              "fecha_ida": "2027-02-16",
+              "fecha_vuelta": "2027-02-20",
+              "fechas_texto": "16 Feb - 20 Feb 2027",
+              "noches": 4,
+              "dias_restantes": 80,
+              "precio_usd": 187,
+              "precio_ars": 310800,
+              "precio_texto": "US$ 187",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SCL%20from%20EZE%20on%202027-02-16%20through%202027-02-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/scl/2027-02-16/2027-02-20?affilid=flightbot",
+              "aerolinea_gate": "Clickavia",
+              "found_at": "2026-11-27T07:01:02",
+              "antiguedad_hs": 37.1,
               "es_real_aviasales": true
             }
           ]
@@ -7678,7 +7712,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 8 días · Detectado por Rolli hace 18 hs",
+      "subtitulo": "Salida en 8 días · Detectado por Rolli hace 20 hs",
       "aerolinea": "City.Travel",
       "escalas": "1 escala corta",
       "fechas": "06 Dic - 11 Dic 2026",
@@ -7694,15 +7728,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20ADZ%20from%20EZE%20on%202026-12-06%20through%202026-12-11&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/adz/2026-12-06/2026-12-11?affilid=flightbot",
       "fechas_texto": "06 Dic - 11 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:41.435904+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.370771+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T23:38:47",
-      "antiguedad_hs": 17.5
+      "antiguedad_hs": 20.5
     },
     "salidas_reales_cazadas": {
       "iata": "ADZ",
       "ciudad": "San Andrés & Mar de 7 Colores",
-      "actualizado_at": "2026-11-28T17:08:41.435904+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.370771+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7727,7 +7761,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/adz/2026-12-06/2026-12-11?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-27T23:38:47",
-            "antiguedad_hs": 17.5,
+            "antiguedad_hs": 20.5,
             "es_real_aviasales": true
           }
         ]
@@ -7764,7 +7798,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/adz/2026-12-06/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T23:38:47",
-              "antiguedad_hs": 17.5,
+              "antiguedad_hs": 20.5,
               "es_real_aviasales": true
             }
           ]
@@ -7803,7 +7837,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/adz/2026-12-06/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T23:38:47",
-              "antiguedad_hs": 17.5,
+              "antiguedad_hs": 20.5,
               "es_real_aviasales": true
             }
           ]
@@ -7829,7 +7863,7 @@
     "es_cabotaje": false,
     "categoria_region": "caribe",
     "codigo_pais": "co",
-    "precio_desde": "US$ 604",
+    "precio_desde": "US$ 595",
     "comando_tg": "/cartagena",
     "resena": "La Joya Colonial del Caribe: 11 kilómetros de murallas virreinales de piedra coralina, balcones cubiertos de buganvilias, ritmo de cumbia en Getsemaní y aguas turquesas en Islas del Rosario y Barú.",
     "vuelos": [
@@ -7837,43 +7871,43 @@
         "puesto": "🥇",
         "aerolinea": "Avianca",
         "escalas": "1 escala rápida (BOG)",
-        "fechas": "14 Feb - 25 Feb 2027",
-        "fecha_ida": "2027-02-14",
-        "fecha_vuelta": "2027-02-25",
-        "noches": 11,
-        "precio": "US$ 604 (aprox. $ 1.003.788 ARS)",
-        "destacado": "Tarifa récord",
-        "actualizado_en_vivo": true,
-        "precio_usd": 604,
-        "precio_ars": 1003788
-      },
-      {
-        "puesto": "🥈",
-        "aerolinea": "Copa Airlines",
-        "escalas": "1 escala rápida (PTY)",
         "fechas": "18 Mar - 24 Mar 2027",
         "fecha_ida": "2027-03-18",
         "fecha_vuelta": "2027-03-24",
         "noches": 6,
         "precio": "US$ 595 (aprox. $ 988.830 ARS)",
-        "destacado": "Conexión ágil",
+        "destacado": "Tarifa récord",
         "actualizado_en_vivo": true,
         "precio_usd": 595,
         "precio_ars": 988830
       },
       {
-        "puesto": "🥉",
-        "aerolinea": "LATAM Airlines",
-        "escalas": "1 escala (LIM)",
-        "fechas": "28 Feb - 11 Mar 2027",
-        "fecha_ida": "2027-02-28",
-        "fecha_vuelta": "2027-03-11",
+        "puesto": "🥈",
+        "aerolinea": "Copa Airlines",
+        "escalas": "1 escala rápida (PTY)",
+        "fechas": "14 Feb - 25 Feb 2027",
+        "fecha_ida": "2027-02-14",
+        "fecha_vuelta": "2027-02-25",
         "noches": 11,
         "precio": "US$ 604 (aprox. $ 1.003.788 ARS)",
-        "destacado": "Equipaje incluido",
+        "destacado": "Conexión ágil",
         "actualizado_en_vivo": true,
         "precio_usd": 604,
         "precio_ars": 1003788
+      },
+      {
+        "puesto": "🥉",
+        "aerolinea": "LATAM Airlines",
+        "escalas": "1 escala (LIM)",
+        "fechas": "01 Abr - 07 Abr 2027",
+        "fecha_ida": "2027-04-01",
+        "fecha_vuelta": "2027-04-07",
+        "noches": 6,
+        "precio": "US$ 595 (aprox. $ 988.830 ARS)",
+        "destacado": "Equipaje incluido",
+        "actualizado_en_vivo": true,
+        "precio_usd": 595,
+        "precio_ars": 988830
       }
     ],
     "hoteles": [
@@ -7927,12 +7961,12 @@
       }
     ],
     "termometro": {
-      "nivel": "alto",
-      "posicion_pct": 69,
+      "nivel": "bajo",
+      "posicion_pct": 8,
       "rango_min": "US$ 595",
       "rango_max": "US$ 608",
-      "mensaje": "Precio por encima de la mediana histórica (US$ 600). Conviene activar alerta.",
-      "texto_pin": "US$ 604 · tarifa vigente",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (22 lecturas).",
+      "texto_pin": "US$ 595 · mínimo vigente",
       "consejo": "Volar vía Bogotá con Avianca o vía Panamá con Copa permite combinar 5 noches en el Centro Histórico y 3 noches en Islas del Rosario.",
       "historial_dias": [
         "Hace 52 d",
@@ -7944,18 +7978,18 @@
       "historial_valores": [
         608,
         608,
-        608,
         604,
-        604
+        604,
+        595
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 21,
+      "observaciones_reales": 22,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "CTG",
       "ciudad": "Cartagena de Indias & Islas del Rosario",
-      "actualizado_at": "2026-11-28T17:08:41.627398+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.613429+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7980,7 +8014,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-14/2027-02-25?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-27T17:41:26",
-            "antiguedad_hs": 23.5,
+            "antiguedad_hs": 26.5,
             "es_real_aviasales": true
           },
           {
@@ -7998,7 +8032,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-06/2027-02-15?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-27T17:41:27",
-            "antiguedad_hs": 23.5,
+            "antiguedad_hs": 26.5,
             "es_real_aviasales": true
           }
         ]
@@ -8025,7 +8059,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-03-18/2027-03-24?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-26T03:18:14",
-            "antiguedad_hs": 61.8,
+            "antiguedad_hs": 64.9,
             "es_real_aviasales": true
           }
         ]
@@ -8054,7 +8088,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-14/2027-02-25?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T17:41:26",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             },
             {
@@ -8072,7 +8106,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-06/2027-02-15?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-27T17:41:27",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             }
           ]
@@ -8100,7 +8134,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-03-18/2027-03-24?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-26T03:18:14",
-            "antiguedad_hs": 61.8,
+            "antiguedad_hs": 64.9,
             "es_real_aviasales": true
           }
         ]
@@ -8120,7 +8154,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-03-18/2027-03-24?affilid=flightbot",
         "aerolinea_gate": "Wingie",
         "found_at": "2026-11-26T03:18:14",
-        "antiguedad_hs": 61.8,
+        "antiguedad_hs": 64.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -8147,7 +8181,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-14/2027-02-25?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T17:41:26",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             },
             {
@@ -8165,7 +8199,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-06/2027-02-15?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-27T17:41:27",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             }
           ]
@@ -8192,7 +8226,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-03-18/2027-03-24?affilid=flightbot",
               "aerolinea_gate": "Wingie",
               "found_at": "2026-11-26T03:18:14",
-              "antiguedad_hs": 61.8,
+              "antiguedad_hs": 64.9,
               "es_real_aviasales": true
             }
           ]
@@ -8202,7 +8236,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 78 días · Detectado por Rolli hace 24 hs",
+      "subtitulo": "Salida en 78 días · Detectado por Rolli hace 26 hs",
       "aerolinea": "City.Travel",
       "fechas": "14 Feb - 25 Feb 2027",
       "fechas_texto": "14 Feb - 25 Feb 2027",
@@ -8216,10 +8250,10 @@
       "precio_usd": "aprox. $ 1.003.800 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CTG%20from%20EZE%20on%202027-02-14%20through%202027-02-25&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ctg/2027-02-14/2027-02-25?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:41.627398+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.613429+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T17:41:26",
-      "antiguedad_hs": 23.5
+      "antiguedad_hs": 26.5
     }
   },
   {
@@ -8313,18 +8347,18 @@
       "posicion_pct": 8,
       "rango_min": "US$ 381",
       "rango_max": "US$ 478",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (48 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (49 lecturas).",
       "texto_pin": "US$ 381 · mínimo vigente",
       "consejo": "Excelente oportunidad para reservar la excursión a Machu Picchu con tren panorámico y entradas oficiales.",
       "historial_valores": [
         383,
         383,
-        383,
+        381,
         381,
         381
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 48,
+      "observaciones_reales": 49,
       "fuente_datos": "historico_sqlite"
     },
     "oportunidad_relampago": {
@@ -8354,7 +8388,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUZ",
       "ciudad": "Cusco & Machu Picchu",
-      "actualizado_at": "2026-11-28T17:08:41.897030+00:00",
+      "actualizado_at": "2026-11-28T20:09:41.859206+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8387,7 +8421,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cuz/2027-04-07/2027-04-16?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-26T22:30:31",
-            "antiguedad_hs": 42.6,
+            "antiguedad_hs": 45.7,
             "es_real_aviasales": true
           }
         ]
@@ -8415,7 +8449,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cuz/2027-04-07/2027-04-16?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-26T22:30:31",
-            "antiguedad_hs": 42.6,
+            "antiguedad_hs": 45.7,
             "es_real_aviasales": true
           }
         ]
@@ -8435,7 +8469,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cuz/2027-04-07/2027-04-16?affilid=flightbot",
         "aerolinea_gate": "City.Travel",
         "found_at": "2026-11-26T22:30:31",
-        "antiguedad_hs": 42.6,
+        "antiguedad_hs": 45.7,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -8470,7 +8504,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cuz/2027-04-07/2027-04-16?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T22:30:31",
-              "antiguedad_hs": 42.6,
+              "antiguedad_hs": 45.7,
               "es_real_aviasales": true
             }
           ]
@@ -8589,7 +8623,7 @@
       "posicion_pct": 13,
       "rango_min": "US$ 818",
       "rango_max": "US$ 905",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
       "texto_pin": "US$ 829 · mínimo vigente",
       "consejo": "Los vuelos directos por debajo de US$ 900 son escasos; conviene asegurar la reserva con 90 días de anticipación.",
       "historial_dias": [
@@ -8602,19 +8636,19 @@
       "historial_valores": [
         823,
         823,
-        823,
         819,
+        829,
         829
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "us",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 25 días · Detectado por Rolli hace minutos",
+      "subtitulo": "Salida en 25 días · Detectado por Rolli hace 4 hs",
       "aerolinea": "Skytripfare",
       "escalas": "1 escala corta",
       "fechas": "23 Dic - 02 Ene 2027",
@@ -8630,15 +8664,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20JFK%20from%20EZE%20on%202026-12-23%20through%202027-01-02&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2026-12-23/2027-01-02?affilid=flightbot",
       "fechas_texto": "23 Dic - 02 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:42.490361+00:00",
+      "actualizado_at": "2026-11-28T20:09:42.479266+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T16:22:38",
-      "antiguedad_hs": 0.8
+      "antiguedad_hs": 3.8
     },
     "salidas_reales_cazadas": {
       "iata": "JFK / EWR",
       "ciudad": "Nueva York (Manhattan & Broadway)",
-      "actualizado_at": "2026-11-28T17:08:42.490361+00:00",
+      "actualizado_at": "2026-11-28T20:09:42.479266+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8663,7 +8697,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2026-12-23/2027-01-02?affilid=flightbot",
             "aerolinea_gate": "Skytripfare",
             "found_at": "2026-11-28T16:22:38",
-            "antiguedad_hs": 0.8,
+            "antiguedad_hs": 3.8,
             "es_real_aviasales": true
           }
         ]
@@ -8690,7 +8724,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2027-05-17/2027-05-24?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T12:29:54",
-            "antiguedad_hs": 4.6,
+            "antiguedad_hs": 7.7,
             "es_real_aviasales": true
           }
         ]
@@ -8719,7 +8753,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2026-12-23/2027-01-02?affilid=flightbot",
               "aerolinea_gate": "Skytripfare",
               "found_at": "2026-11-28T16:22:38",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.8,
               "es_real_aviasales": true
             }
           ]
@@ -8747,7 +8781,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2027-05-17/2027-05-24?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T12:29:54",
-            "antiguedad_hs": 4.6,
+            "antiguedad_hs": 7.7,
             "es_real_aviasales": true
           }
         ]
@@ -8767,7 +8801,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2027-05-17/2027-05-24?affilid=flightbot",
         "aerolinea_gate": "City.Travel",
         "found_at": "2026-11-28T12:29:54",
-        "antiguedad_hs": 4.6,
+        "antiguedad_hs": 7.7,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -8794,7 +8828,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2026-12-23/2027-01-02?affilid=flightbot",
               "aerolinea_gate": "Skytripfare",
               "found_at": "2026-11-28T16:22:38",
-              "antiguedad_hs": 0.8,
+              "antiguedad_hs": 3.8,
               "es_real_aviasales": true
             }
           ]
@@ -8821,7 +8855,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/jfk/2027-05-17/2027-05-24?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T12:29:54",
-              "antiguedad_hs": 4.6,
+              "antiguedad_hs": 7.7,
               "es_real_aviasales": true
             }
           ]
@@ -8837,7 +8871,7 @@
     "iata": "MIA",
     "tipo_ruta": "Internacional",
     "es_cabotaje": false,
-    "precio_desde": "US$ 605",
+    "precio_desde": "US$ 607",
     "comando_tg": "/miami",
     "resena": "Playas turquesas, distritos de diseño como Wynwood y el centro financiero de Brickell. Punto de partida estratégico para conectar con Orlando en el tren de alta velocidad Brightline (3h 30m) o recorrer los cayos por la Overseas Highway.",
     "vuelos": [
@@ -8845,24 +8879,10 @@
         "puesto": "🥇",
         "aerolinea": "Avianca / Copa Airlines",
         "escalas": "1 escala corta",
-        "fechas": "28 Abr - 06 May 2027",
-        "noches": 8,
-        "precio": "US$ 605 (aprox. $ 1.005.450 ARS)",
-        "destacado": "Tarifa récord más baja",
-        "fecha_ida": "2027-04-28",
-        "fecha_vuelta": "2027-05-06",
-        "actualizado_en_vivo": true,
-        "precio_ars": 1005450,
-        "precio_usd": 605
-      },
-      {
-        "puesto": "🥈",
-        "aerolinea": "American Airlines",
-        "escalas": "Directo (EZE ➔ MIA)",
         "fechas": "18 Mar - 31 Mar 2027",
         "noches": 13,
         "precio": "US$ 607 (aprox. $ 1.008.773 ARS)",
-        "destacado": "Vuelo directo nocturno",
+        "destacado": "Tarifa récord más baja",
         "fecha_ida": "2027-03-18",
         "fecha_vuelta": "2027-03-31",
         "actualizado_en_vivo": true,
@@ -8870,18 +8890,32 @@
         "precio_usd": 607
       },
       {
+        "puesto": "🥈",
+        "aerolinea": "American Airlines",
+        "escalas": "Directo (EZE ➔ MIA)",
+        "fechas": "02 Ago - 09 Ago 2027",
+        "noches": 7,
+        "precio": "US$ 695 (aprox. $ 1.155.020 ARS)",
+        "destacado": "Vuelo directo nocturno",
+        "fecha_ida": "2027-08-02",
+        "fecha_vuelta": "2027-08-09",
+        "actualizado_en_vivo": true,
+        "precio_ars": 1155020,
+        "precio_usd": 695
+      },
+      {
         "puesto": "🥉",
         "aerolinea": "Aerolíneas Argentinas",
         "escalas": "Directo (EZE ➔ MIA)",
-        "fechas": "06 Mar - 27 Mar 2027",
-        "noches": 21,
-        "precio": "US$ 716 (aprox. $ 1.189.920 ARS)",
+        "fechas": "28 Abr - 06 May 2027",
+        "noches": 8,
+        "precio": "US$ 605 (aprox. $ 1.005.450 ARS)",
         "destacado": "Atención en español y valijas",
-        "fecha_ida": "2027-03-06",
-        "fecha_vuelta": "2027-03-27",
+        "fecha_ida": "2027-04-28",
+        "fecha_vuelta": "2027-05-06",
         "actualizado_en_vivo": true,
-        "precio_ars": 1189920,
-        "precio_usd": 716
+        "precio_ars": 1005450,
+        "precio_usd": 605
       }
     ],
     "hoteles": [
@@ -8939,8 +8973,8 @@
       "posicion_pct": 8,
       "rango_min": "US$ 605",
       "rango_max": "US$ 753",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
-      "texto_pin": "US$ 605 · mínimo vigente",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (65 lecturas).",
+      "texto_pin": "US$ 607 · mínimo vigente",
       "consejo": "Tarifa de ida y vuelta muy competitiva con 1 escala corta (Avianca / Copa). Se ubica cerca del piso habitual de los últimos 60 días.",
       "historial_dias": [
         "Hace 52 d",
@@ -8952,12 +8986,12 @@
       "historial_valores": [
         608,
         608,
-        608,
         605,
-        605
+        605,
+        607
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 64,
+      "observaciones_reales": 65,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "us",
@@ -8965,7 +8999,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 5 días · Detectado por Rolli hace 25 hs",
+      "subtitulo": "Salida en 5 días · Detectado por Rolli hace 28 hs",
       "aerolinea": "Tickets",
       "escalas": "1 escala corta",
       "fechas": "03 Dic - 10 Dic 2026",
@@ -8981,15 +9015,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20EZE%20on%202026-12-03%20through%202026-12-10&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-03/2026-12-10?affilid=flightbot",
       "fechas_texto": "03 Dic - 10 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:42.781191+00:00",
+      "actualizado_at": "2026-11-28T20:09:42.720187+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T16:17:58",
-      "antiguedad_hs": 24.8
+      "antiguedad_hs": 27.9
     },
     "salidas_reales_cazadas": {
       "iata": "MIA",
       "ciudad": "Miami & Sur de Florida",
-      "actualizado_at": "2026-11-28T17:08:42.781191+00:00",
+      "actualizado_at": "2026-11-28T20:09:42.720187+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9014,7 +9048,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-01-28/2027-02-12?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-27T22:02:54",
-            "antiguedad_hs": 19.1,
+            "antiguedad_hs": 22.1,
             "es_real_aviasales": true
           },
           {
@@ -9032,7 +9066,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-03/2026-12-10?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-27T16:17:58",
-            "antiguedad_hs": 24.8,
+            "antiguedad_hs": 27.9,
             "es_real_aviasales": true
           },
           {
@@ -9050,7 +9084,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-15/2026-12-29?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-25T22:38:11",
-            "antiguedad_hs": 66.5,
+            "antiguedad_hs": 69.5,
             "es_real_aviasales": true
           }
         ]
@@ -9077,12 +9111,30 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-03-18/2027-03-31?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-28T17:03:09",
-            "antiguedad_hs": 0.1,
+            "antiguedad_hs": 3.1,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
+            "fecha_ida": "2027-08-02",
+            "fecha_vuelta": "2027-08-09",
+            "fechas_texto": "02 Ago - 09 Ago 2027",
+            "noches": 7,
+            "dias_restantes": 247,
+            "precio_usd": 695,
+            "precio_ars": 1155000,
+            "precio_texto": "US$ 695",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20EZE%20on%202027-08-02%20through%202027-08-09&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-08-02/2027-08-09?affilid=flightbot",
+            "aerolinea_gate": "Gotogate",
+            "found_at": "2026-11-28T20:07:50",
+            "antiguedad_hs": 0.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-04-28",
             "fecha_vuelta": "2027-05-06",
             "fechas_texto": "28 Abr - 06 May 2027",
@@ -9095,7 +9147,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-04-28/2027-05-06?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-27T17:32:46",
-            "antiguedad_hs": 23.6,
+            "antiguedad_hs": 26.6,
             "es_real_aviasales": true
           }
         ]
@@ -9124,7 +9176,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-01-28/2027-02-12?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-27T22:02:54",
-              "antiguedad_hs": 19.1,
+              "antiguedad_hs": 22.1,
               "es_real_aviasales": true
             },
             {
@@ -9142,7 +9194,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-03/2026-12-10?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-27T16:17:58",
-              "antiguedad_hs": 24.8,
+              "antiguedad_hs": 27.9,
               "es_real_aviasales": true
             },
             {
@@ -9160,7 +9212,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-15/2026-12-29?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-25T22:38:11",
-              "antiguedad_hs": 66.5,
+              "antiguedad_hs": 69.5,
               "es_real_aviasales": true
             }
           ]
@@ -9188,12 +9240,30 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-03-18/2027-03-31?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-28T17:03:09",
-            "antiguedad_hs": 0.1,
+            "antiguedad_hs": 3.1,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
+            "fecha_ida": "2027-08-02",
+            "fecha_vuelta": "2027-08-09",
+            "fechas_texto": "02 Ago - 09 Ago 2027",
+            "noches": 7,
+            "dias_restantes": 247,
+            "precio_usd": 695,
+            "precio_ars": 1155000,
+            "precio_texto": "US$ 695",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20EZE%20on%202027-08-02%20through%202027-08-09&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-08-02/2027-08-09?affilid=flightbot",
+            "aerolinea_gate": "Gotogate",
+            "found_at": "2026-11-28T20:07:50",
+            "antiguedad_hs": 0.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-04-28",
             "fecha_vuelta": "2027-05-06",
             "fechas_texto": "28 Abr - 06 May 2027",
@@ -9206,7 +9276,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-04-28/2027-05-06?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-27T17:32:46",
-            "antiguedad_hs": 23.6,
+            "antiguedad_hs": 26.6,
             "es_real_aviasales": true
           }
         ]
@@ -9226,7 +9296,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-03-18/2027-03-31?affilid=flightbot",
         "aerolinea_gate": "Farera",
         "found_at": "2026-11-28T17:03:09",
-        "antiguedad_hs": 0.1,
+        "antiguedad_hs": 3.1,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -9253,7 +9323,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-01-28/2027-02-12?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-27T22:02:54",
-              "antiguedad_hs": 19.1,
+              "antiguedad_hs": 22.1,
               "es_real_aviasales": true
             },
             {
@@ -9271,7 +9341,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-03/2026-12-10?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-27T16:17:58",
-              "antiguedad_hs": 24.8,
+              "antiguedad_hs": 27.9,
               "es_real_aviasales": true
             },
             {
@@ -9289,7 +9359,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2026-12-15/2026-12-29?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-25T22:38:11",
-              "antiguedad_hs": 66.5,
+              "antiguedad_hs": 69.5,
               "es_real_aviasales": true
             }
           ]
@@ -9316,12 +9386,30 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-03-18/2027-03-31?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-28T17:03:09",
-              "antiguedad_hs": 0.1,
+              "antiguedad_hs": 3.1,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "🗓️ Opción 2",
+              "fecha_ida": "2027-08-02",
+              "fecha_vuelta": "2027-08-09",
+              "fechas_texto": "02 Ago - 09 Ago 2027",
+              "noches": 7,
+              "dias_restantes": 247,
+              "precio_usd": 695,
+              "precio_ars": 1155000,
+              "precio_texto": "US$ 695",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MIA%20from%20EZE%20on%202027-08-02%20through%202027-08-09&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-08-02/2027-08-09?affilid=flightbot",
+              "aerolinea_gate": "Gotogate",
+              "found_at": "2026-11-28T20:07:50",
+              "antiguedad_hs": 0.0,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "🗓️ Opción 3",
               "fecha_ida": "2027-04-28",
               "fecha_vuelta": "2027-05-06",
               "fechas_texto": "28 Abr - 06 May 2027",
@@ -9334,7 +9422,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mia/2027-04-28/2027-05-06?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-27T17:32:46",
-              "antiguedad_hs": 23.6,
+              "antiguedad_hs": 26.6,
               "es_real_aviasales": true
             }
           ]
@@ -9502,7 +9590,7 @@
     "salidas_reales_cazadas": {
       "iata": "MCO",
       "ciudad": "Orlando (Disney & Universal)",
-      "actualizado_at": "2026-11-28T17:08:42.973696+00:00",
+      "actualizado_at": "2026-11-28T20:09:42.918093+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9535,7 +9623,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mco/2027-07-07/2027-07-21?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T15:08:05",
-            "antiguedad_hs": 2.0,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           }
         ]
@@ -9563,7 +9651,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mco/2027-07-07/2027-07-21?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T15:08:05",
-            "antiguedad_hs": 2.0,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           }
         ]
@@ -9583,7 +9671,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mco/2027-07-07/2027-07-21?affilid=flightbot",
         "aerolinea_gate": "City.Travel",
         "found_at": "2026-11-28T15:08:05",
-        "antiguedad_hs": 2.0,
+        "antiguedad_hs": 5.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -9618,7 +9706,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mco/2027-07-07/2027-07-21?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T15:08:05",
-              "antiguedad_hs": 2.0,
+              "antiguedad_hs": 5.0,
               "es_real_aviasales": true
             }
           ]
@@ -9736,7 +9824,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 657",
       "rango_max": "US$ 783",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
       "texto_pin": "US$ 660 · mínimo vigente",
       "consejo": "Arajet y Copa tienen asientos en clase promo para viajar al Caribe. Excelente oportunidad para anticipar compras.",
       "historial_dias": [
@@ -9748,13 +9836,13 @@
       ],
       "historial_valores": [
         713,
-        713,
         663,
+        660,
         660,
         660
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "mx",
@@ -9762,7 +9850,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 81 días · Detectado por Rolli hace 24 hs",
+      "subtitulo": "Salida en 81 días · Detectado por Rolli hace 27 hs",
       "aerolinea": "City.Travel",
       "escalas": "1 escala corta",
       "fechas": "17 Feb - 27 Feb 2027",
@@ -9778,15 +9866,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CUN%20from%20EZE%20on%202027-02-17%20through%202027-02-27&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-02-17/2027-02-27?affilid=flightbot",
       "fechas_texto": "17 Feb - 27 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:43.184126+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.110572+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T17:36:38",
-      "antiguedad_hs": 23.5
+      "antiguedad_hs": 26.6
     },
     "salidas_reales_cazadas": {
       "iata": "CUN",
       "ciudad": "Cancún & Riviera Maya",
-      "actualizado_at": "2026-11-28T17:08:43.184126+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.110572+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9811,7 +9899,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2026-12-24/2027-01-03?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-28T07:43:15",
-            "antiguedad_hs": 9.4,
+            "antiguedad_hs": 12.4,
             "es_real_aviasales": true
           },
           {
@@ -9829,7 +9917,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-02-17/2027-02-27?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-27T17:36:38",
-            "antiguedad_hs": 23.5,
+            "antiguedad_hs": 26.6,
             "es_real_aviasales": true
           },
           {
@@ -9847,7 +9935,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-01-05/2027-01-12?affilid=flightbot",
             "aerolinea_gate": "Turna.com",
             "found_at": "2026-11-26T19:35:18",
-            "antiguedad_hs": 45.6,
+            "antiguedad_hs": 48.6,
             "es_real_aviasales": true
           }
         ]
@@ -9884,7 +9972,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2026-12-24/2027-01-03?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-28T07:43:15",
-              "antiguedad_hs": 9.4,
+              "antiguedad_hs": 12.4,
               "es_real_aviasales": true
             },
             {
@@ -9902,7 +9990,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-02-17/2027-02-27?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T17:36:38",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.6,
               "es_real_aviasales": true
             },
             {
@@ -9920,7 +10008,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Turna.com",
               "found_at": "2026-11-26T19:35:18",
-              "antiguedad_hs": 45.6,
+              "antiguedad_hs": 48.6,
               "es_real_aviasales": true
             }
           ]
@@ -9959,7 +10047,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2026-12-24/2027-01-03?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-28T07:43:15",
-              "antiguedad_hs": 9.4,
+              "antiguedad_hs": 12.4,
               "es_real_aviasales": true
             },
             {
@@ -9977,7 +10065,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-02-17/2027-02-27?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-27T17:36:38",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.6,
               "es_real_aviasales": true
             },
             {
@@ -9995,7 +10083,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cun/2027-01-05/2027-01-12?affilid=flightbot",
               "aerolinea_gate": "Turna.com",
               "found_at": "2026-11-26T19:35:18",
-              "antiguedad_hs": 45.6,
+              "antiguedad_hs": 48.6,
               "es_real_aviasales": true
             }
           ]
@@ -10123,7 +10211,7 @@
       "posicion_pct": 28,
       "rango_min": "US$ 623",
       "rango_max": "US$ 820",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (49 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (50 lecturas).",
       "texto_pin": "US$ 678 · mínimo vigente",
       "consejo": "Copa (vía PTY) y Avianca (vía BOG) ofrecen las tarifas más bajas; Aeroméxico opera el vuelo directo en Boeing 787 Dreamliner.",
       "historial_dias": [
@@ -10136,18 +10224,18 @@
       "historial_valores": [
         810,
         810,
-        810,
+        678,
         678,
         678
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 49,
+      "observaciones_reales": 50,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "MEX",
       "ciudad": "Ciudad de México (CDMX) & Teotihuacán",
-      "actualizado_at": "2026-11-28T17:08:43.379609+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.345027+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10172,7 +10260,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-02-08/2027-02-21?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-27T02:52:30",
-            "antiguedad_hs": 38.3,
+            "antiguedad_hs": 41.3,
             "es_real_aviasales": true
           },
           {
@@ -10190,7 +10278,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2026-12-10/2026-12-23?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-26T10:50:26",
-            "antiguedad_hs": 54.3,
+            "antiguedad_hs": 57.3,
             "es_real_aviasales": true
           }
         ]
@@ -10217,7 +10305,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-03-23/2027-04-03?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-28T06:39:29",
-            "antiguedad_hs": 10.5,
+            "antiguedad_hs": 13.5,
             "es_real_aviasales": true
           }
         ]
@@ -10246,7 +10334,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-02-08/2027-02-21?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-27T02:52:30",
-              "antiguedad_hs": 38.3,
+              "antiguedad_hs": 41.3,
               "es_real_aviasales": true
             },
             {
@@ -10264,7 +10352,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2026-12-10/2026-12-23?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T10:50:26",
-              "antiguedad_hs": 54.3,
+              "antiguedad_hs": 57.3,
               "es_real_aviasales": true
             }
           ]
@@ -10292,7 +10380,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-03-23/2027-04-03?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-28T06:39:29",
-            "antiguedad_hs": 10.5,
+            "antiguedad_hs": 13.5,
             "es_real_aviasales": true
           }
         ]
@@ -10312,7 +10400,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-03-23/2027-04-03?affilid=flightbot",
         "aerolinea_gate": "Biletix",
         "found_at": "2026-11-28T06:39:29",
-        "antiguedad_hs": 10.5,
+        "antiguedad_hs": 13.5,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -10339,7 +10427,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-02-08/2027-02-21?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-27T02:52:30",
-              "antiguedad_hs": 38.3,
+              "antiguedad_hs": 41.3,
               "es_real_aviasales": true
             },
             {
@@ -10357,7 +10445,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2026-12-10/2026-12-23?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T10:50:26",
-              "antiguedad_hs": 54.3,
+              "antiguedad_hs": 57.3,
               "es_real_aviasales": true
             }
           ]
@@ -10384,7 +10472,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-03-23/2027-04-03?affilid=flightbot",
               "aerolinea_gate": "Biletix",
               "found_at": "2026-11-28T06:39:29",
-              "antiguedad_hs": 10.5,
+              "antiguedad_hs": 13.5,
               "es_real_aviasales": true
             }
           ]
@@ -10394,7 +10482,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 72 días · Detectado por Rolli hace 38 hs",
+      "subtitulo": "Salida en 72 días · Detectado por Rolli hace 41 hs",
       "aerolinea": "Kupi.com",
       "fechas": "08 Feb - 21 Feb 2027",
       "fechas_texto": "08 Feb - 21 Feb 2027",
@@ -10408,10 +10496,10 @@
       "precio_usd": "aprox. $ 1.301.300 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MEX%20from%20EZE%20on%202027-02-08%20through%202027-02-21&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mex/2027-02-08/2027-02-21?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:43.379609+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.345027+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T02:52:30",
-      "antiguedad_hs": 38.3
+      "antiguedad_hs": 41.3
     }
   },
   {
@@ -10524,7 +10612,7 @@
       "posicion_pct": 30,
       "rango_min": "US$ 494",
       "rango_max": "US$ 778",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
       "texto_pin": "US$ 578 · mínimo vigente",
       "consejo": "Arajet vía Santo Domingo ofrece la tarifa más económica del año con 1 valija carry-on incluida.",
       "historial_dias": [
@@ -10536,13 +10624,13 @@
       ],
       "historial_valores": [
         496,
-        496,
         620,
+        578,
         578,
         578
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "do",
@@ -10550,26 +10638,26 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 39 días · Detectado por Rolli hace 46 hs",
-      "aerolinea": "Farera",
+      "subtitulo": "Salida en 26 días · Detectado por Rolli hace 3 hs",
+      "aerolinea": "Gotogate",
       "escalas": "1 escala corta",
-      "fechas": "06 Ene - 13 Ene 2027",
-      "fecha_ida": "2027-01-06",
-      "fecha_vuelta": "2027-01-13",
-      "noches": 7,
-      "dias_para_el_vuelo": 39,
-      "precio": "US$ 749",
-      "precio_usd": "aprox. $ 1.244.800 ARS",
-      "precio_ars": 1244800,
-      "precio_usd_num": 749,
+      "fechas": "24 Dic - 03 Ene 2027",
+      "fecha_ida": "2026-12-24",
+      "fecha_vuelta": "2027-01-03",
+      "noches": 10,
+      "dias_para_el_vuelo": 26,
+      "precio": "US$ 775",
+      "precio_usd": "aprox. $ 1.288.000 ARS",
+      "precio_ars": 1288000,
+      "precio_usd_num": 775,
       "ahorro_porcentaje": "22% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-06/2027-01-13?affilid=flightbot",
-      "fechas_texto": "06 Ene - 13 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:43.602630+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202026-12-24%20through%202027-01-03&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-24/2027-01-03?affilid=flightbot",
+      "fechas_texto": "24 Dic - 03 Ene 2027",
+      "actualizado_at": "2026-11-28T20:09:43.648061+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-26T19:34:48",
-      "antiguedad_hs": 45.6,
+      "found_at": "2026-11-28T16:46:27",
+      "antiguedad_hs": 3.4,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 25,
       "precio_promedio_7d": 660
@@ -10577,7 +10665,7 @@
     "salidas_reales_cazadas": {
       "iata": "PUJ",
       "ciudad": "Punta Cana",
-      "actualizado_at": "2026-11-28T17:08:43.602630+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.648061+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10602,43 +10690,43 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-24/2027-01-03?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T16:46:27",
-            "antiguedad_hs": 0.4,
+            "antiguedad_hs": 3.4,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "⚡ Opción 2",
-            "fecha_ida": "2027-01-01",
-            "fecha_vuelta": "2027-01-13",
-            "fechas_texto": "01 Ene - 13 Ene 2027",
-            "noches": 12,
-            "dias_restantes": 34,
-            "precio_usd": 1034,
-            "precio_ars": 1718400,
-            "precio_texto": "US$ 1034",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-01%20through%202027-01-13&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-01/2027-01-13?affilid=flightbot",
-            "aerolinea_gate": "Kupi.com",
-            "found_at": "2026-11-28T17:06:33",
-            "antiguedad_hs": 0.0,
+            "fecha_ida": "2026-12-15",
+            "fecha_vuelta": "2026-12-22",
+            "fechas_texto": "15 Dic - 22 Dic 2026",
+            "noches": 7,
+            "dias_restantes": 17,
+            "precio_usd": 800,
+            "precio_ars": 1329500,
+            "precio_texto": "US$ 800",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202026-12-15%20through%202026-12-22&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-15/2026-12-22?affilid=flightbot",
+            "aerolinea_gate": "Kiwi.com",
+            "found_at": "2026-11-28T17:22:45",
+            "antiguedad_hs": 2.8,
             "es_real_aviasales": true
           },
           {
             "opcion": 3,
             "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2027-01-06",
-            "fecha_vuelta": "2027-01-13",
-            "fechas_texto": "06 Ene - 13 Ene 2027",
-            "noches": 7,
-            "dias_restantes": 39,
-            "precio_usd": 749,
-            "precio_ars": 1244800,
-            "precio_texto": "US$ 749",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-06/2027-01-13?affilid=flightbot",
-            "aerolinea_gate": "Farera",
-            "found_at": "2026-11-26T19:34:48",
-            "antiguedad_hs": 45.6,
+            "fecha_ida": "2027-01-04",
+            "fecha_vuelta": "2027-01-14",
+            "fechas_texto": "04 Ene - 14 Ene 2027",
+            "noches": 10,
+            "dias_restantes": 37,
+            "precio_usd": 1003,
+            "precio_ars": 1666900,
+            "precio_texto": "US$ 1003",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-04%20through%202027-01-14&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-04/2027-01-14?affilid=flightbot",
+            "aerolinea_gate": "Kupi.com",
+            "found_at": "2026-11-28T18:00:12",
+            "antiguedad_hs": 2.2,
             "es_real_aviasales": true
           }
         ]
@@ -10665,7 +10753,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-06-26/2027-07-03?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T12:21:42",
-            "antiguedad_hs": 4.8,
+            "antiguedad_hs": 7.8,
             "es_real_aviasales": true
           }
         ]
@@ -10694,43 +10782,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-24/2027-01-03?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T16:46:27",
-              "antiguedad_hs": 0.4,
+              "antiguedad_hs": 3.4,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2027-01-01",
-              "fecha_vuelta": "2027-01-13",
-              "fechas_texto": "01 Ene - 13 Ene 2027",
-              "noches": 12,
-              "dias_restantes": 34,
-              "precio_usd": 1034,
-              "precio_ars": 1718400,
-              "precio_texto": "US$ 1034",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-01%20through%202027-01-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-01/2027-01-13?affilid=flightbot",
-              "aerolinea_gate": "Kupi.com",
-              "found_at": "2026-11-28T17:06:33",
-              "antiguedad_hs": 0.0,
+              "fecha_ida": "2026-12-15",
+              "fecha_vuelta": "2026-12-22",
+              "fechas_texto": "15 Dic - 22 Dic 2026",
+              "noches": 7,
+              "dias_restantes": 17,
+              "precio_usd": 800,
+              "precio_ars": 1329500,
+              "precio_texto": "US$ 800",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202026-12-15%20through%202026-12-22&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-15/2026-12-22?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-28T17:22:45",
+              "antiguedad_hs": 2.8,
               "es_real_aviasales": true
             },
             {
               "opcion": 3,
               "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-06",
-              "fecha_vuelta": "2027-01-13",
-              "fechas_texto": "06 Ene - 13 Ene 2027",
-              "noches": 7,
-              "dias_restantes": 39,
-              "precio_usd": 749,
-              "precio_ars": 1244800,
-              "precio_texto": "US$ 749",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-06/2027-01-13?affilid=flightbot",
-              "aerolinea_gate": "Farera",
-              "found_at": "2026-11-26T19:34:48",
-              "antiguedad_hs": 45.6,
+              "fecha_ida": "2027-01-04",
+              "fecha_vuelta": "2027-01-14",
+              "fechas_texto": "04 Ene - 14 Ene 2027",
+              "noches": 10,
+              "dias_restantes": 37,
+              "precio_usd": 1003,
+              "precio_ars": 1666900,
+              "precio_texto": "US$ 1003",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-04%20through%202027-01-14&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-04/2027-01-14?affilid=flightbot",
+              "aerolinea_gate": "Kupi.com",
+              "found_at": "2026-11-28T18:00:12",
+              "antiguedad_hs": 2.2,
               "es_real_aviasales": true
             }
           ]
@@ -10758,7 +10846,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-06-26/2027-07-03?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T12:21:42",
-            "antiguedad_hs": 4.8,
+            "antiguedad_hs": 7.8,
             "es_real_aviasales": true
           }
         ]
@@ -10778,7 +10866,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-06-26/2027-07-03?affilid=flightbot",
         "aerolinea_gate": "Trip.com",
         "found_at": "2026-11-28T12:21:42",
-        "antiguedad_hs": 4.8,
+        "antiguedad_hs": 7.8,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -10805,43 +10893,43 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-24/2027-01-03?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T16:46:27",
-              "antiguedad_hs": 0.4,
+              "antiguedad_hs": 3.4,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
-              "fecha_ida": "2027-01-01",
-              "fecha_vuelta": "2027-01-13",
-              "fechas_texto": "01 Ene - 13 Ene 2027",
-              "noches": 12,
-              "dias_restantes": 34,
-              "precio_usd": 1034,
-              "precio_ars": 1718400,
-              "precio_texto": "US$ 1034",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-01%20through%202027-01-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-01/2027-01-13?affilid=flightbot",
-              "aerolinea_gate": "Kupi.com",
-              "found_at": "2026-11-28T17:06:33",
-              "antiguedad_hs": 0.0,
+              "fecha_ida": "2026-12-15",
+              "fecha_vuelta": "2026-12-22",
+              "fechas_texto": "15 Dic - 22 Dic 2026",
+              "noches": 7,
+              "dias_restantes": 17,
+              "precio_usd": 800,
+              "precio_ars": 1329500,
+              "precio_texto": "US$ 800",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202026-12-15%20through%202026-12-22&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2026-12-15/2026-12-22?affilid=flightbot",
+              "aerolinea_gate": "Kiwi.com",
+              "found_at": "2026-11-28T17:22:45",
+              "antiguedad_hs": 2.8,
               "es_real_aviasales": true
             },
             {
               "opcion": 3,
               "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-06",
-              "fecha_vuelta": "2027-01-13",
-              "fechas_texto": "06 Ene - 13 Ene 2027",
-              "noches": 7,
-              "dias_restantes": 39,
-              "precio_usd": 749,
-              "precio_ars": 1244800,
-              "precio_texto": "US$ 749",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-06%20through%202027-01-13&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-06/2027-01-13?affilid=flightbot",
-              "aerolinea_gate": "Farera",
-              "found_at": "2026-11-26T19:34:48",
-              "antiguedad_hs": 45.6,
+              "fecha_ida": "2027-01-04",
+              "fecha_vuelta": "2027-01-14",
+              "fechas_texto": "04 Ene - 14 Ene 2027",
+              "noches": 10,
+              "dias_restantes": 37,
+              "precio_usd": 1003,
+              "precio_ars": 1666900,
+              "precio_texto": "US$ 1003",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PUJ%20from%20EZE%20on%202027-01-04%20through%202027-01-14&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-01-04/2027-01-14?affilid=flightbot",
+              "aerolinea_gate": "Kupi.com",
+              "found_at": "2026-11-28T18:00:12",
+              "antiguedad_hs": 2.2,
               "es_real_aviasales": true
             }
           ]
@@ -10868,7 +10956,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/puj/2027-06-26/2027-07-03?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T12:21:42",
-              "antiguedad_hs": 4.8,
+              "antiguedad_hs": 7.8,
               "es_real_aviasales": true
             }
           ]
@@ -10986,7 +11074,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 559",
       "rango_max": "US$ 722",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
       "texto_pin": "US$ 559 · mínimo vigente",
       "consejo": "Avianca vía Bogotá perforó los US$ 700. Quedan pocos cupos con esta tarifa para primavera/otoño fuera de huracanes.",
       "historial_dias": [
@@ -10997,14 +11085,14 @@
         "Hoy"
       ],
       "historial_valores": [
-        562,
         610,
         610,
+        559,
         559,
         559
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "aw",
@@ -11012,7 +11100,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 38 días · Detectado por Rolli hace minutos",
+      "subtitulo": "Salida en 38 días · Detectado por Rolli hace 3 hs",
       "aerolinea": "Aviakassa",
       "escalas": "1 escala corta",
       "fechas": "05 Ene - 13 Ene 2027",
@@ -11028,15 +11116,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AUA%20from%20EZE%20on%202027-01-05%20through%202027-01-13&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-01-05/2027-01-13?affilid=flightbot",
       "fechas_texto": "05 Ene - 13 Ene 2027",
-      "actualizado_at": "2026-11-28T17:08:43.789356+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.891882+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T17:06:12",
-      "antiguedad_hs": 0.0
+      "antiguedad_hs": 3.1
     },
     "salidas_reales_cazadas": {
       "iata": "AUA",
       "ciudad": "Aruba (Caribe Holandés)",
-      "actualizado_at": "2026-11-28T17:08:43.789356+00:00",
+      "actualizado_at": "2026-11-28T20:09:43.891882+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11061,7 +11149,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-01-05/2027-01-13?affilid=flightbot",
             "aerolinea_gate": "Aviakassa",
             "found_at": "2026-11-28T17:06:12",
-            "antiguedad_hs": 0.0,
+            "antiguedad_hs": 3.1,
             "es_real_aviasales": true
           }
         ]
@@ -11088,7 +11176,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-06-27/2027-07-04?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-27T05:14:46",
-            "antiguedad_hs": 35.9,
+            "antiguedad_hs": 38.9,
             "es_real_aviasales": true
           },
           {
@@ -11106,7 +11194,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-03-03/2027-03-11?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-27T12:37:20",
-            "antiguedad_hs": 28.5,
+            "antiguedad_hs": 31.5,
             "es_real_aviasales": true
           }
         ]
@@ -11135,7 +11223,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-01-05/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Aviakassa",
               "found_at": "2026-11-28T17:06:12",
-              "antiguedad_hs": 0.0,
+              "antiguedad_hs": 3.1,
               "es_real_aviasales": true
             }
           ]
@@ -11163,7 +11251,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-06-27/2027-07-04?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-27T05:14:46",
-            "antiguedad_hs": 35.9,
+            "antiguedad_hs": 38.9,
             "es_real_aviasales": true
           },
           {
@@ -11181,7 +11269,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-03-03/2027-03-11?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-27T12:37:20",
-            "antiguedad_hs": 28.5,
+            "antiguedad_hs": 31.5,
             "es_real_aviasales": true
           }
         ]
@@ -11201,7 +11289,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-06-27/2027-07-04?affilid=flightbot",
         "aerolinea_gate": "Farera",
         "found_at": "2026-11-27T05:14:46",
-        "antiguedad_hs": 35.9,
+        "antiguedad_hs": 38.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -11228,7 +11316,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-01-05/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "Aviakassa",
               "found_at": "2026-11-28T17:06:12",
-              "antiguedad_hs": 0.0,
+              "antiguedad_hs": 3.1,
               "es_real_aviasales": true
             }
           ]
@@ -11255,7 +11343,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-06-27/2027-07-04?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-27T05:14:46",
-              "antiguedad_hs": 35.9,
+              "antiguedad_hs": 38.9,
               "es_real_aviasales": true
             },
             {
@@ -11273,7 +11361,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/aua/2027-03-03/2027-03-11?affilid=flightbot",
               "aerolinea_gate": "Wingie",
               "found_at": "2026-11-27T12:37:20",
-              "antiguedad_hs": 28.5,
+              "antiguedad_hs": 31.5,
               "es_real_aviasales": true
             }
           ]
@@ -11291,7 +11379,7 @@
     "es_cabotaje": false,
     "categoria_region": "caribe",
     "codigo_pais": "cw",
-    "precio_desde": "US$ 808",
+    "precio_desde": "US$ 750",
     "comando_tg": "/curazao",
     "resena": "El encanto neerlandés en el Caribe Sur: fachadas pastel Patrimonio UNESCO en Willemstad, 35 calas de agua turquesa cristalina (Kenepa Grandi, Cas Abao) y clima soleado fuera del cinturón de huracanes.",
     "vuelos": [
@@ -11299,29 +11387,29 @@
         "puesto": "🥇",
         "aerolinea": "Avianca",
         "escalas": "1 escala rápida (BOG)",
-        "fechas": "01 Feb - 07 Feb 2027",
-        "fecha_ida": "2027-02-01",
-        "fecha_vuelta": "2027-02-07",
+        "fechas": "26 Abr - 02 May 2027",
+        "fecha_ida": "2027-04-26",
+        "fecha_vuelta": "2027-05-02",
         "noches": 6,
-        "precio": "US$ 808 (aprox. $ 1.342.815 ARS)",
+        "precio": "US$ 750 (aprox. $ 1.246.425 ARS)",
         "destacado": "Tarifa récord",
         "actualizado_en_vivo": true,
-        "precio_usd": 808,
-        "precio_ars": 1342815
+        "precio_usd": 750,
+        "precio_ars": 1246425
       },
       {
         "puesto": "🥈",
         "aerolinea": "Copa Airlines",
         "escalas": "1 escala (PTY)",
-        "fechas": "08 Feb - 14 Feb 2027",
-        "fecha_ida": "2027-02-08",
-        "fecha_vuelta": "2027-02-14",
+        "fechas": "03 May - 09 May 2027",
+        "fecha_ida": "2027-05-03",
+        "fecha_vuelta": "2027-05-09",
         "noches": 6,
-        "precio": "US$ 808 (aprox. $ 1.342.815 ARS)",
+        "precio": "US$ 788 (aprox. $ 1.309.577 ARS)",
         "destacado": "Conexión ágil",
         "actualizado_en_vivo": true,
-        "precio_usd": 808,
-        "precio_ars": 1342815
+        "precio_usd": 788,
+        "precio_ars": 1309577
       },
       {
         "puesto": "🥉",
@@ -11331,11 +11419,11 @@
         "fecha_ida": "2027-02-15",
         "fecha_vuelta": "2027-02-21",
         "noches": 6,
-        "precio": "US$ 808 (aprox. $ 1.342.815 ARS)",
+        "precio": "US$ 833 (aprox. $ 1.384.363 ARS)",
         "destacado": "Equipaje incluido",
         "actualizado_en_vivo": true,
-        "precio_usd": 808,
-        "precio_ars": 1342815
+        "precio_usd": 833,
+        "precio_ars": 1384363
       }
     ],
     "hoteles": [
@@ -11394,7 +11482,7 @@
       "rango_min": "US$ 808",
       "rango_max": "US$ 814",
       "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (17 lecturas).",
-      "texto_pin": "US$ 808 · mínimo vigente",
+      "texto_pin": "US$ 750 · mínimo vigente",
       "consejo": "Avianca vía Bogotá y Copa vía Panamá ofrecen las conexiones más rápidas hacia Hato International (CUR).",
       "historial_dias": [
         "Hace 52 d",
@@ -11417,7 +11505,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUR",
       "ciudad": "Curazao & Willemstad",
-      "actualizado_at": "2026-11-28T17:08:44.216308+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.107013+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11435,14 +11523,14 @@
             "fechas_texto": "01 Feb - 07 Feb 2027",
             "noches": 6,
             "dias_restantes": 65,
-            "precio_usd": 808,
-            "precio_ars": 1342800,
-            "precio_texto": "US$ 808",
+            "precio_usd": 843,
+            "precio_ars": 1401000,
+            "precio_texto": "US$ 843",
             "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CUR%20from%20EZE%20on%202027-02-01%20through%202027-02-07&hl=es",
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cur/2027-02-01/2027-02-07?affilid=flightbot",
             "aerolinea_gate": "Mytrip.com",
-            "found_at": "2026-11-26T14:59:32",
-            "antiguedad_hs": 50.2,
+            "found_at": "2026-11-28T20:08:49",
+            "antiguedad_hs": 0.0,
             "es_real_aviasales": true
           }
         ]
@@ -11472,14 +11560,14 @@
               "fechas_texto": "01 Feb - 07 Feb 2027",
               "noches": 6,
               "dias_restantes": 65,
-              "precio_usd": 808,
-              "precio_ars": 1342800,
-              "precio_texto": "US$ 808",
+              "precio_usd": 843,
+              "precio_ars": 1401000,
+              "precio_texto": "US$ 843",
               "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CUR%20from%20EZE%20on%202027-02-01%20through%202027-02-07&hl=es",
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cur/2027-02-01/2027-02-07?affilid=flightbot",
               "aerolinea_gate": "Mytrip.com",
-              "found_at": "2026-11-26T14:59:32",
-              "antiguedad_hs": 50.2,
+              "found_at": "2026-11-28T20:08:49",
+              "antiguedad_hs": 0.0,
               "es_real_aviasales": true
             }
           ]
@@ -11511,14 +11599,14 @@
               "fechas_texto": "01 Feb - 07 Feb 2027",
               "noches": 6,
               "dias_restantes": 65,
-              "precio_usd": 808,
-              "precio_ars": 1342800,
-              "precio_texto": "US$ 808",
+              "precio_usd": 843,
+              "precio_ars": 1401000,
+              "precio_texto": "US$ 843",
               "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CUR%20from%20EZE%20on%202027-02-01%20through%202027-02-07&hl=es",
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cur/2027-02-01/2027-02-07?affilid=flightbot",
               "aerolinea_gate": "Mytrip.com",
-              "found_at": "2026-11-26T14:59:32",
-              "antiguedad_hs": 50.2,
+              "found_at": "2026-11-28T20:08:49",
+              "antiguedad_hs": 0.0,
               "es_real_aviasales": true
             }
           ]
@@ -11536,7 +11624,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 65 días · Detectado por Rolli hace 2 días",
+      "subtitulo": "Salida en 65 días · Detectado por Rolli hace minutos",
       "aerolinea": "Mytrip.com",
       "fechas": "01 Feb - 07 Feb 2027",
       "fechas_texto": "01 Feb - 07 Feb 2027",
@@ -11544,16 +11632,16 @@
       "fecha_vuelta": "2027-02-07",
       "noches": 6,
       "dias_para_el_vuelo": 65,
-      "precio_ars": 1342800,
-      "precio_usd_num": 808,
-      "precio": "US$ 808",
-      "precio_usd": "aprox. $ 1.342.800 ARS",
+      "precio_ars": 1401000,
+      "precio_usd_num": 843,
+      "precio": "US$ 843",
+      "precio_usd": "aprox. $ 1.401.000 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CUR%20from%20EZE%20on%202027-02-01%20through%202027-02-07&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cur/2027-02-01/2027-02-07?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:44.216308+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.107013+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-26T14:59:32",
-      "antiguedad_hs": 50.2
+      "found_at": "2026-11-28T20:08:49",
+      "antiguedad_hs": 0.0
     }
   },
   {
@@ -11692,7 +11780,7 @@
     "salidas_reales_cazadas": {
       "iata": "HAV",
       "ciudad": "La Habana & Playas de Varadero",
-      "actualizado_at": "2026-11-28T17:08:44.690288+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.556650+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11717,7 +11805,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/hav/2027-02-22/2027-03-07?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T16:35:38",
-            "antiguedad_hs": 0.6,
+            "antiguedad_hs": 3.6,
             "es_real_aviasales": true
           }
         ]
@@ -11754,7 +11842,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/hav/2027-02-22/2027-03-07?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T16:35:38",
-              "antiguedad_hs": 0.6,
+              "antiguedad_hs": 3.6,
               "es_real_aviasales": true
             }
           ]
@@ -11793,7 +11881,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/hav/2027-02-22/2027-03-07?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T16:35:38",
-              "antiguedad_hs": 0.6,
+              "antiguedad_hs": 3.6,
               "es_real_aviasales": true
             }
           ]
@@ -11811,7 +11899,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 86 días · Detectado por Rolli hace minutos",
+      "subtitulo": "Salida en 86 días · Detectado por Rolli hace 4 hs",
       "aerolinea": "City.Travel",
       "fechas": "22 Feb - 07 Mar 2027",
       "fechas_texto": "22 Feb - 07 Mar 2027",
@@ -11825,13 +11913,13 @@
       "precio_usd": "aprox. $ 1.608.700 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20HAV%20from%20EZE%20on%202027-02-22%20through%202027-03-07&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/hav/2027-02-22/2027-03-07?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:44.690288+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.556650+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T16:35:38",
-      "antiguedad_hs": 0.6,
+      "antiguedad_hs": 3.6,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 22,
-      "precio_promedio_7d": 957
+      "precio_promedio_7d": 956
     }
   },
   {
@@ -11946,7 +12034,7 @@
       "posicion_pct": 33,
       "rango_min": "US$ 590",
       "rango_max": "US$ 686",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
       "texto_pin": "US$ 622 · mínimo vigente",
       "consejo": "Con el programa Stopover de Copa Airlines podés conocer Ciudad de Panamá y San Blas hasta por 7 días sin costo adicional de pasaje aéreo.",
       "historial_dias": [
@@ -11957,20 +12045,20 @@
         "Hoy"
       ],
       "historial_valores": [
-        593,
         625,
         625,
+        622,
         622,
         622
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "PTY",
       "ciudad": "Ciudad de Panamá, San Blas & Bocas del Toro",
-      "actualizado_at": "2026-11-28T17:08:44.918667+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.794896+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11995,7 +12083,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2027-02-06/2027-02-14?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T16:53:49",
-            "antiguedad_hs": 0.2,
+            "antiguedad_hs": 3.3,
             "es_real_aviasales": true
           },
           {
@@ -12013,7 +12101,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-14/2026-12-22?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T23:41:08",
-            "antiguedad_hs": 41.5,
+            "antiguedad_hs": 44.5,
             "es_real_aviasales": true
           },
           {
@@ -12031,7 +12119,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-06/2026-12-11?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T23:17:25",
-            "antiguedad_hs": 41.9,
+            "antiguedad_hs": 44.9,
             "es_real_aviasales": true
           }
         ]
@@ -12068,7 +12156,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2027-02-06/2027-02-14?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:53:49",
-              "antiguedad_hs": 0.2,
+              "antiguedad_hs": 3.3,
               "es_real_aviasales": true
             },
             {
@@ -12086,7 +12174,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-14/2026-12-22?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T23:41:08",
-              "antiguedad_hs": 41.5,
+              "antiguedad_hs": 44.5,
               "es_real_aviasales": true
             },
             {
@@ -12104,7 +12192,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-06/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T23:17:25",
-              "antiguedad_hs": 41.9,
+              "antiguedad_hs": 44.9,
               "es_real_aviasales": true
             }
           ]
@@ -12143,7 +12231,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2027-02-06/2027-02-14?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:53:49",
-              "antiguedad_hs": 0.2,
+              "antiguedad_hs": 3.3,
               "es_real_aviasales": true
             },
             {
@@ -12161,7 +12249,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-14/2026-12-22?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T23:41:08",
-              "antiguedad_hs": 41.5,
+              "antiguedad_hs": 44.5,
               "es_real_aviasales": true
             },
             {
@@ -12179,7 +12267,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-06/2026-12-11?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T23:17:25",
-              "antiguedad_hs": 41.9,
+              "antiguedad_hs": 44.9,
               "es_real_aviasales": true
             }
           ]
@@ -12197,7 +12285,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 16 días · Detectado por Rolli hace 42 hs",
+      "subtitulo": "Salida en 16 días · Detectado por Rolli hace 44 hs",
       "aerolinea": "Trip.com",
       "fechas": "14 Dic - 22 Dic 2026",
       "fechas_texto": "14 Dic - 22 Dic 2026",
@@ -12211,10 +12299,10 @@
       "precio_usd": "aprox. $ 1.126.800 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PTY%20from%20EZE%20on%202026-12-14%20through%202026-12-22&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pty/2026-12-14/2026-12-22?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:44.918667+00:00",
+      "actualizado_at": "2026-11-28T20:09:44.794896+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T23:41:08",
-      "antiguedad_hs": 41.5
+      "antiguedad_hs": 44.5
     }
   },
   {
@@ -12329,7 +12417,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 595",
       "rango_max": "US$ 832",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
       "texto_pin": "US$ 595 · mínimo vigente",
       "consejo": "Entrar por San José (SJO) para visitar Arenal y salir desde Liberia (LIR) tras descansar en las playas de Guanacaste ahorra horas de ruta.",
       "historial_dias": [
@@ -12342,18 +12430,18 @@
       "historial_valores": [
         598,
         598,
-        598,
+        595,
         595,
         595
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "SJO",
       "ciudad": "Costa Rica: Volcán Arenal, Manuel Antonio & Guanacaste",
-      "actualizado_at": "2026-11-28T17:08:45.354674+00:00",
+      "actualizado_at": "2026-11-28T20:09:45.252905+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -12378,7 +12466,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-02-03/2027-02-10?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-26T02:02:53",
-            "antiguedad_hs": 63.1,
+            "antiguedad_hs": 66.1,
             "es_real_aviasales": true
           }
         ]
@@ -12405,7 +12493,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-03-16/2027-03-24?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T03:51:07",
-            "antiguedad_hs": 13.3,
+            "antiguedad_hs": 16.3,
             "es_real_aviasales": true
           }
         ]
@@ -12434,7 +12522,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-02-03/2027-02-10?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T02:02:53",
-              "antiguedad_hs": 63.1,
+              "antiguedad_hs": 66.1,
               "es_real_aviasales": true
             }
           ]
@@ -12462,7 +12550,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-03-16/2027-03-24?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T03:51:07",
-            "antiguedad_hs": 13.3,
+            "antiguedad_hs": 16.3,
             "es_real_aviasales": true
           }
         ]
@@ -12482,7 +12570,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-03-16/2027-03-24?affilid=flightbot",
         "aerolinea_gate": "Vayama",
         "found_at": "2026-11-28T03:51:07",
-        "antiguedad_hs": 13.3,
+        "antiguedad_hs": 16.3,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -12509,7 +12597,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-02-03/2027-02-10?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T02:02:53",
-              "antiguedad_hs": 63.1,
+              "antiguedad_hs": 66.1,
               "es_real_aviasales": true
             }
           ]
@@ -12536,7 +12624,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-03-16/2027-03-24?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T03:51:07",
-              "antiguedad_hs": 13.3,
+              "antiguedad_hs": 16.3,
               "es_real_aviasales": true
             }
           ]
@@ -12560,10 +12648,10 @@
       "precio_usd": "aprox. $ 1.186.600 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20SJO%20from%20EZE%20on%202027-02-03%20through%202027-02-10&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/sjo/2027-02-03/2027-02-10?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:45.354674+00:00",
+      "actualizado_at": "2026-11-28T20:09:45.252905+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T02:02:53",
-      "antiguedad_hs": 63.1
+      "antiguedad_hs": 66.1
     }
   },
   {
@@ -12574,7 +12662,7 @@
     "iata": "MAD",
     "tipo_ruta": "Internacional",
     "es_cabotaje": false,
-    "precio_desde": "€ 808",
+    "precio_desde": "€ 834",
     "comando_tg": "/madrid",
     "resena": "Capital europea de la cultura y la gastronomía, con el hub de trenes de alta velocidad más competitivo de Europa (Iryo, Ouigo y AVE a Barcelona por €9). Ideal para recorrer el Triángulo del Arte y hacer base para escapadas a Toledo y Segovia.",
     "vuelos": [
@@ -12582,16 +12670,16 @@
         "puesto": "🥇",
         "aerolinea": "LATAM Airlines",
         "escalas": "1 escala corta (GRU)",
-        "fechas": "10 Abr - 25 Abr 2027",
+        "fechas": "05 Abr - 20 Abr 2027",
         "noches": 15,
-        "precio": "€ 808",
+        "precio": "€ 834",
         "destacado": "Tarifa récord más baja",
-        "fecha_ida": "2027-04-10",
-        "fecha_vuelta": "2027-04-25",
+        "fecha_ida": "2027-04-05",
+        "fecha_vuelta": "2027-04-20",
         "actualizado_en_vivo": true,
-        "precio_ars": 1469849,
-        "precio_usd": 884,
-        "precio_eur": 808
+        "precio_ars": 1517146,
+        "precio_usd": 913,
+        "precio_eur": 834
       },
       {
         "puesto": "🥈",
@@ -12678,12 +12766,12 @@
       }
     ],
     "termometro": {
-      "nivel": "normal",
-      "posicion_pct": 34,
+      "nivel": "alto",
+      "posicion_pct": 45,
       "rango_min": "€ 725",
       "rango_max": "€ 969",
-      "mensaje": "Tarifa habitual frente a la mediana reciente (€ 802).",
-      "texto_pin": "€ 808 · tarifa vigente",
+      "mensaje": "Precio por encima de la mediana histórica (€ 802). Conviene activar alerta.",
+      "texto_pin": "€ 834 · tarifa vigente",
       "consejo": "Tarifa muy competitiva para vuelo con 1 escala corta en San Pablo. Se ubica cerca del piso histórico de los últimos 60 días.",
       "historial_dias": [
         "Hace 52 d",
@@ -12695,12 +12783,12 @@
       "historial_valores": [
         786,
         786,
-        786,
         782,
-        808
+        808,
+        834
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "es",
@@ -12708,7 +12796,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 70 días · Detectado por Rolli hace 7 hs",
+      "subtitulo": "Salida en 70 días · Detectado por Rolli hace 10 hs",
       "aerolinea": "Gotogate",
       "escalas": "1 escala en hub europeo",
       "fechas": "06 Feb - 20 Feb 2027",
@@ -12724,15 +12812,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-02-06%20through%202027-02-20&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-02-06/2027-02-20?affilid=flightbot",
       "fechas_texto": "06 Feb - 20 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:45.847060+00:00",
+      "actualizado_at": "2026-11-28T20:09:45.592763+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-28T10:30:52",
-      "antiguedad_hs": 6.6
+      "antiguedad_hs": 9.6
     },
     "salidas_reales_cazadas": {
       "iata": "MAD",
       "ciudad": "Madrid",
-      "actualizado_at": "2026-11-28T17:08:45.847060+00:00",
+      "actualizado_at": "2026-11-28T20:09:45.592763+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -12757,7 +12845,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-02-06/2027-02-20?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T10:30:52",
-            "antiguedad_hs": 6.6,
+            "antiguedad_hs": 9.6,
             "es_real_aviasales": true
           },
           {
@@ -12775,7 +12863,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-01-28/2027-02-18?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-26T23:26:29",
-            "antiguedad_hs": 41.7,
+            "antiguedad_hs": 44.7,
             "es_real_aviasales": true
           },
           {
@@ -12793,7 +12881,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2026-12-21/2027-01-13?affilid=flightbot",
             "aerolinea_gate": "eSky",
             "found_at": "2026-11-26T21:46:30",
-            "antiguedad_hs": 43.4,
+            "antiguedad_hs": 46.4,
             "es_real_aviasales": true
           }
         ]
@@ -12820,30 +12908,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-07-07/2027-07-21?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T15:07:41",
-            "antiguedad_hs": 2.0,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
-            "fecha_ida": "2027-04-10",
-            "fecha_vuelta": "2027-04-25",
-            "fechas_texto": "10 Abr - 25 Abr 2027",
-            "noches": 15,
-            "dias_restantes": 133,
-            "precio_usd": 886,
-            "precio_ars": 1472400,
-            "precio_texto": "US$ 886",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-04-10%20through%202027-04-25&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-04-10/2027-04-25?affilid=flightbot",
-            "aerolinea_gate": "Tickets",
-            "found_at": "2026-11-27T17:15:22",
-            "antiguedad_hs": 23.9,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-10-11",
             "fecha_vuelta": "2027-10-25",
             "fechas_texto": "11 Oct - 25 Oct 2027",
@@ -12856,7 +12926,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-10-11/2027-10-25?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-27T22:10:52",
-            "antiguedad_hs": 19.0,
+            "antiguedad_hs": 22.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
+            "fecha_ida": "2027-03-03",
+            "fecha_vuelta": "2027-03-22",
+            "fechas_texto": "03 Mar - 22 Mar 2027",
+            "noches": 19,
+            "dias_restantes": 95,
+            "precio_usd": 796,
+            "precio_ars": 1322900,
+            "precio_texto": "US$ 796",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-03-03%20through%202027-03-22&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-03-03/2027-03-22?affilid=flightbot",
+            "aerolinea_gate": "Mytrip.com",
+            "found_at": "2026-11-26T21:41:54",
+            "antiguedad_hs": 46.5,
             "es_real_aviasales": true
           }
         ]
@@ -12885,7 +12973,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-02-06/2027-02-20?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T10:30:52",
-              "antiguedad_hs": 6.6,
+              "antiguedad_hs": 9.6,
               "es_real_aviasales": true
             },
             {
@@ -12903,7 +12991,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-01-28/2027-02-18?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T23:26:29",
-              "antiguedad_hs": 41.7,
+              "antiguedad_hs": 44.7,
               "es_real_aviasales": true
             },
             {
@@ -12921,7 +13009,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2026-12-21/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "eSky",
               "found_at": "2026-11-26T21:46:30",
-              "antiguedad_hs": 43.4,
+              "antiguedad_hs": 46.4,
               "es_real_aviasales": true
             }
           ]
@@ -12949,30 +13037,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-07-07/2027-07-21?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T15:07:41",
-            "antiguedad_hs": 2.0,
+            "antiguedad_hs": 5.0,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
-            "fecha_ida": "2027-04-10",
-            "fecha_vuelta": "2027-04-25",
-            "fechas_texto": "10 Abr - 25 Abr 2027",
-            "noches": 15,
-            "dias_restantes": 133,
-            "precio_usd": 886,
-            "precio_ars": 1472400,
-            "precio_texto": "US$ 886",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-04-10%20through%202027-04-25&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-04-10/2027-04-25?affilid=flightbot",
-            "aerolinea_gate": "Tickets",
-            "found_at": "2026-11-27T17:15:22",
-            "antiguedad_hs": 23.9,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-10-11",
             "fecha_vuelta": "2027-10-25",
             "fechas_texto": "11 Oct - 25 Oct 2027",
@@ -12985,7 +13055,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-10-11/2027-10-25?affilid=flightbot",
             "aerolinea_gate": "Wingie",
             "found_at": "2026-11-27T22:10:52",
-            "antiguedad_hs": 19.0,
+            "antiguedad_hs": 22.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
+            "fecha_ida": "2027-03-03",
+            "fecha_vuelta": "2027-03-22",
+            "fechas_texto": "03 Mar - 22 Mar 2027",
+            "noches": 19,
+            "dias_restantes": 95,
+            "precio_usd": 796,
+            "precio_ars": 1322900,
+            "precio_texto": "US$ 796",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-03-03%20through%202027-03-22&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-03-03/2027-03-22?affilid=flightbot",
+            "aerolinea_gate": "Mytrip.com",
+            "found_at": "2026-11-26T21:41:54",
+            "antiguedad_hs": 46.5,
             "es_real_aviasales": true
           }
         ]
@@ -13005,7 +13093,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-07-07/2027-07-21?affilid=flightbot",
         "aerolinea_gate": "Gotogate",
         "found_at": "2026-11-28T15:07:41",
-        "antiguedad_hs": 2.0,
+        "antiguedad_hs": 5.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -13032,7 +13120,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-02-06/2027-02-20?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T10:30:52",
-              "antiguedad_hs": 6.6,
+              "antiguedad_hs": 9.6,
               "es_real_aviasales": true
             },
             {
@@ -13050,7 +13138,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-01-28/2027-02-18?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-26T23:26:29",
-              "antiguedad_hs": 41.7,
+              "antiguedad_hs": 44.7,
               "es_real_aviasales": true
             },
             {
@@ -13068,7 +13156,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2026-12-21/2027-01-13?affilid=flightbot",
               "aerolinea_gate": "eSky",
               "found_at": "2026-11-26T21:46:30",
-              "antiguedad_hs": 43.4,
+              "antiguedad_hs": 46.4,
               "es_real_aviasales": true
             }
           ]
@@ -13095,30 +13183,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-07-07/2027-07-21?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T15:07:41",
-              "antiguedad_hs": 2.0,
+              "antiguedad_hs": 5.0,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "🗓️ Opción 2",
-              "fecha_ida": "2027-04-10",
-              "fecha_vuelta": "2027-04-25",
-              "fechas_texto": "10 Abr - 25 Abr 2027",
-              "noches": 15,
-              "dias_restantes": 133,
-              "precio_usd": 886,
-              "precio_ars": 1472400,
-              "precio_texto": "US$ 886",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-04-10%20through%202027-04-25&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-04-10/2027-04-25?affilid=flightbot",
-              "aerolinea_gate": "Tickets",
-              "found_at": "2026-11-27T17:15:22",
-              "antiguedad_hs": 23.9,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "🗓️ Opción 3",
               "fecha_ida": "2027-10-11",
               "fecha_vuelta": "2027-10-25",
               "fechas_texto": "11 Oct - 25 Oct 2027",
@@ -13131,7 +13201,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-10-11/2027-10-25?affilid=flightbot",
               "aerolinea_gate": "Wingie",
               "found_at": "2026-11-27T22:10:52",
-              "antiguedad_hs": 19.0,
+              "antiguedad_hs": 22.0,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "🗓️ Opción 3",
+              "fecha_ida": "2027-03-03",
+              "fecha_vuelta": "2027-03-22",
+              "fechas_texto": "03 Mar - 22 Mar 2027",
+              "noches": 19,
+              "dias_restantes": 95,
+              "precio_usd": 796,
+              "precio_ars": 1322900,
+              "precio_texto": "US$ 796",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20MAD%20from%20EZE%20on%202027-03-03%20through%202027-03-22&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/mad/2027-03-03/2027-03-22?affilid=flightbot",
+              "aerolinea_gate": "Mytrip.com",
+              "found_at": "2026-11-26T21:41:54",
+              "antiguedad_hs": 46.5,
               "es_real_aviasales": true
             }
           ]
@@ -13148,7 +13236,7 @@
     "tipo_ruta": "Internacional",
     "es_cabotaje": false,
     "categoria_region": "europa_mundo",
-    "precio_desde": "€ 888",
+    "precio_desde": "€ 833",
     "comando_tg": "/barcelona",
     "resena": "Modernismo deslumbrante de Gaudí con la Sagrada Familia y Park Güell, callejones del Barrio Gótico, gastronomía catalana y trenes de alta velocidad AVE a Madrid en solo 2h 30m.",
     "vuelos": [
@@ -13156,26 +13244,26 @@
         "puesto": "🥇",
         "aerolinea": "Level",
         "escalas": "Directo (EZE ➔ BCN)",
-        "fechas": "31 Mar - 18 Abr 2027",
-        "noches": 18,
-        "precio": "€ 888",
+        "fechas": "28 Feb - 16 Mar 2027",
+        "noches": 16,
+        "precio": "€ 833",
         "destacado": "Vuelo directo más veloz",
-        "fecha_ida": "2027-03-31",
-        "fecha_vuelta": "2027-04-18",
+        "fecha_ida": "2027-02-28",
+        "fecha_vuelta": "2027-03-16",
         "actualizado_en_vivo": true,
-        "precio_ars": 1615379,
-        "precio_usd": 972,
-        "precio_eur": 888
+        "precio_ars": 1515327,
+        "precio_usd": 912,
+        "precio_eur": 833
       },
       {
         "puesto": "🥈",
         "aerolinea": "Iberia",
         "escalas": "1 escala corta (MAD)",
-        "fechas": "28 Mar - 18 Abr 2027",
-        "noches": 21,
+        "fechas": "31 Mar - 18 Abr 2027",
+        "noches": 18,
         "precio": "€ 888",
         "destacado": "Excelente servicio a bordo",
-        "fecha_ida": "2027-03-28",
+        "fecha_ida": "2027-03-31",
         "fecha_vuelta": "2027-04-18",
         "actualizado_en_vivo": true,
         "precio_ars": 1615379,
@@ -13186,16 +13274,16 @@
         "puesto": "🥉",
         "aerolinea": "Air Europa",
         "escalas": "1 escala (MAD)",
-        "fechas": "12 Ago - 27 Ago 2027",
-        "noches": 15,
-        "precio": "€ 920",
+        "fechas": "28 Mar - 18 Abr 2027",
+        "noches": 21,
+        "precio": "€ 888",
         "destacado": "Equipaje carry-on incluido",
-        "fecha_ida": "2027-08-12",
-        "fecha_vuelta": "2027-08-27",
+        "fecha_ida": "2027-03-28",
+        "fecha_vuelta": "2027-04-18",
         "actualizado_en_vivo": true,
-        "precio_ars": 1673590,
-        "precio_usd": 1007,
-        "precio_eur": 920
+        "precio_ars": 1615379,
+        "precio_usd": 972,
+        "precio_eur": 888
       }
     ],
     "hoteles": [
@@ -13254,10 +13342,10 @@
     "termometro": {
       "nivel": "bajo",
       "posicion_pct": 8,
-      "rango_min": "€ 888",
+      "rango_min": "€ 833",
       "rango_max": "€ 1.033",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
-      "texto_pin": "€ 888 · mínimo vigente",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (64 lecturas).",
+      "texto_pin": "€ 833 · mínimo vigente",
       "consejo": "Level ofrece el único vuelo directo sin escalas desde Ezeiza perforando los US$ 1.000.",
       "historial_dias": [
         "Hace 52 d",
@@ -13269,43 +13357,43 @@
       "historial_valores": [
         892,
         892,
-        892,
         888,
-        888
+        888,
+        833
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "es",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 79 días · Detectado por Rolli hace 45 hs",
+      "subtitulo": "Salida en 79 días · Detectado por Rolli hace 3 hs",
       "aerolinea": "Т-Банк",
       "escalas": "1 escala en hub europeo",
-      "fechas": "15 Feb - 01 Mar 2027",
+      "fechas": "15 Feb - 06 Mar 2027",
       "fecha_ida": "2027-02-15",
-      "fecha_vuelta": "2027-03-01",
-      "noches": 14,
+      "fecha_vuelta": "2027-03-06",
+      "noches": 19,
       "dias_para_el_vuelo": 79,
-      "precio": "US$ 1.108",
-      "precio_usd": "aprox. $ 1.841.400 ARS",
-      "precio_ars": 1841400,
-      "precio_usd_num": 1108,
+      "precio": "US$ 1.056",
+      "precio_usd": "aprox. $ 1.755.000 ARS",
+      "precio_ars": 1755000,
+      "precio_usd_num": 1056,
       "ahorro_porcentaje": "20% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-01&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-01?affilid=flightbot",
-      "fechas_texto": "15 Feb - 01 Mar 2027",
-      "actualizado_at": "2026-11-28T17:08:46.131427+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-06&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-06?affilid=flightbot",
+      "fechas_texto": "15 Feb - 06 Mar 2027",
+      "actualizado_at": "2026-11-28T20:09:45.791851+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-26T20:06:26",
-      "antiguedad_hs": 45.0
+      "found_at": "2026-11-28T17:18:07",
+      "antiguedad_hs": 2.9
     },
     "salidas_reales_cazadas": {
       "iata": "BCN",
       "ciudad": "Barcelona & Costa Brava",
-      "actualizado_at": "2026-11-28T17:08:46.131427+00:00",
+      "actualizado_at": "2026-11-28T20:09:45.791851+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -13319,23 +13407,41 @@
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
             "fecha_ida": "2027-02-15",
-            "fecha_vuelta": "2027-03-01",
-            "fechas_texto": "15 Feb - 01 Mar 2027",
-            "noches": 14,
+            "fecha_vuelta": "2027-03-06",
+            "fechas_texto": "15 Feb - 06 Mar 2027",
+            "noches": 19,
             "dias_restantes": 79,
-            "precio_usd": 1108,
-            "precio_ars": 1841400,
-            "precio_texto": "US$ 1108",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-01&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-01?affilid=flightbot",
+            "precio_usd": 1056,
+            "precio_ars": 1755000,
+            "precio_texto": "US$ 1056",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-06&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-06?affilid=flightbot",
             "aerolinea_gate": "Т-Банк",
-            "found_at": "2026-11-26T20:06:26",
-            "antiguedad_hs": 45.0,
+            "found_at": "2026-11-28T17:18:07",
+            "antiguedad_hs": 2.9,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "⚡ Opción 2",
+            "fecha_ida": "2027-02-09",
+            "fecha_vuelta": "2027-03-04",
+            "fechas_texto": "09 Feb - 04 Mar 2027",
+            "noches": 23,
+            "dias_restantes": 73,
+            "precio_usd": 1181,
+            "precio_ars": 1962700,
+            "precio_texto": "US$ 1181",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-09%20through%202027-03-04&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-09/2027-03-04?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T17:18:05",
+            "antiguedad_hs": 2.9,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2026-12-31",
             "fecha_vuelta": "2027-01-17",
             "fechas_texto": "31 Dic - 17 Ene 2027",
@@ -13348,32 +13454,14 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2026-12-31/2027-01-17?affilid=flightbot",
             "aerolinea_gate": "Farera",
             "found_at": "2026-11-26T20:25:10",
-            "antiguedad_hs": 44.7,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2027-01-19",
-            "fecha_vuelta": "2027-02-09",
-            "fechas_texto": "19 Ene - 09 Feb 2027",
-            "noches": 21,
-            "dias_restantes": 52,
-            "precio_usd": 1432,
-            "precio_ars": 2379800,
-            "precio_texto": "US$ 1432",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-01-19%20through%202027-02-09&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-01-19/2027-02-09?affilid=flightbot",
-            "aerolinea_gate": "Tickets",
-            "found_at": "2026-11-27T14:43:06",
-            "antiguedad_hs": 26.4,
+            "antiguedad_hs": 47.7,
             "es_real_aviasales": true
           }
         ]
       },
       "para_planificar": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (Feb 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "18% OFF",
         "ahorro_pct_num": 18,
@@ -13381,6 +13469,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-02-28",
+            "fecha_vuelta": "2027-03-16",
+            "fechas_texto": "28 Feb - 16 Mar 2027",
+            "noches": 16,
+            "dias_restantes": 92,
+            "precio_usd": 913,
+            "precio_ars": 1517300,
+            "precio_texto": "US$ 913",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-28%20through%202027-03-16&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-28/2027-03-16?affilid=flightbot",
+            "aerolinea_gate": "Wingie",
+            "found_at": "2026-11-28T17:12:27",
+            "antiguedad_hs": 3.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-31",
             "fecha_vuelta": "2027-04-18",
             "fechas_texto": "31 Mar - 18 Abr 2027",
@@ -13393,12 +13499,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-03-31/2027-04-18?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T05:01:19",
-            "antiguedad_hs": 12.1,
+            "antiguedad_hs": 15.1,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-05-02",
             "fecha_vuelta": "2027-05-24",
             "fechas_texto": "02 May - 24 May 2027",
@@ -13411,7 +13517,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-05-02/2027-05-24?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T00:54:33",
-            "antiguedad_hs": 64.2,
+            "antiguedad_hs": 67.3,
             "es_real_aviasales": true
           }
         ]
@@ -13429,23 +13535,41 @@
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
               "fecha_ida": "2027-02-15",
-              "fecha_vuelta": "2027-03-01",
-              "fechas_texto": "15 Feb - 01 Mar 2027",
-              "noches": 14,
+              "fecha_vuelta": "2027-03-06",
+              "fechas_texto": "15 Feb - 06 Mar 2027",
+              "noches": 19,
               "dias_restantes": 79,
-              "precio_usd": 1108,
-              "precio_ars": 1841400,
-              "precio_texto": "US$ 1108",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-01&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-01?affilid=flightbot",
+              "precio_usd": 1056,
+              "precio_ars": 1755000,
+              "precio_texto": "US$ 1056",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-06&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-06?affilid=flightbot",
               "aerolinea_gate": "Т-Банк",
-              "found_at": "2026-11-26T20:06:26",
-              "antiguedad_hs": 45.0,
+              "found_at": "2026-11-28T17:18:07",
+              "antiguedad_hs": 2.9,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2027-02-09",
+              "fecha_vuelta": "2027-03-04",
+              "fechas_texto": "09 Feb - 04 Mar 2027",
+              "noches": 23,
+              "dias_restantes": 73,
+              "precio_usd": 1181,
+              "precio_ars": 1962700,
+              "precio_texto": "US$ 1181",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-09%20through%202027-03-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-09/2027-03-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:18:05",
+              "antiguedad_hs": 2.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2026-12-31",
               "fecha_vuelta": "2027-01-17",
               "fechas_texto": "31 Dic - 17 Ene 2027",
@@ -13458,25 +13582,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2026-12-31/2027-01-17?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-26T20:25:10",
-              "antiguedad_hs": 44.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-19",
-              "fecha_vuelta": "2027-02-09",
-              "fechas_texto": "19 Ene - 09 Feb 2027",
-              "noches": 21,
-              "dias_restantes": 52,
-              "precio_usd": 1432,
-              "precio_ars": 2379800,
-              "precio_texto": "US$ 1432",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-01-19%20through%202027-02-09&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-01-19/2027-02-09?affilid=flightbot",
-              "aerolinea_gate": "Tickets",
-              "found_at": "2026-11-27T14:43:06",
-              "antiguedad_hs": 26.4,
+              "antiguedad_hs": 47.7,
               "es_real_aviasales": true
             }
           ]
@@ -13484,7 +13590,7 @@
       ],
       "early_bird": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (Feb 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "18% OFF",
         "ahorro_pct_num": 18,
@@ -13492,6 +13598,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-02-28",
+            "fecha_vuelta": "2027-03-16",
+            "fechas_texto": "28 Feb - 16 Mar 2027",
+            "noches": 16,
+            "dias_restantes": 92,
+            "precio_usd": 913,
+            "precio_ars": 1517300,
+            "precio_texto": "US$ 913",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-28%20through%202027-03-16&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-28/2027-03-16?affilid=flightbot",
+            "aerolinea_gate": "Wingie",
+            "found_at": "2026-11-28T17:12:27",
+            "antiguedad_hs": 3.0,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-31",
             "fecha_vuelta": "2027-04-18",
             "fechas_texto": "31 Mar - 18 Abr 2027",
@@ -13504,12 +13628,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-03-31/2027-04-18?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-28T05:01:19",
-            "antiguedad_hs": 12.1,
+            "antiguedad_hs": 15.1,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "🗓️ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-05-02",
             "fecha_vuelta": "2027-05-24",
             "fechas_texto": "02 May - 24 May 2027",
@@ -13522,7 +13646,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-05-02/2027-05-24?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T00:54:33",
-            "antiguedad_hs": 64.2,
+            "antiguedad_hs": 67.3,
             "es_real_aviasales": true
           }
         ]
@@ -13530,19 +13654,19 @@
       "early_bird_6_meses": {
         "opcion": 1,
         "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-03-31",
-        "fecha_vuelta": "2027-04-18",
-        "fechas_texto": "31 Mar - 18 Abr 2027",
-        "noches": 18,
-        "dias_restantes": 123,
-        "precio_usd": 974,
-        "precio_ars": 1618700,
-        "precio_texto": "US$ 974",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-03-31%20through%202027-04-18&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-03-31/2027-04-18?affilid=flightbot",
-        "aerolinea_gate": "Gotogate",
-        "found_at": "2026-11-28T05:01:19",
-        "antiguedad_hs": 12.1,
+        "fecha_ida": "2027-02-28",
+        "fecha_vuelta": "2027-03-16",
+        "fechas_texto": "28 Feb - 16 Mar 2027",
+        "noches": 16,
+        "dias_restantes": 92,
+        "precio_usd": 913,
+        "precio_ars": 1517300,
+        "precio_texto": "US$ 913",
+        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-28%20through%202027-03-16&hl=es",
+        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-28/2027-03-16?affilid=flightbot",
+        "aerolinea_gate": "Wingie",
+        "found_at": "2026-11-28T17:12:27",
+        "antiguedad_hs": 3.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -13558,23 +13682,41 @@
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
               "fecha_ida": "2027-02-15",
-              "fecha_vuelta": "2027-03-01",
-              "fechas_texto": "15 Feb - 01 Mar 2027",
-              "noches": 14,
+              "fecha_vuelta": "2027-03-06",
+              "fechas_texto": "15 Feb - 06 Mar 2027",
+              "noches": 19,
               "dias_restantes": 79,
-              "precio_usd": 1108,
-              "precio_ars": 1841400,
-              "precio_texto": "US$ 1108",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-01&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-01?affilid=flightbot",
+              "precio_usd": 1056,
+              "precio_ars": 1755000,
+              "precio_texto": "US$ 1056",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-15%20through%202027-03-06&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-15/2027-03-06?affilid=flightbot",
               "aerolinea_gate": "Т-Банк",
-              "found_at": "2026-11-26T20:06:26",
-              "antiguedad_hs": 45.0,
+              "found_at": "2026-11-28T17:18:07",
+              "antiguedad_hs": 2.9,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "⚡ Opción 2",
+              "fecha_ida": "2027-02-09",
+              "fecha_vuelta": "2027-03-04",
+              "fechas_texto": "09 Feb - 04 Mar 2027",
+              "noches": 23,
+              "dias_restantes": 73,
+              "precio_usd": 1181,
+              "precio_ars": 1962700,
+              "precio_texto": "US$ 1181",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-09%20through%202027-03-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-09/2027-03-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:18:05",
+              "antiguedad_hs": 2.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2026-12-31",
               "fecha_vuelta": "2027-01-17",
               "fechas_texto": "31 Dic - 17 Ene 2027",
@@ -13587,32 +13729,14 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2026-12-31/2027-01-17?affilid=flightbot",
               "aerolinea_gate": "Farera",
               "found_at": "2026-11-26T20:25:10",
-              "antiguedad_hs": 44.7,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2027-01-19",
-              "fecha_vuelta": "2027-02-09",
-              "fechas_texto": "19 Ene - 09 Feb 2027",
-              "noches": 21,
-              "dias_restantes": 52,
-              "precio_usd": 1432,
-              "precio_ars": 2379800,
-              "precio_texto": "US$ 1432",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-01-19%20through%202027-02-09&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-01-19/2027-02-09?affilid=flightbot",
-              "aerolinea_gate": "Tickets",
-              "found_at": "2026-11-27T14:43:06",
-              "antiguedad_hs": 26.4,
+              "antiguedad_hs": 47.7,
               "es_real_aviasales": true
             }
           ]
         },
         "planificar_6m": {
           "key": "planificar_6m",
-          "nombre": "Para planificar (Mar 2027)",
+          "nombre": "Para planificar (Feb 2027)",
           "nombre_corto": "+3 Meses",
           "ahorro_porcentaje": "18% OFF",
           "ahorro_pct_num": 18,
@@ -13620,6 +13744,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🗓️ Para planificar",
+              "fecha_ida": "2027-02-28",
+              "fecha_vuelta": "2027-03-16",
+              "fechas_texto": "28 Feb - 16 Mar 2027",
+              "noches": 16,
+              "dias_restantes": 92,
+              "precio_usd": 913,
+              "precio_ars": 1517300,
+              "precio_texto": "US$ 913",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20BCN%20from%20EZE%20on%202027-02-28%20through%202027-03-16&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-02-28/2027-03-16?affilid=flightbot",
+              "aerolinea_gate": "Wingie",
+              "found_at": "2026-11-28T17:12:27",
+              "antiguedad_hs": 3.0,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "🗓️ Opción 2",
               "fecha_ida": "2027-03-31",
               "fecha_vuelta": "2027-04-18",
               "fechas_texto": "31 Mar - 18 Abr 2027",
@@ -13632,12 +13774,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-03-31/2027-04-18?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-28T05:01:19",
-              "antiguedad_hs": 12.1,
+              "antiguedad_hs": 15.1,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "🗓️ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "🗓️ Opción 3",
               "fecha_ida": "2027-05-02",
               "fecha_vuelta": "2027-05-24",
               "fechas_texto": "02 May - 24 May 2027",
@@ -13650,7 +13792,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/bcn/2027-05-02/2027-05-24?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T00:54:33",
-              "antiguedad_hs": 64.2,
+              "antiguedad_hs": 67.3,
               "es_real_aviasales": true
             }
           ]
@@ -13776,7 +13918,7 @@
       "posicion_pct": 8,
       "rango_min": "€ 863",
       "rango_max": "€ 1.000",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
       "texto_pin": "€ 865 · mínimo vigente",
       "consejo": "El tren de alta velocidad Alfa Pendular conecta Lisboa con Oporto en solo 2h 45m desde € 19 reservando con anticipación.",
       "historial_dias": [
@@ -13789,18 +13931,18 @@
       "historial_valores": [
         870,
         870,
-        870,
+        865,
         865,
         865
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "LIS",
       "ciudad": "Lisboa, Sintra & Oporto",
-      "actualizado_at": "2026-11-28T17:08:46.579631+00:00",
+      "actualizado_at": "2026-11-28T20:09:46.182509+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -13833,7 +13975,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T13:36:29",
-            "antiguedad_hs": 99.5,
+            "antiguedad_hs": 102.6,
             "es_real_aviasales": true
           },
           {
@@ -13851,7 +13993,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-03-18/2027-03-25?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T23:54:18",
-            "antiguedad_hs": 89.2,
+            "antiguedad_hs": 92.3,
             "es_real_aviasales": true
           },
           {
@@ -13869,7 +14011,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-09-14/2027-09-28?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T23:55:29",
-            "antiguedad_hs": 89.2,
+            "antiguedad_hs": 92.2,
             "es_real_aviasales": true
           }
         ]
@@ -13897,7 +14039,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T13:36:29",
-            "antiguedad_hs": 99.5,
+            "antiguedad_hs": 102.6,
             "es_real_aviasales": true
           },
           {
@@ -13915,7 +14057,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-03-18/2027-03-25?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T23:54:18",
-            "antiguedad_hs": 89.2,
+            "antiguedad_hs": 92.3,
             "es_real_aviasales": true
           },
           {
@@ -13933,7 +14075,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-09-14/2027-09-28?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-24T23:55:29",
-            "antiguedad_hs": 89.2,
+            "antiguedad_hs": 92.2,
             "es_real_aviasales": true
           }
         ]
@@ -13953,7 +14095,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-04-04/2027-04-20?affilid=flightbot",
         "aerolinea_gate": "City.Travel",
         "found_at": "2026-11-24T13:36:29",
-        "antiguedad_hs": 99.5,
+        "antiguedad_hs": 102.6,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -13988,7 +14130,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-04-04/2027-04-20?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-24T13:36:29",
-              "antiguedad_hs": 99.5,
+              "antiguedad_hs": 102.6,
               "es_real_aviasales": true
             },
             {
@@ -14006,7 +14148,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-03-18/2027-03-25?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-24T23:54:18",
-              "antiguedad_hs": 89.2,
+              "antiguedad_hs": 92.3,
               "es_real_aviasales": true
             },
             {
@@ -14024,7 +14166,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lis/2027-09-14/2027-09-28?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-24T23:55:29",
-              "antiguedad_hs": 89.2,
+              "antiguedad_hs": 92.2,
               "es_real_aviasales": true
             }
           ]
@@ -14170,7 +14312,7 @@
       "posicion_pct": 44,
       "rango_min": "€ 922",
       "rango_max": "€ 1.085",
-      "mensaje": "Precio por encima de la mediana histórica (€ 951). Conviene activar alerta.",
+      "mensaje": "Precio por encima de la mediana histórica (€ 968). Conviene activar alerta.",
       "texto_pin": "€ 994 · tarifa vigente",
       "consejo": "Tarifa récord para viajar a Italia con Air Europa. Se ubica US$ 250 por debajo del promedio histórico habitual.",
       "historial_dias": [
@@ -14183,12 +14325,12 @@
       "historial_valores": [
         999,
         999,
-        999,
+        994,
         994,
         994
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "it",
@@ -14212,15 +14354,15 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202027-02-04%20through%202027-02-19&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-04/2027-02-19?affilid=flightbot",
       "fechas_texto": "04 Feb - 19 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:46.917858+00:00",
+      "actualizado_at": "2026-11-28T20:09:46.426390+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T01:14:52",
-      "antiguedad_hs": 63.9
+      "antiguedad_hs": 66.9
     },
     "salidas_reales_cazadas": {
       "iata": "FCO",
       "ciudad": "Roma",
-      "actualizado_at": "2026-11-28T17:08:46.917858+00:00",
+      "actualizado_at": "2026-11-28T20:09:46.426390+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -14233,6 +14375,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
+            "fecha_ida": "2027-02-10",
+            "fecha_vuelta": "2027-02-20",
+            "fechas_texto": "10 Feb - 20 Feb 2027",
+            "noches": 10,
+            "dias_restantes": 74,
+            "precio_usd": 1344,
+            "precio_ars": 2233600,
+            "precio_texto": "US$ 1344",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202027-02-10%20through%202027-02-20&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-10/2027-02-20?affilid=flightbot",
+            "aerolinea_gate": "Т-Банк",
+            "found_at": "2026-11-28T17:13:40",
+            "antiguedad_hs": 2.9,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2027-01-14",
             "fecha_vuelta": "2027-02-03",
             "fechas_texto": "14 Ene - 03 Feb 2027",
@@ -14245,12 +14405,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-01-14/2027-02-03?affilid=flightbot",
             "aerolinea_gate": "Kiwi.com",
             "found_at": "2026-11-28T03:38:34",
-            "antiguedad_hs": 13.5,
+            "antiguedad_hs": 16.5,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2027-02-04",
             "fecha_vuelta": "2027-02-19",
             "fechas_texto": "04 Feb - 19 Feb 2027",
@@ -14263,25 +14423,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-04/2027-02-19?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T01:14:52",
-            "antiguedad_hs": 63.9,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2026-12-25",
-            "fecha_vuelta": "2027-01-12",
-            "fechas_texto": "25 Dic - 12 Ene 2027",
-            "noches": 18,
-            "dias_restantes": 27,
-            "precio_usd": 1181,
-            "precio_ars": 1962700,
-            "precio_texto": "US$ 1181",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202026-12-25%20through%202027-01-12&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2026-12-25/2027-01-12?affilid=flightbot",
-            "aerolinea_gate": "Gotogate",
-            "found_at": "2026-11-26T12:59:02",
-            "antiguedad_hs": 52.2,
+            "antiguedad_hs": 66.9,
             "es_real_aviasales": true
           }
         ]
@@ -14308,7 +14450,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-03/2027-08-21?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:41:56",
-            "antiguedad_hs": 45.4,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           },
           {
@@ -14326,7 +14468,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-09-01/2027-09-15?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:39:41",
-            "antiguedad_hs": 45.5,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           },
           {
@@ -14344,7 +14486,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-15/2027-08-31?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:40:16",
-            "antiguedad_hs": 45.5,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           }
         ]
@@ -14361,6 +14503,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-02-10",
+              "fecha_vuelta": "2027-02-20",
+              "fechas_texto": "10 Feb - 20 Feb 2027",
+              "noches": 10,
+              "dias_restantes": 74,
+              "precio_usd": 1344,
+              "precio_ars": 2233600,
+              "precio_texto": "US$ 1344",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202027-02-10%20through%202027-02-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-10/2027-02-20?affilid=flightbot",
+              "aerolinea_gate": "Т-Банк",
+              "found_at": "2026-11-28T17:13:40",
+              "antiguedad_hs": 2.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-14",
               "fecha_vuelta": "2027-02-03",
               "fechas_texto": "14 Ene - 03 Feb 2027",
@@ -14373,12 +14533,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-01-14/2027-02-03?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T03:38:34",
-              "antiguedad_hs": 13.5,
+              "antiguedad_hs": 16.5,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-02-04",
               "fecha_vuelta": "2027-02-19",
               "fechas_texto": "04 Feb - 19 Feb 2027",
@@ -14391,25 +14551,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-04/2027-02-19?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T01:14:52",
-              "antiguedad_hs": 63.9,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2026-12-25",
-              "fecha_vuelta": "2027-01-12",
-              "fechas_texto": "25 Dic - 12 Ene 2027",
-              "noches": 18,
-              "dias_restantes": 27,
-              "precio_usd": 1181,
-              "precio_ars": 1962700,
-              "precio_texto": "US$ 1181",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202026-12-25%20through%202027-01-12&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2026-12-25/2027-01-12?affilid=flightbot",
-              "aerolinea_gate": "Gotogate",
-              "found_at": "2026-11-26T12:59:02",
-              "antiguedad_hs": 52.2,
+              "antiguedad_hs": 66.9,
               "es_real_aviasales": true
             }
           ]
@@ -14437,7 +14579,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-03/2027-08-21?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:41:56",
-            "antiguedad_hs": 45.4,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           },
           {
@@ -14455,7 +14597,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-09-01/2027-09-15?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:39:41",
-            "antiguedad_hs": 45.5,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           },
           {
@@ -14473,7 +14615,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-15/2027-08-31?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T19:40:16",
-            "antiguedad_hs": 45.5,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           }
         ]
@@ -14493,7 +14635,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-03/2027-08-21?affilid=flightbot",
         "aerolinea_gate": "Gotogate",
         "found_at": "2026-11-26T19:41:56",
-        "antiguedad_hs": 45.4,
+        "antiguedad_hs": 48.5,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -14508,6 +14650,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-02-10",
+              "fecha_vuelta": "2027-02-20",
+              "fechas_texto": "10 Feb - 20 Feb 2027",
+              "noches": 10,
+              "dias_restantes": 74,
+              "precio_usd": 1344,
+              "precio_ars": 2233600,
+              "precio_texto": "US$ 1344",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202027-02-10%20through%202027-02-20&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-10/2027-02-20?affilid=flightbot",
+              "aerolinea_gate": "Т-Банк",
+              "found_at": "2026-11-28T17:13:40",
+              "antiguedad_hs": 2.9,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-01-14",
               "fecha_vuelta": "2027-02-03",
               "fechas_texto": "14 Ene - 03 Feb 2027",
@@ -14520,12 +14680,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-01-14/2027-02-03?affilid=flightbot",
               "aerolinea_gate": "Kiwi.com",
               "found_at": "2026-11-28T03:38:34",
-              "antiguedad_hs": 13.5,
+              "antiguedad_hs": 16.5,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2027-02-04",
               "fecha_vuelta": "2027-02-19",
               "fechas_texto": "04 Feb - 19 Feb 2027",
@@ -14538,25 +14698,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-02-04/2027-02-19?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T01:14:52",
-              "antiguedad_hs": 63.9,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2026-12-25",
-              "fecha_vuelta": "2027-01-12",
-              "fechas_texto": "25 Dic - 12 Ene 2027",
-              "noches": 18,
-              "dias_restantes": 27,
-              "precio_usd": 1181,
-              "precio_ars": 1962700,
-              "precio_texto": "US$ 1181",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20FCO%20from%20EZE%20on%202026-12-25%20through%202027-01-12&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2026-12-25/2027-01-12?affilid=flightbot",
-              "aerolinea_gate": "Gotogate",
-              "found_at": "2026-11-26T12:59:02",
-              "antiguedad_hs": 52.2,
+              "antiguedad_hs": 66.9,
               "es_real_aviasales": true
             }
           ]
@@ -14583,7 +14725,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-03/2027-08-21?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-26T19:41:56",
-              "antiguedad_hs": 45.4,
+              "antiguedad_hs": 48.5,
               "es_real_aviasales": true
             },
             {
@@ -14601,7 +14743,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-09-01/2027-09-15?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-26T19:39:41",
-              "antiguedad_hs": 45.5,
+              "antiguedad_hs": 48.5,
               "es_real_aviasales": true
             },
             {
@@ -14619,7 +14761,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fco/2027-08-15/2027-08-31?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-26T19:40:16",
-              "antiguedad_hs": 45.5,
+              "antiguedad_hs": 48.5,
               "es_real_aviasales": true
             }
           ]
@@ -14757,12 +14899,12 @@
       "historial_valores": [
         1010,
         1010,
-        1010,
+        1004,
         1004,
         1004
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "fr",
@@ -14793,7 +14935,7 @@
     "salidas_reales_cazadas": {
       "iata": "CDG",
       "ciudad": "París & Île-de-France",
-      "actualizado_at": "2026-11-28T17:08:48.850120+00:00",
+      "actualizado_at": "2026-11-28T20:09:47.191882+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -14802,26 +14944,7 @@
         "nombre_corto": "3 Meses",
         "ahorro_porcentaje": "20% OFF",
         "ahorro_pct_num": 20,
-        "salidas": [
-          {
-            "opcion": 1,
-            "etiqueta_opcion": "🔥 Mejor Tarifa",
-            "fecha_ida": "2026-12-08",
-            "fecha_vuelta": "2026-12-29",
-            "fechas_texto": "08 Dic - 29 Dic 2026",
-            "noches": 21,
-            "dias_restantes": 10,
-            "precio_usd": 1188,
-            "precio_ars": 1974300,
-            "precio_texto": "US$ 1188",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CDG%20from%20EZE%20on%202026-12-08%20through%202026-12-29&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2026-12-08/2026-12-29?affilid=flightbot",
-            "aerolinea_gate": "Wingie",
-            "found_at": "2026-11-23T18:20:14",
-            "antiguedad_hs": 118.8,
-            "es_real_aviasales": true
-          }
-        ]
+        "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
@@ -14845,41 +14968,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-24T03:17:57",
-            "antiguedad_hs": 109.8,
+            "antiguedad_hs": 112.9,
             "es_real_aviasales": true
           }
         ]
       },
-      "meses": [
-        {
-          "key": "proximos_3m",
-          "nombre": "Próximos 3 meses",
-          "nombre_mes": "Próximos 3 meses",
-          "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "20% OFF",
-          "ahorro_pct_num": 20,
-          "salidas": [
-            {
-              "opcion": 1,
-              "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-29",
-              "fechas_texto": "08 Dic - 29 Dic 2026",
-              "noches": 21,
-              "dias_restantes": 10,
-              "precio_usd": 1188,
-              "precio_ars": 1974300,
-              "precio_texto": "US$ 1188",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CDG%20from%20EZE%20on%202026-12-08%20through%202026-12-29&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2026-12-08/2026-12-29?affilid=flightbot",
-              "aerolinea_gate": "Wingie",
-              "found_at": "2026-11-23T18:20:14",
-              "antiguedad_hs": 118.8,
-              "es_real_aviasales": true
-            }
-          ]
-        }
-      ],
+      "meses": [],
       "early_bird": {
         "key": "planificar_6m",
         "nombre": "Para planificar (Abr 2027)",
@@ -14902,7 +14996,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-24T03:17:57",
-            "antiguedad_hs": 109.8,
+            "antiguedad_hs": 112.9,
             "es_real_aviasales": true
           }
         ]
@@ -14922,7 +15016,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2027-04-04/2027-04-20?affilid=flightbot",
         "aerolinea_gate": "Vayama",
         "found_at": "2026-11-24T03:17:57",
-        "antiguedad_hs": 109.8,
+        "antiguedad_hs": 112.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -14933,26 +15027,7 @@
           "nombre_corto": "3 Meses",
           "ahorro_porcentaje": "20% OFF",
           "ahorro_pct_num": 20,
-          "salidas": [
-            {
-              "opcion": 1,
-              "etiqueta_opcion": "🔥 Mejor Tarifa",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-29",
-              "fechas_texto": "08 Dic - 29 Dic 2026",
-              "noches": 21,
-              "dias_restantes": 10,
-              "precio_usd": 1188,
-              "precio_ars": 1974300,
-              "precio_texto": "US$ 1188",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CDG%20from%20EZE%20on%202026-12-08%20through%202026-12-29&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2026-12-08/2026-12-29?affilid=flightbot",
-              "aerolinea_gate": "Wingie",
-              "found_at": "2026-11-23T18:20:14",
-              "antiguedad_hs": 118.8,
-              "es_real_aviasales": true
-            }
-          ]
+          "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
@@ -14976,7 +15051,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cdg/2027-04-04/2027-04-20?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-24T03:17:57",
-              "antiguedad_hs": 109.8,
+              "antiguedad_hs": 112.9,
               "es_real_aviasales": true
             }
           ]
@@ -15101,7 +15176,7 @@
       "posicion_pct": 8,
       "rango_min": "€ 915",
       "rango_max": "€ 1.120",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
       "texto_pin": "€ 915 · mínimo vigente",
       "consejo": "British Airways en vuelo directo evita trasbordos y permite llegar al hub principal de Heathrow.",
       "historial_dias": [
@@ -15114,12 +15189,12 @@
       "historial_valores": [
         920,
         920,
-        920,
+        915,
         915,
         915
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "gb",
@@ -15150,7 +15225,7 @@
     "salidas_reales_cazadas": {
       "iata": "LHR",
       "ciudad": "Londres",
-      "actualizado_at": "2026-11-28T17:08:49.574239+00:00",
+      "actualizado_at": "2026-11-28T20:09:47.817582+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -15183,7 +15258,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lhr/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-24T03:17:28",
-            "antiguedad_hs": 109.9,
+            "antiguedad_hs": 112.9,
             "es_real_aviasales": true
           }
         ]
@@ -15211,7 +15286,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lhr/2027-04-04/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-24T03:17:28",
-            "antiguedad_hs": 109.9,
+            "antiguedad_hs": 112.9,
             "es_real_aviasales": true
           }
         ]
@@ -15231,7 +15306,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lhr/2027-04-04/2027-04-20?affilid=flightbot",
         "aerolinea_gate": "Vayama",
         "found_at": "2026-11-24T03:17:28",
-        "antiguedad_hs": 109.9,
+        "antiguedad_hs": 112.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -15266,7 +15341,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/lhr/2027-04-04/2027-04-20?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-24T03:17:28",
-              "antiguedad_hs": 109.9,
+              "antiguedad_hs": 112.9,
               "es_real_aviasales": true
             }
           ]
@@ -15404,12 +15479,12 @@
       "historial_valores": [
         1260,
         1260,
-        1260,
+        1253,
         1253,
         1253
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "de",
@@ -15440,7 +15515,7 @@
     "salidas_reales_cazadas": {
       "iata": "BER",
       "ciudad": "Berlín & Cultura Vanguardista",
-      "actualizado_at": "2026-11-28T17:08:49.828880+00:00",
+      "actualizado_at": "2026-11-28T20:09:48.164077+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -15607,7 +15682,7 @@
       "posicion_pct": 8,
       "rango_min": "€ 977",
       "rango_max": "€ 1.108",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
       "texto_pin": "€ 983 · mínimo vigente",
       "consejo": "La estación de trenes del aeropuerto (Fernbahnhof) permite conectar en trenes de alta velocidad ICE a Colonia, Múnich o Zúrich.",
       "historial_dias": [
@@ -15620,12 +15695,12 @@
       "historial_valores": [
         989,
         989,
-        989,
+        983,
         983,
         983
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "de",
@@ -15656,7 +15731,7 @@
     "salidas_reales_cazadas": {
       "iata": "FRA",
       "ciudad": "Frankfurt (Hub Alemania)",
-      "actualizado_at": "2026-11-28T17:08:50.145938+00:00",
+      "actualizado_at": "2026-11-28T20:09:48.361143+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -15689,7 +15764,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fra/2027-05-10/2027-05-26?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T00:18:47",
-            "antiguedad_hs": 64.8,
+            "antiguedad_hs": 67.9,
             "es_real_aviasales": true
           }
         ]
@@ -15717,7 +15792,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fra/2027-05-10/2027-05-26?affilid=flightbot",
             "aerolinea_gate": "Gotogate",
             "found_at": "2026-11-26T00:18:47",
-            "antiguedad_hs": 64.8,
+            "antiguedad_hs": 67.9,
             "es_real_aviasales": true
           }
         ]
@@ -15737,7 +15812,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fra/2027-05-10/2027-05-26?affilid=flightbot",
         "aerolinea_gate": "Gotogate",
         "found_at": "2026-11-26T00:18:47",
-        "antiguedad_hs": 64.8,
+        "antiguedad_hs": 67.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -15772,7 +15847,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/fra/2027-05-10/2027-05-26?affilid=flightbot",
               "aerolinea_gate": "Gotogate",
               "found_at": "2026-11-26T00:18:47",
-              "antiguedad_hs": 64.8,
+              "antiguedad_hs": 67.9,
               "es_real_aviasales": true
             }
           ]
@@ -15789,7 +15864,7 @@
     "tipo_ruta": "Europa & Canales del Norte",
     "es_cabotaje": false,
     "categoria_region": "europa_mundo",
-    "precio_desde": "€ 1.124",
+    "precio_desde": "€ 1.026",
     "comando_tg": "/amsterdam",
     "codigo_pais": "nl",
     "resena": "Canales concéntricos Patrimonio UNESCO, bicicletas, museos de Van Gogh y Rembrandt, y el animado barrio Jordaan.",
@@ -15797,8 +15872,22 @@
       {
         "puesto": "Top 1 Directo KLM",
         "aerolinea": "KLM Royal Dutch Airlines",
-        "fechas": "10 May - 25 May 2027",
+        "fechas": "04 May - 25 May 2027",
         "escalas": "Vuelo Directo nocturno",
+        "precio": "€ 1.026",
+        "noches": 21,
+        "fecha_ida": "2027-05-04",
+        "fecha_vuelta": "2027-05-25",
+        "actualizado_en_vivo": true,
+        "precio_ars": 1866417,
+        "precio_usd": 1123,
+        "precio_eur": 1026
+      },
+      {
+        "puesto": "Top 2 SkyTeam",
+        "aerolinea": "Air France",
+        "fechas": "10 May - 25 May 2027",
+        "escalas": "1 escala en París (CDG)",
         "precio": "€ 1.124",
         "noches": 15,
         "fecha_ida": "2027-05-10",
@@ -15809,10 +15898,10 @@
         "precio_eur": 1124
       },
       {
-        "puesto": "Top 2 SkyTeam",
-        "aerolinea": "Air France",
+        "puesto": "Top 3 OneWorld",
+        "aerolinea": "Iberia",
         "fechas": "09 Mar - 23 Mar 2027",
-        "escalas": "1 escala en París (CDG)",
+        "escalas": "1 escala en Madrid (MAD)",
         "precio": "€ 983",
         "noches": 14,
         "fecha_ida": "2027-03-09",
@@ -15821,20 +15910,6 @@
         "precio_ars": 1788195,
         "precio_usd": 1076,
         "precio_eur": 983
-      },
-      {
-        "puesto": "Top 3 OneWorld",
-        "aerolinea": "Iberia",
-        "fechas": "24 May - 08 Jun 2027",
-        "escalas": "1 escala en Madrid (MAD)",
-        "precio": "€ 1.124",
-        "noches": 15,
-        "fecha_ida": "2027-05-24",
-        "fecha_vuelta": "2027-06-08",
-        "actualizado_en_vivo": true,
-        "precio_ars": 2044691,
-        "precio_usd": 1230,
-        "precio_eur": 1124
       }
     ],
     "hoteles": [
@@ -15873,22 +15948,22 @@
       }
     ],
     "termometro": {
-      "nivel": "alto",
-      "posicion_pct": 92,
+      "nivel": "bajo",
+      "posicion_pct": 30,
       "rango_min": "€ 982",
       "rango_max": "€ 1.130",
-      "mensaje": "Precio por encima de la mediana histórica (€ 1.068). Conviene activar alerta.",
-      "texto_pin": "€ 1.124 · tarifa vigente",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
+      "texto_pin": "€ 1.026 · mínimo vigente",
       "consejo": "Mayo y septiembre ofrecen el mejor balance de horas de luz, tulipanes y clima templado para pedalear.",
       "historial_valores": [
         1130,
         1130,
-        1130,
         1124,
-        1124
+        1124,
+        1026
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "oportunidad_relampago": {
@@ -15918,7 +15993,7 @@
     "salidas_reales_cazadas": {
       "iata": "AMS",
       "ciudad": "Ámsterdam",
-      "actualizado_at": "2026-11-28T17:08:50.338527+00:00",
+      "actualizado_at": "2026-11-28T20:09:48.557465+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -15931,7 +16006,7 @@
       },
       "para_planificar": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (May 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "18% OFF",
         "ahorro_pct_num": 18,
@@ -15939,6 +16014,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-05-04",
+            "fecha_vuelta": "2027-05-25",
+            "fechas_texto": "04 May - 25 May 2027",
+            "noches": 21,
+            "dias_restantes": 157,
+            "precio_usd": 1125,
+            "precio_ars": 1869600,
+            "precio_texto": "US$ 1125",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20EZE%20on%202027-05-04%20through%202027-05-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-05-04/2027-05-25?affilid=flightbot",
+            "aerolinea_gate": "Gotogate",
+            "found_at": "2026-11-28T19:18:52",
+            "antiguedad_hs": 0.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-09",
             "fecha_vuelta": "2027-03-23",
             "fechas_texto": "09 Mar - 23 Mar 2027",
@@ -15951,7 +16044,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-03-09/2027-03-23?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T17:47:42",
-            "antiguedad_hs": 47.4,
+            "antiguedad_hs": 50.4,
             "es_real_aviasales": true
           }
         ]
@@ -15959,7 +16052,7 @@
       "meses": [],
       "early_bird": {
         "key": "planificar_6m",
-        "nombre": "Para planificar (Mar 2027)",
+        "nombre": "Para planificar (May 2027)",
         "nombre_corto": "+3 Meses",
         "ahorro_porcentaje": "18% OFF",
         "ahorro_pct_num": 18,
@@ -15967,6 +16060,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🗓️ Para planificar",
+            "fecha_ida": "2027-05-04",
+            "fecha_vuelta": "2027-05-25",
+            "fechas_texto": "04 May - 25 May 2027",
+            "noches": 21,
+            "dias_restantes": 157,
+            "precio_usd": 1125,
+            "precio_ars": 1869600,
+            "precio_texto": "US$ 1125",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20EZE%20on%202027-05-04%20through%202027-05-25&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-05-04/2027-05-25?affilid=flightbot",
+            "aerolinea_gate": "Gotogate",
+            "found_at": "2026-11-28T19:18:52",
+            "antiguedad_hs": 0.8,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "🗓️ Opción 2",
             "fecha_ida": "2027-03-09",
             "fecha_vuelta": "2027-03-23",
             "fechas_texto": "09 Mar - 23 Mar 2027",
@@ -15979,7 +16090,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-03-09/2027-03-23?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T17:47:42",
-            "antiguedad_hs": 47.4,
+            "antiguedad_hs": 50.4,
             "es_real_aviasales": true
           }
         ]
@@ -15987,19 +16098,19 @@
       "early_bird_6_meses": {
         "opcion": 1,
         "etiqueta_opcion": "🗓️ Para planificar",
-        "fecha_ida": "2027-03-09",
-        "fecha_vuelta": "2027-03-23",
-        "fechas_texto": "09 Mar - 23 Mar 2027",
-        "noches": 14,
-        "dias_restantes": 101,
-        "precio_usd": 1078,
-        "precio_ars": 1791500,
-        "precio_texto": "US$ 1078",
-        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20EZE%20on%202027-03-09%20through%202027-03-23&hl=es",
-        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-03-09/2027-03-23?affilid=flightbot",
-        "aerolinea_gate": "Trip.com",
-        "found_at": "2026-11-26T17:47:42",
-        "antiguedad_hs": 47.4,
+        "fecha_ida": "2027-05-04",
+        "fecha_vuelta": "2027-05-25",
+        "fechas_texto": "04 May - 25 May 2027",
+        "noches": 21,
+        "dias_restantes": 157,
+        "precio_usd": 1125,
+        "precio_ars": 1869600,
+        "precio_texto": "US$ 1125",
+        "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20EZE%20on%202027-05-04%20through%202027-05-25&hl=es",
+        "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-05-04/2027-05-25?affilid=flightbot",
+        "aerolinea_gate": "Gotogate",
+        "found_at": "2026-11-28T19:18:52",
+        "antiguedad_hs": 0.8,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -16014,7 +16125,7 @@
         },
         "planificar_6m": {
           "key": "planificar_6m",
-          "nombre": "Para planificar (Mar 2027)",
+          "nombre": "Para planificar (May 2027)",
           "nombre_corto": "+3 Meses",
           "ahorro_porcentaje": "18% OFF",
           "ahorro_pct_num": 18,
@@ -16022,6 +16133,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🗓️ Para planificar",
+              "fecha_ida": "2027-05-04",
+              "fecha_vuelta": "2027-05-25",
+              "fechas_texto": "04 May - 25 May 2027",
+              "noches": 21,
+              "dias_restantes": 157,
+              "precio_usd": 1125,
+              "precio_ars": 1869600,
+              "precio_texto": "US$ 1125",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AMS%20from%20EZE%20on%202027-05-04%20through%202027-05-25&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-05-04/2027-05-25?affilid=flightbot",
+              "aerolinea_gate": "Gotogate",
+              "found_at": "2026-11-28T19:18:52",
+              "antiguedad_hs": 0.8,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "🗓️ Opción 2",
               "fecha_ida": "2027-03-09",
               "fecha_vuelta": "2027-03-23",
               "fechas_texto": "09 Mar - 23 Mar 2027",
@@ -16034,7 +16163,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ams/2027-03-09/2027-03-23?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T17:47:42",
-              "antiguedad_hs": 47.4,
+              "antiguedad_hs": 50.4,
               "es_real_aviasales": true
             }
           ]
@@ -16156,7 +16285,7 @@
       "posicion_pct": 8,
       "rango_min": "€ 1.012",
       "rango_max": "€ 1.024",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (20 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (21 lecturas).",
       "texto_pin": "€ 1.013 · mínimo vigente",
       "consejo": "ITA Airways vía Roma ofrece las conexiones más rápidas para volar al Mediterráneo oriental.",
       "historial_dias": [
@@ -16169,12 +16298,12 @@
       "historial_valores": [
         1018,
         1018,
-        1018,
+        1013,
         1013,
         1013
       ],
       "historial_formato": "€ ",
-      "observaciones_reales": 20,
+      "observaciones_reales": 21,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "gr",
@@ -16205,7 +16334,7 @@
     "salidas_reales_cazadas": {
       "iata": "ATH",
       "ciudad": "Atenas & Islas Griegas",
-      "actualizado_at": "2026-11-28T17:08:50.616149+00:00",
+      "actualizado_at": "2026-11-28T20:09:48.757457+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -16238,7 +16367,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ath/2027-04-01/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T04:54:49",
-            "antiguedad_hs": 60.2,
+            "antiguedad_hs": 63.2,
             "es_real_aviasales": true
           }
         ]
@@ -16266,7 +16395,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ath/2027-04-01/2027-04-20?affilid=flightbot",
             "aerolinea_gate": "Tickets",
             "found_at": "2026-11-26T04:54:49",
-            "antiguedad_hs": 60.2,
+            "antiguedad_hs": 63.2,
             "es_real_aviasales": true
           }
         ]
@@ -16286,7 +16415,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ath/2027-04-01/2027-04-20?affilid=flightbot",
         "aerolinea_gate": "Tickets",
         "found_at": "2026-11-26T04:54:49",
-        "antiguedad_hs": 60.2,
+        "antiguedad_hs": 63.2,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -16321,7 +16450,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ath/2027-04-01/2027-04-20?affilid=flightbot",
               "aerolinea_gate": "Tickets",
               "found_at": "2026-11-26T04:54:49",
-              "antiguedad_hs": 60.2,
+              "antiguedad_hs": 63.2,
               "es_real_aviasales": true
             }
           ]
@@ -16495,7 +16624,7 @@
     "salidas_reales_cazadas": {
       "iata": "OSL",
       "ciudad": "Oslo & Fiordos Noruegos",
-      "actualizado_at": "2026-11-28T17:08:50.864714+00:00",
+      "actualizado_at": "2026-11-28T20:09:49.119931+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -16711,7 +16840,7 @@
     "salidas_reales_cazadas": {
       "iata": "KEF",
       "ciudad": "Reikiavik & Auroras Boreales",
-      "actualizado_at": "2026-11-28T17:08:51.089352+00:00",
+      "actualizado_at": "2026-11-28T20:09:49.331772+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -16860,43 +16989,43 @@
       "consejo": "Turkish Airlines permite stopover gratuito con noche de hotel bonificada en Estambul si combinas con otros destinos.",
       "historial_valores": [
         1301,
-        1301,
         1323,
+        1316,
         1316,
         1316
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 63,
+      "observaciones_reales": 64,
       "fuente_datos": "historico_sqlite"
     },
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 10 días · Detectado por Rolli hace 45 hs",
+      "subtitulo": "Salida en 50 días · Detectado por Rolli hace 3 hs",
       "aerolinea": "Trip.com",
       "escalas": "1 escala en hub europeo",
-      "fechas": "08 Dic - 22 Dic 2026",
-      "fecha_ida": "2026-12-08",
-      "fecha_vuelta": "2026-12-22",
-      "noches": 14,
-      "dias_para_el_vuelo": 10,
-      "precio": "US$ 1.355",
-      "precio_usd": "aprox. $ 2.251.900 ARS",
-      "precio_ars": 2251900,
-      "precio_usd_num": 1355,
+      "fechas": "17 Ene - 04 Feb 2027",
+      "fecha_ida": "2027-01-17",
+      "fecha_vuelta": "2027-02-04",
+      "noches": 18,
+      "dias_para_el_vuelo": 50,
+      "precio": "US$ 1.356",
+      "precio_usd": "aprox. $ 2.253.500 ARS",
+      "precio_ars": 2253500,
+      "precio_usd_num": 1356,
       "ahorro_porcentaje": "20% OFF",
-      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202026-12-08%20through%202026-12-22&hl=es",
-      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-08/2026-12-22?affilid=flightbot",
-      "fechas_texto": "08 Dic - 22 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:51.431826+00:00",
+      "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-01-17%20through%202027-02-04&hl=es",
+      "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-01-17/2027-02-04?affilid=flightbot",
+      "fechas_texto": "17 Ene - 04 Feb 2027",
+      "actualizado_at": "2026-11-28T20:09:49.766459+00:00",
       "fuente": "Aviasales Radar 3h",
-      "found_at": "2026-11-26T19:53:32",
-      "antiguedad_hs": 45.3
+      "found_at": "2026-11-28T17:28:30",
+      "antiguedad_hs": 2.7
     },
     "salidas_reales_cazadas": {
       "iata": "IST",
       "ciudad": "Estambul",
-      "actualizado_at": "2026-11-28T17:08:51.431826+00:00",
+      "actualizado_at": "2026-11-28T20:09:49.766459+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -16909,6 +17038,24 @@
           {
             "opcion": 1,
             "etiqueta_opcion": "🔥 Mejor Tarifa",
+            "fecha_ida": "2027-01-17",
+            "fecha_vuelta": "2027-02-04",
+            "fechas_texto": "17 Ene - 04 Feb 2027",
+            "noches": 18,
+            "dias_restantes": 50,
+            "precio_usd": 1356,
+            "precio_ars": 2253500,
+            "precio_texto": "US$ 1356",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-01-17%20through%202027-02-04&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-01-17/2027-02-04?affilid=flightbot",
+            "aerolinea_gate": "Trip.com",
+            "found_at": "2026-11-28T17:28:30",
+            "antiguedad_hs": 2.7,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 2,
+            "etiqueta_opcion": "⚡ Opción 2",
             "fecha_ida": "2027-02-22",
             "fecha_vuelta": "2027-02-28",
             "fechas_texto": "22 Feb - 28 Feb 2027",
@@ -16921,12 +17068,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-02-22/2027-02-28?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-28T16:02:15",
-            "antiguedad_hs": 1.1,
+            "antiguedad_hs": 4.1,
             "es_real_aviasales": true
           },
           {
-            "opcion": 2,
-            "etiqueta_opcion": "⚡ Opción 2",
+            "opcion": 3,
+            "etiqueta_opcion": "⚡ Opción 3",
             "fecha_ida": "2026-12-21",
             "fecha_vuelta": "2026-12-28",
             "fechas_texto": "21 Dic - 28 Dic 2026",
@@ -16939,25 +17086,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-21/2026-12-28?affilid=flightbot",
             "aerolinea_gate": "Aviakassa",
             "found_at": "2026-11-28T13:36:49",
-            "antiguedad_hs": 3.5,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "⚡ Opción 3",
-            "fecha_ida": "2026-12-08",
-            "fecha_vuelta": "2026-12-22",
-            "fechas_texto": "08 Dic - 22 Dic 2026",
-            "noches": 14,
-            "dias_restantes": 10,
-            "precio_usd": 1355,
-            "precio_ars": 2251900,
-            "precio_texto": "US$ 1355",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202026-12-08%20through%202026-12-22&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-08/2026-12-22?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-26T19:53:32",
-            "antiguedad_hs": 45.3,
+            "antiguedad_hs": 6.6,
             "es_real_aviasales": true
           }
         ]
@@ -16984,30 +17113,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-05-17/2027-05-31?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T02:54:57",
-            "antiguedad_hs": 14.2,
+            "antiguedad_hs": 17.2,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
-            "fecha_ida": "2027-03-07",
-            "fecha_vuelta": "2027-03-14",
-            "fechas_texto": "07 Mar - 14 Mar 2027",
-            "noches": 7,
-            "dias_restantes": 99,
-            "precio_usd": 1306,
-            "precio_ars": 2170400,
-            "precio_texto": "US$ 1306",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-03-07%20through%202027-03-14&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-07/2027-03-14?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-26T17:23:26",
-            "antiguedad_hs": 47.8,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-03-19",
             "fecha_vuelta": "2027-04-02",
             "fechas_texto": "19 Mar - 02 Abr 2027",
@@ -17020,7 +17131,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-19/2027-04-02?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-27T02:56:44",
-            "antiguedad_hs": 38.2,
+            "antiguedad_hs": 41.2,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
+            "fecha_ida": "2027-08-31",
+            "fecha_vuelta": "2027-09-15",
+            "fechas_texto": "31 Ago - 15 Sep 2027",
+            "noches": 15,
+            "dias_restantes": 276,
+            "precio_usd": 1623,
+            "precio_ars": 2697300,
+            "precio_texto": "US$ 1623",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-08-31%20through%202027-09-15&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-08-31/2027-09-15?affilid=flightbot",
+            "aerolinea_gate": "Turna.com",
+            "found_at": "2026-11-27T16:53:54",
+            "antiguedad_hs": 27.3,
             "es_real_aviasales": true
           }
         ]
@@ -17037,6 +17166,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-17",
+              "fecha_vuelta": "2027-02-04",
+              "fechas_texto": "17 Ene - 04 Feb 2027",
+              "noches": 18,
+              "dias_restantes": 50,
+              "precio_usd": 1356,
+              "precio_ars": 2253500,
+              "precio_texto": "US$ 1356",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-01-17%20through%202027-02-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-01-17/2027-02-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:28:30",
+              "antiguedad_hs": 2.7,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-02-22",
               "fecha_vuelta": "2027-02-28",
               "fechas_texto": "22 Feb - 28 Feb 2027",
@@ -17049,12 +17196,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-02-22/2027-02-28?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:02:15",
-              "antiguedad_hs": 1.1,
+              "antiguedad_hs": 4.1,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2026-12-21",
               "fecha_vuelta": "2026-12-28",
               "fechas_texto": "21 Dic - 28 Dic 2026",
@@ -17067,25 +17214,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-21/2026-12-28?affilid=flightbot",
               "aerolinea_gate": "Aviakassa",
               "found_at": "2026-11-28T13:36:49",
-              "antiguedad_hs": 3.5,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-22",
-              "fechas_texto": "08 Dic - 22 Dic 2026",
-              "noches": 14,
-              "dias_restantes": 10,
-              "precio_usd": 1355,
-              "precio_ars": 2251900,
-              "precio_texto": "US$ 1355",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202026-12-08%20through%202026-12-22&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-08/2026-12-22?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-26T19:53:32",
-              "antiguedad_hs": 45.3,
+              "antiguedad_hs": 6.6,
               "es_real_aviasales": true
             }
           ]
@@ -17113,30 +17242,12 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-05-17/2027-05-31?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-28T02:54:57",
-            "antiguedad_hs": 14.2,
+            "antiguedad_hs": 17.2,
             "es_real_aviasales": true
           },
           {
             "opcion": 2,
             "etiqueta_opcion": "🗓️ Opción 2",
-            "fecha_ida": "2027-03-07",
-            "fecha_vuelta": "2027-03-14",
-            "fechas_texto": "07 Mar - 14 Mar 2027",
-            "noches": 7,
-            "dias_restantes": 99,
-            "precio_usd": 1306,
-            "precio_ars": 2170400,
-            "precio_texto": "US$ 1306",
-            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-03-07%20through%202027-03-14&hl=es",
-            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-07/2027-03-14?affilid=flightbot",
-            "aerolinea_gate": "Trip.com",
-            "found_at": "2026-11-26T17:23:26",
-            "antiguedad_hs": 47.8,
-            "es_real_aviasales": true
-          },
-          {
-            "opcion": 3,
-            "etiqueta_opcion": "🗓️ Opción 3",
             "fecha_ida": "2027-03-19",
             "fecha_vuelta": "2027-04-02",
             "fechas_texto": "19 Mar - 02 Abr 2027",
@@ -17149,7 +17260,25 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-19/2027-04-02?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-27T02:56:44",
-            "antiguedad_hs": 38.2,
+            "antiguedad_hs": 41.2,
+            "es_real_aviasales": true
+          },
+          {
+            "opcion": 3,
+            "etiqueta_opcion": "🗓️ Opción 3",
+            "fecha_ida": "2027-08-31",
+            "fecha_vuelta": "2027-09-15",
+            "fechas_texto": "31 Ago - 15 Sep 2027",
+            "noches": 15,
+            "dias_restantes": 276,
+            "precio_usd": 1623,
+            "precio_ars": 2697300,
+            "precio_texto": "US$ 1623",
+            "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-08-31%20through%202027-09-15&hl=es",
+            "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-08-31/2027-09-15?affilid=flightbot",
+            "aerolinea_gate": "Turna.com",
+            "found_at": "2026-11-27T16:53:54",
+            "antiguedad_hs": 27.3,
             "es_real_aviasales": true
           }
         ]
@@ -17169,7 +17298,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-05-17/2027-05-31?affilid=flightbot",
         "aerolinea_gate": "Vayama",
         "found_at": "2026-11-28T02:54:57",
-        "antiguedad_hs": 14.2,
+        "antiguedad_hs": 17.2,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -17184,6 +17313,24 @@
             {
               "opcion": 1,
               "etiqueta_opcion": "🔥 Mejor Tarifa",
+              "fecha_ida": "2027-01-17",
+              "fecha_vuelta": "2027-02-04",
+              "fechas_texto": "17 Ene - 04 Feb 2027",
+              "noches": 18,
+              "dias_restantes": 50,
+              "precio_usd": 1356,
+              "precio_ars": 2253500,
+              "precio_texto": "US$ 1356",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-01-17%20through%202027-02-04&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-01-17/2027-02-04?affilid=flightbot",
+              "aerolinea_gate": "Trip.com",
+              "found_at": "2026-11-28T17:28:30",
+              "antiguedad_hs": 2.7,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 2,
+              "etiqueta_opcion": "⚡ Opción 2",
               "fecha_ida": "2027-02-22",
               "fecha_vuelta": "2027-02-28",
               "fechas_texto": "22 Feb - 28 Feb 2027",
@@ -17196,12 +17343,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-02-22/2027-02-28?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-28T16:02:15",
-              "antiguedad_hs": 1.1,
+              "antiguedad_hs": 4.1,
               "es_real_aviasales": true
             },
             {
-              "opcion": 2,
-              "etiqueta_opcion": "⚡ Opción 2",
+              "opcion": 3,
+              "etiqueta_opcion": "⚡ Opción 3",
               "fecha_ida": "2026-12-21",
               "fecha_vuelta": "2026-12-28",
               "fechas_texto": "21 Dic - 28 Dic 2026",
@@ -17214,25 +17361,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-21/2026-12-28?affilid=flightbot",
               "aerolinea_gate": "Aviakassa",
               "found_at": "2026-11-28T13:36:49",
-              "antiguedad_hs": 3.5,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "⚡ Opción 3",
-              "fecha_ida": "2026-12-08",
-              "fecha_vuelta": "2026-12-22",
-              "fechas_texto": "08 Dic - 22 Dic 2026",
-              "noches": 14,
-              "dias_restantes": 10,
-              "precio_usd": 1355,
-              "precio_ars": 2251900,
-              "precio_texto": "US$ 1355",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202026-12-08%20through%202026-12-22&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2026-12-08/2026-12-22?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-26T19:53:32",
-              "antiguedad_hs": 45.3,
+              "antiguedad_hs": 6.6,
               "es_real_aviasales": true
             }
           ]
@@ -17259,30 +17388,12 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-05-17/2027-05-31?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-28T02:54:57",
-              "antiguedad_hs": 14.2,
+              "antiguedad_hs": 17.2,
               "es_real_aviasales": true
             },
             {
               "opcion": 2,
               "etiqueta_opcion": "🗓️ Opción 2",
-              "fecha_ida": "2027-03-07",
-              "fecha_vuelta": "2027-03-14",
-              "fechas_texto": "07 Mar - 14 Mar 2027",
-              "noches": 7,
-              "dias_restantes": 99,
-              "precio_usd": 1306,
-              "precio_ars": 2170400,
-              "precio_texto": "US$ 1306",
-              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-03-07%20through%202027-03-14&hl=es",
-              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-07/2027-03-14?affilid=flightbot",
-              "aerolinea_gate": "Trip.com",
-              "found_at": "2026-11-26T17:23:26",
-              "antiguedad_hs": 47.8,
-              "es_real_aviasales": true
-            },
-            {
-              "opcion": 3,
-              "etiqueta_opcion": "🗓️ Opción 3",
               "fecha_ida": "2027-03-19",
               "fecha_vuelta": "2027-04-02",
               "fechas_texto": "19 Mar - 02 Abr 2027",
@@ -17295,7 +17406,25 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-03-19/2027-04-02?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-27T02:56:44",
-              "antiguedad_hs": 38.2,
+              "antiguedad_hs": 41.2,
+              "es_real_aviasales": true
+            },
+            {
+              "opcion": 3,
+              "etiqueta_opcion": "🗓️ Opción 3",
+              "fecha_ida": "2027-08-31",
+              "fecha_vuelta": "2027-09-15",
+              "fechas_texto": "31 Ago - 15 Sep 2027",
+              "noches": 15,
+              "dias_restantes": 276,
+              "precio_usd": 1623,
+              "precio_ars": 2697300,
+              "precio_texto": "US$ 1623",
+              "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20IST%20from%20EZE%20on%202027-08-31%20through%202027-09-15&hl=es",
+              "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/ist/2027-08-31/2027-09-15?affilid=flightbot",
+              "aerolinea_gate": "Turna.com",
+              "found_at": "2026-11-27T16:53:54",
+              "antiguedad_hs": 27.3,
               "es_real_aviasales": true
             }
           ]
@@ -17394,24 +17523,24 @@
       "posicion_pct": 8,
       "rango_min": "US$ 1.329",
       "rango_max": "US$ 1.367",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (36 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (37 lecturas).",
       "texto_pin": "US$ 1.329 · mínimo vigente",
       "consejo": "Ideal para combinar con Abu Dhabi en tren o tour de día completo a solo 1h de viaje.",
       "historial_valores": [
-        1366,
         1359,
         1336,
+        1329,
         1329,
         1329
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 36,
+      "observaciones_reales": 37,
       "fuente_datos": "historico_sqlite"
     },
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 78 días · Detectado por Rolli hace 24 hs",
+      "subtitulo": "Salida en 78 días · Detectado por Rolli hace 26 hs",
       "aerolinea": "Trip.com",
       "escalas": "1 escala en hub europeo",
       "fechas": "14 Feb - 24 Feb 2027",
@@ -17427,10 +17556,10 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20DXB%20from%20EZE%20on%202027-02-14%20through%202027-02-24&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-14/2027-02-24?affilid=flightbot",
       "fechas_texto": "14 Feb - 24 Feb 2027",
-      "actualizado_at": "2026-11-28T17:08:51.871682+00:00",
+      "actualizado_at": "2026-11-28T20:09:49.972591+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-27T17:37:30",
-      "antiguedad_hs": 23.5,
+      "antiguedad_hs": 26.5,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 45,
       "precio_promedio_7d": 1356
@@ -17438,7 +17567,7 @@
     "salidas_reales_cazadas": {
       "iata": "DXB",
       "ciudad": "Dubái",
-      "actualizado_at": "2026-11-28T17:08:51.871682+00:00",
+      "actualizado_at": "2026-11-28T20:09:49.972591+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -17463,7 +17592,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-09/2027-03-01?affilid=flightbot",
             "aerolinea_gate": "Turna.com",
             "found_at": "2026-11-28T16:15:20",
-            "antiguedad_hs": 0.9,
+            "antiguedad_hs": 3.9,
             "es_real_aviasales": true
           },
           {
@@ -17481,7 +17610,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-20/2027-03-06?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T23:23:57",
-            "antiguedad_hs": 17.7,
+            "antiguedad_hs": 20.8,
             "es_real_aviasales": true
           },
           {
@@ -17499,7 +17628,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-14/2027-02-24?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-27T17:37:30",
-            "antiguedad_hs": 23.5,
+            "antiguedad_hs": 26.5,
             "es_real_aviasales": true
           }
         ]
@@ -17526,7 +17655,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-10/2027-03-20?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T10:59:17",
-            "antiguedad_hs": 6.2,
+            "antiguedad_hs": 9.2,
             "es_real_aviasales": true
           },
           {
@@ -17544,7 +17673,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-05-01/2027-05-08?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T10:39:35",
-            "antiguedad_hs": 6.5,
+            "antiguedad_hs": 9.5,
             "es_real_aviasales": true
           },
           {
@@ -17562,7 +17691,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-15/2027-03-29?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T19:55:29",
-            "antiguedad_hs": 45.2,
+            "antiguedad_hs": 48.2,
             "es_real_aviasales": true
           }
         ]
@@ -17591,7 +17720,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-09/2027-03-01?affilid=flightbot",
               "aerolinea_gate": "Turna.com",
               "found_at": "2026-11-28T16:15:20",
-              "antiguedad_hs": 0.9,
+              "antiguedad_hs": 3.9,
               "es_real_aviasales": true
             },
             {
@@ -17609,7 +17738,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-20/2027-03-06?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T23:23:57",
-              "antiguedad_hs": 17.7,
+              "antiguedad_hs": 20.8,
               "es_real_aviasales": true
             },
             {
@@ -17627,7 +17756,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-14/2027-02-24?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T17:37:30",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             }
           ]
@@ -17655,7 +17784,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-10/2027-03-20?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T10:59:17",
-            "antiguedad_hs": 6.2,
+            "antiguedad_hs": 9.2,
             "es_real_aviasales": true
           },
           {
@@ -17673,7 +17802,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-05-01/2027-05-08?affilid=flightbot",
             "aerolinea_gate": "City.Travel",
             "found_at": "2026-11-28T10:39:35",
-            "antiguedad_hs": 6.5,
+            "antiguedad_hs": 9.5,
             "es_real_aviasales": true
           },
           {
@@ -17691,7 +17820,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-15/2027-03-29?affilid=flightbot",
             "aerolinea_gate": "Trip.com",
             "found_at": "2026-11-26T19:55:29",
-            "antiguedad_hs": 45.2,
+            "antiguedad_hs": 48.2,
             "es_real_aviasales": true
           }
         ]
@@ -17711,7 +17840,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-10/2027-03-20?affilid=flightbot",
         "aerolinea_gate": "City.Travel",
         "found_at": "2026-11-28T10:59:17",
-        "antiguedad_hs": 6.2,
+        "antiguedad_hs": 9.2,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -17738,7 +17867,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-09/2027-03-01?affilid=flightbot",
               "aerolinea_gate": "Turna.com",
               "found_at": "2026-11-28T16:15:20",
-              "antiguedad_hs": 0.9,
+              "antiguedad_hs": 3.9,
               "es_real_aviasales": true
             },
             {
@@ -17756,7 +17885,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-20/2027-03-06?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T23:23:57",
-              "antiguedad_hs": 17.7,
+              "antiguedad_hs": 20.8,
               "es_real_aviasales": true
             },
             {
@@ -17774,7 +17903,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-02-14/2027-02-24?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-27T17:37:30",
-              "antiguedad_hs": 23.5,
+              "antiguedad_hs": 26.5,
               "es_real_aviasales": true
             }
           ]
@@ -17801,7 +17930,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-10/2027-03-20?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T10:59:17",
-              "antiguedad_hs": 6.2,
+              "antiguedad_hs": 9.2,
               "es_real_aviasales": true
             },
             {
@@ -17819,7 +17948,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-05-01/2027-05-08?affilid=flightbot",
               "aerolinea_gate": "City.Travel",
               "found_at": "2026-11-28T10:39:35",
-              "antiguedad_hs": 6.5,
+              "antiguedad_hs": 9.5,
               "es_real_aviasales": true
             },
             {
@@ -17837,7 +17966,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/dxb/2027-03-15/2027-03-29?affilid=flightbot",
               "aerolinea_gate": "Trip.com",
               "found_at": "2026-11-26T19:55:29",
-              "antiguedad_hs": 45.2,
+              "antiguedad_hs": 48.2,
               "es_real_aviasales": true
             }
           ]
@@ -17981,7 +18110,7 @@
     "salidas_reales_cazadas": {
       "iata": "MLE",
       "ciudad": "Islas Maldivas & Atolones de Coral",
-      "actualizado_at": "2026-11-28T17:08:52.120811+00:00",
+      "actualizado_at": "2026-11-28T20:09:50.165365+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -18185,7 +18314,7 @@
     "salidas_reales_cazadas": {
       "iata": "BKK",
       "ciudad": "Bangkok",
-      "actualizado_at": "2026-11-28T17:08:52.314572+00:00",
+      "actualizado_at": "2026-11-28T20:09:50.360493+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -18346,7 +18475,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 1.759",
       "rango_max": "US$ 1.806",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (48 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (49 lecturas).",
       "texto_pin": "US$ 1.760 · mínimo vigente",
       "consejo": "Para viajeros sin visa estadounidense, Turkish o Ethiopian vía África/Europa son las alternativas directas más buscadas.",
       "historial_dias": [
@@ -18359,19 +18488,19 @@
       "historial_valores": [
         1769,
         1769,
-        1769,
+        1760,
         1760,
         1760
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 48,
+      "observaciones_reales": 49,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "jp",
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 10 días · Detectado por Rolli hace 46 hs",
+      "subtitulo": "Salida en 10 días · Detectado por Rolli hace 2 días",
       "aerolinea": "Vayama",
       "escalas": "1 escala en hub europeo",
       "fechas": "08 Dic - 17 Dic 2026",
@@ -18387,10 +18516,10 @@
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20NRT%20from%20EZE%20on%202026-12-08%20through%202026-12-17&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2026-12-08/2026-12-17?affilid=flightbot",
       "fechas_texto": "08 Dic - 17 Dic 2026",
-      "actualizado_at": "2026-11-28T17:08:52.937423+00:00",
+      "actualizado_at": "2026-11-28T20:09:51.106587+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T19:37:38",
-      "antiguedad_hs": 45.5,
+      "antiguedad_hs": 48.5,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 58,
       "precio_promedio_7d": 1800
@@ -18398,7 +18527,7 @@
     "salidas_reales_cazadas": {
       "iata": "NRT",
       "ciudad": "Tokio (Narita / Haneda)",
-      "actualizado_at": "2026-11-28T17:08:52.937423+00:00",
+      "actualizado_at": "2026-11-28T20:09:51.106587+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -18423,7 +18552,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2026-12-08/2026-12-17?affilid=flightbot",
             "aerolinea_gate": "Vayama",
             "found_at": "2026-11-26T19:37:38",
-            "antiguedad_hs": 45.5,
+            "antiguedad_hs": 48.5,
             "es_real_aviasales": true
           }
         ]
@@ -18450,7 +18579,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-15/2027-04-06?affilid=flightbot",
             "aerolinea_gate": "Flightnetwork",
             "found_at": "2026-11-27T03:42:22",
-            "antiguedad_hs": 37.4,
+            "antiguedad_hs": 40.5,
             "es_real_aviasales": true
           },
           {
@@ -18468,7 +18597,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-02/2027-03-15?affilid=flightbot",
             "aerolinea_gate": "Т-Банк",
             "found_at": "2026-11-27T06:25:36",
-            "antiguedad_hs": 34.7,
+            "antiguedad_hs": 37.7,
             "es_real_aviasales": true
           }
         ]
@@ -18497,7 +18626,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2026-12-08/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-26T19:37:38",
-              "antiguedad_hs": 45.5,
+              "antiguedad_hs": 48.5,
               "es_real_aviasales": true
             }
           ]
@@ -18525,7 +18654,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-15/2027-04-06?affilid=flightbot",
             "aerolinea_gate": "Flightnetwork",
             "found_at": "2026-11-27T03:42:22",
-            "antiguedad_hs": 37.4,
+            "antiguedad_hs": 40.5,
             "es_real_aviasales": true
           },
           {
@@ -18543,7 +18672,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-02/2027-03-15?affilid=flightbot",
             "aerolinea_gate": "Т-Банк",
             "found_at": "2026-11-27T06:25:36",
-            "antiguedad_hs": 34.7,
+            "antiguedad_hs": 37.7,
             "es_real_aviasales": true
           }
         ]
@@ -18563,7 +18692,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-15/2027-04-06?affilid=flightbot",
         "aerolinea_gate": "Flightnetwork",
         "found_at": "2026-11-27T03:42:22",
-        "antiguedad_hs": 37.4,
+        "antiguedad_hs": 40.5,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -18590,7 +18719,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2026-12-08/2026-12-17?affilid=flightbot",
               "aerolinea_gate": "Vayama",
               "found_at": "2026-11-26T19:37:38",
-              "antiguedad_hs": 45.5,
+              "antiguedad_hs": 48.5,
               "es_real_aviasales": true
             }
           ]
@@ -18617,7 +18746,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-15/2027-04-06?affilid=flightbot",
               "aerolinea_gate": "Flightnetwork",
               "found_at": "2026-11-27T03:42:22",
-              "antiguedad_hs": 37.4,
+              "antiguedad_hs": 40.5,
               "es_real_aviasales": true
             },
             {
@@ -18635,7 +18764,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/nrt/2027-03-02/2027-03-15?affilid=flightbot",
               "aerolinea_gate": "Т-Банк",
               "found_at": "2026-11-27T06:25:36",
-              "antiguedad_hs": 34.7,
+              "antiguedad_hs": 37.7,
               "es_real_aviasales": true
             }
           ]
@@ -18779,7 +18908,7 @@
     "salidas_reales_cazadas": {
       "iata": "ICN",
       "ciudad": "Seúl, Palacios Joseon & Isla de Jeju",
-      "actualizado_at": "2026-11-28T17:08:53.326261+00:00",
+      "actualizado_at": "2026-11-28T20:09:51.704948+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -18962,7 +19091,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 1.683",
       "rango_max": "US$ 1.789",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (63 lecturas).",
       "texto_pin": "US$ 1.684 · mínimo vigente",
       "consejo": "Para viajes de larga distancia a China conviene reservar con al menos 60 a 90 días de anticipación y tramitar el visado o verificar el tránsito sin visa de 144 horas.",
       "historial_dias": [
@@ -18975,12 +19104,12 @@
       "historial_valores": [
         1693,
         1693,
-        1693,
+        1684,
         1684,
         1684
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 62,
+      "observaciones_reales": 63,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "cn",
@@ -19011,7 +19140,7 @@
     "salidas_reales_cazadas": {
       "iata": "PEK / PKX",
       "ciudad": "Pekín (Ciudad Prohibida & Gran Muralla)",
-      "actualizado_at": "2026-11-28T17:08:54.065221+00:00",
+      "actualizado_at": "2026-11-28T20:09:52.492599+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -19173,7 +19302,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 1.554",
       "rango_max": "US$ 1.573",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (23 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (24 lecturas).",
       "texto_pin": "US$ 1.555 · mínimo vigente",
       "consejo": "Volar vía Santiago de Chile (SCL) con LATAM o Qantas ahorra más de 10 horas de vuelo frente a las rutas por EE.UU. o Medio Oriente.",
       "historial_dias": [
@@ -19186,18 +19315,18 @@
       "historial_valores": [
         1563,
         1563,
-        1563,
+        1555,
         1555,
         1555
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 23,
+      "observaciones_reales": 24,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "SYD",
       "ciudad": "Sídney, Melbourne & Gran Barrera de Coral",
-      "actualizado_at": "2026-11-28T17:08:54.594236+00:00",
+      "actualizado_at": "2026-11-28T20:09:52.907739+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -19230,7 +19359,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/syd/2027-04-15/2027-05-10?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-25T22:18:18",
-            "antiguedad_hs": 66.8,
+            "antiguedad_hs": 69.9,
             "es_real_aviasales": true
           }
         ]
@@ -19258,7 +19387,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/syd/2027-04-15/2027-05-10?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-25T22:18:18",
-            "antiguedad_hs": 66.8,
+            "antiguedad_hs": 69.9,
             "es_real_aviasales": true
           }
         ]
@@ -19278,7 +19407,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/syd/2027-04-15/2027-05-10?affilid=flightbot",
         "aerolinea_gate": "Biletix",
         "found_at": "2026-11-25T22:18:18",
-        "antiguedad_hs": 66.8,
+        "antiguedad_hs": 69.9,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -19313,7 +19442,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/syd/2027-04-15/2027-05-10?affilid=flightbot",
               "aerolinea_gate": "Biletix",
               "found_at": "2026-11-25T22:18:18",
-              "antiguedad_hs": 66.8,
+              "antiguedad_hs": 69.9,
               "es_real_aviasales": true
             }
           ]
@@ -19455,7 +19584,7 @@
       "posicion_pct": 50,
       "rango_min": "US$ 1.093",
       "rango_max": "US$ 1.390",
-      "mensaje": "Tarifa habitual frente a la mediana reciente (US$ 1.243).",
+      "mensaje": "Tarifa habitual frente a la mediana reciente (US$ 1.242).",
       "texto_pin": "US$ 1.242 · tarifa vigente",
       "consejo": "LATAM conecta Buenos Aires con Auckland con solo 1 escala en Santiago (SCL), sin necesidad de visa de tránsito estadounidense.",
       "historial_dias": [
@@ -19468,18 +19597,18 @@
       "historial_valores": [
         1249,
         1249,
-        1249,
+        1242,
         1242,
         1242
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 47,
+      "observaciones_reales": 48,
       "fuente_datos": "historico_sqlite"
     },
     "salidas_reales_cazadas": {
       "iata": "AKL",
       "ciudad": "Nueva Zelanda: Auckland, Hobbiton & Queenstown",
-      "actualizado_at": "2026-11-28T17:08:55.069066+00:00",
+      "actualizado_at": "2026-11-28T20:09:53.316648+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -19504,7 +19633,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-02-09/2027-02-24?affilid=flightbot",
             "aerolinea_gate": "Flightnetwork",
             "found_at": "2026-11-26T22:23:34",
-            "antiguedad_hs": 42.8,
+            "antiguedad_hs": 45.8,
             "es_real_aviasales": true
           },
           {
@@ -19522,7 +19651,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-14/2027-01-01?affilid=flightbot",
             "aerolinea_gate": "Flightnetwork",
             "found_at": "2026-11-26T22:36:52",
-            "antiguedad_hs": 42.5,
+            "antiguedad_hs": 45.6,
             "es_real_aviasales": true
           },
           {
@@ -19540,7 +19669,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-04/2026-12-31?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-25T22:14:47",
-            "antiguedad_hs": 66.9,
+            "antiguedad_hs": 69.9,
             "es_real_aviasales": true
           }
         ]
@@ -19567,7 +19696,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-03-01/2027-03-15?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-25T22:09:56",
-            "antiguedad_hs": 67.0,
+            "antiguedad_hs": 70.0,
             "es_real_aviasales": true
           },
           {
@@ -19585,7 +19714,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-04-15/2027-05-10?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-25T22:15:46",
-            "antiguedad_hs": 66.9,
+            "antiguedad_hs": 69.9,
             "es_real_aviasales": true
           }
         ]
@@ -19614,7 +19743,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-02-09/2027-02-24?affilid=flightbot",
               "aerolinea_gate": "Flightnetwork",
               "found_at": "2026-11-26T22:23:34",
-              "antiguedad_hs": 42.8,
+              "antiguedad_hs": 45.8,
               "es_real_aviasales": true
             },
             {
@@ -19632,7 +19761,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-14/2027-01-01?affilid=flightbot",
               "aerolinea_gate": "Flightnetwork",
               "found_at": "2026-11-26T22:36:52",
-              "antiguedad_hs": 42.5,
+              "antiguedad_hs": 45.6,
               "es_real_aviasales": true
             },
             {
@@ -19650,7 +19779,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-04/2026-12-31?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-25T22:14:47",
-              "antiguedad_hs": 66.9,
+              "antiguedad_hs": 69.9,
               "es_real_aviasales": true
             }
           ]
@@ -19678,7 +19807,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-03-01/2027-03-15?affilid=flightbot",
             "aerolinea_gate": "Kupi.com",
             "found_at": "2026-11-25T22:09:56",
-            "antiguedad_hs": 67.0,
+            "antiguedad_hs": 70.0,
             "es_real_aviasales": true
           },
           {
@@ -19696,7 +19825,7 @@
             "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-04-15/2027-05-10?affilid=flightbot",
             "aerolinea_gate": "Biletix",
             "found_at": "2026-11-25T22:15:46",
-            "antiguedad_hs": 66.9,
+            "antiguedad_hs": 69.9,
             "es_real_aviasales": true
           }
         ]
@@ -19716,7 +19845,7 @@
         "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-03-01/2027-03-15?affilid=flightbot",
         "aerolinea_gate": "Kupi.com",
         "found_at": "2026-11-25T22:09:56",
-        "antiguedad_hs": 67.0,
+        "antiguedad_hs": 70.0,
         "es_real_aviasales": true
       },
       "mapa_tabs": {
@@ -19743,7 +19872,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-02-09/2027-02-24?affilid=flightbot",
               "aerolinea_gate": "Flightnetwork",
               "found_at": "2026-11-26T22:23:34",
-              "antiguedad_hs": 42.8,
+              "antiguedad_hs": 45.8,
               "es_real_aviasales": true
             },
             {
@@ -19761,7 +19890,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-14/2027-01-01?affilid=flightbot",
               "aerolinea_gate": "Flightnetwork",
               "found_at": "2026-11-26T22:36:52",
-              "antiguedad_hs": 42.5,
+              "antiguedad_hs": 45.6,
               "es_real_aviasales": true
             },
             {
@@ -19779,7 +19908,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2026-12-04/2026-12-31?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-25T22:14:47",
-              "antiguedad_hs": 66.9,
+              "antiguedad_hs": 69.9,
               "es_real_aviasales": true
             }
           ]
@@ -19806,7 +19935,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-03-01/2027-03-15?affilid=flightbot",
               "aerolinea_gate": "Kupi.com",
               "found_at": "2026-11-25T22:09:56",
-              "antiguedad_hs": 67.0,
+              "antiguedad_hs": 70.0,
               "es_real_aviasales": true
             },
             {
@@ -19824,7 +19953,7 @@
               "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-04-15/2027-05-10?affilid=flightbot",
               "aerolinea_gate": "Biletix",
               "found_at": "2026-11-25T22:15:46",
-              "antiguedad_hs": 66.9,
+              "antiguedad_hs": 69.9,
               "es_real_aviasales": true
             }
           ]
@@ -19834,7 +19963,7 @@
     "oportunidad_relampago": {
       "activa": true,
       "titulo": "🔥 Oportunidad Relámpago",
-      "subtitulo": "Salida en 73 días · Detectado por Rolli hace 43 hs",
+      "subtitulo": "Salida en 73 días · Detectado por Rolli hace 46 hs",
       "aerolinea": "Flightnetwork",
       "fechas": "09 Feb - 24 Feb 2027",
       "fechas_texto": "09 Feb - 24 Feb 2027",
@@ -19848,10 +19977,10 @@
       "precio_usd": "aprox. $ 1.911.200 ARS",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20AKL%20from%20EZE%20on%202027-02-09%20through%202027-02-24&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/akl/2027-02-09/2027-02-24?affilid=flightbot",
-      "actualizado_at": "2026-11-28T17:08:55.069066+00:00",
+      "actualizado_at": "2026-11-28T20:09:53.316648+00:00",
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-11-26T22:23:34",
-      "antiguedad_hs": 42.8,
+      "antiguedad_hs": 45.8,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 46,
       "precio_promedio_7d": 1390
@@ -19993,7 +20122,7 @@
     "salidas_reales_cazadas": {
       "iata": "PPT",
       "ciudad": "Polinesia Francesa: Tahití, Moorea & Bora Bora",
-      "actualizado_at": "2026-11-28T17:08:55.459486+00:00",
+      "actualizado_at": "2026-11-28T20:09:53.880004+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -20194,7 +20323,7 @@
         1604
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 1,
+      "observaciones_reales": 2,
       "fuente_datos": "referencia_inicial"
     },
     "codigo_pais": "eg",
@@ -20225,7 +20354,7 @@
     "salidas_reales_cazadas": {
       "iata": "CAI",
       "ciudad": "El Cairo & Pirámides de Giza",
-      "actualizado_at": "2026-11-28T17:08:55.650286+00:00",
+      "actualizado_at": "2026-11-28T20:09:54.452834+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -20386,7 +20515,7 @@
       "posicion_pct": 11,
       "rango_min": "US$ 1.183",
       "rango_max": "US$ 1.192",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (17 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (18 lecturas).",
       "texto_pin": "US$ 1.184 · mínimo vigente",
       "consejo": "Vía Madrid el vuelo a Marrakech dura solo 2 horas más, permitiendo volar al norte de África por menos de US$ 1.000.",
       "historial_dias": [
@@ -20399,12 +20528,12 @@
       "historial_valores": [
         1190,
         1190,
-        1190,
+        1184,
         1184,
         1184
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 17,
+      "observaciones_reales": 18,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "ma",
@@ -20435,7 +20564,7 @@
     "salidas_reales_cazadas": {
       "iata": "RAK",
       "ciudad": "Marrakech & Atlas",
-      "actualizado_at": "2026-11-28T17:08:55.839826+00:00",
+      "actualizado_at": "2026-11-28T20:09:54.679306+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -20596,7 +20725,7 @@
       "posicion_pct": 8,
       "rango_min": "US$ 1.093",
       "rango_max": "US$ 1.123",
-      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (61 lecturas).",
+      "mensaje": "¡Tarifa en zona baja! Está dentro del 25% más económico registrado (62 lecturas).",
       "texto_pin": "US$ 1.094 · mínimo vigente",
       "consejo": "Noviembre coincide con el inicio de la primavera sudafricana, ideal para combinar Ciudad del Cabo con la Ruta Jardín o safaris.",
       "historial_dias": [
@@ -20609,12 +20738,12 @@
       "historial_valores": [
         1100,
         1100,
-        1100,
+        1094,
         1094,
         1094
       ],
       "historial_formato": "US$ ",
-      "observaciones_reales": 61,
+      "observaciones_reales": 62,
       "fuente_datos": "historico_sqlite"
     },
     "codigo_pais": "za",
@@ -20645,7 +20774,7 @@
     "salidas_reales_cazadas": {
       "iata": "CPT",
       "ciudad": "Ciudad del Cabo (Cape Town)",
-      "actualizado_at": "2026-11-28T17:08:56.032710+00:00",
+      "actualizado_at": "2026-11-28T20:09:55.055461+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
