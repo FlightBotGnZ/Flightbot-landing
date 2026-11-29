@@ -9,6 +9,6 @@
   "resorts": 31,
   "escapadas": 24,
   "cupones": 5,
-  "actualizado_utc": "2026-11-28T20:09:55Z"
+  "actualizado_utc": "2026-11-29T17:17:06Z"
 };
 })();
