@@ -17,6 +17,36 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:8000'
 ]);
 
+// Allowlist estricta de aeropuertos de origen soportados para el Radar dinámico (OWASP)
+const SUPPORTED_ORIGIN_IATAS = new Set([
+  'BUE', 'EZE', 'AEP', 'COR', 'MDZ', 'ROS', 'SLA', 'BRC', 'IGR', 'USH', 'NQN', 'TUC', 'SCL', 'MVD'
+]);
+
+const KIWI_ORIGIN_SLUGS = {
+  BUE: 'buenos-aires-argentina',
+  EZE: 'buenos-aires-argentina',
+  AEP: 'buenos-aires-argentina',
+  COR: 'cordoba-argentina',
+  MDZ: 'mendoza-argentina',
+  ROS: 'rosario-argentina',
+  SLA: 'salta-argentina',
+  BRC: 'san-carlos-de-bariloche-argentina',
+  IGR: 'puerto-iguazu-argentina',
+  USH: 'ushuaia-argentina',
+  NQN: 'neuquen-argentina',
+  TUC: 'san-miguel-de-tucuman-argentina',
+  SCL: 'santiago-chile',
+  MVD: 'montevideo-uruguay'
+};
+
+function sanitizeOriginIata(rawOrigin) {
+  const clean = String(rawOrigin || 'BUE').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+  if (!SUPPORTED_ORIGIN_IATAS.has(clean)) return 'BUE';
+  // Travelpayouts agrupa EZE/AEP bajo BUE para máxima cobertura en Buenos Aires
+  if (clean === 'EZE' || clean === 'AEP') return 'BUE';
+  return clean;
+}
+
 const MESES_ABR = ['', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 const MESES_LARGO = ['', 'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
 
@@ -101,10 +131,39 @@ function recolectarSalidasCatalogo(dest, hoy) {
   return pool;
 }
 
-function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, exchangeRateArs, hoy) {
+function parseRangeNumber(raw) {
+  if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+  const digits = String(raw || '').replace(/[^0-9]/g, '');
+  return digits ? parseInt(digits, 10) : 0;
+}
+
+// Calcula el porcentaje de rebaja real respecto al promedio del termómetro del destino
+function computeRealDiscountPct(dest, mejorPrecio, esCabotaje) {
+  if (!dest || !Number.isFinite(mejorPrecio) || mejorPrecio <= 0) return 0;
+  const term = dest.termometro && typeof dest.termometro === 'object' ? dest.termometro : {};
+  const rMinRaw = String(term.rango_min || '');
+  const rMaxRaw = String(term.rango_max || '');
+  let rMin = parseRangeNumber(rMinRaw);
+  let rMax = parseRangeNumber(rMaxRaw);
+
+  if (!esCabotaje && (rMinRaw.includes('€') || rMaxRaw.includes('€'))) {
+    rMin = Math.round(rMin * 1.09);
+    rMax = Math.round(rMax * 1.09);
+  }
+  const rangoValido = esCabotaje ? (rMin >= 10000 && rMax > rMin) : (rMin > 0 && rMin < 10000 && rMax > rMin);
+  if (!rangoValido) return 0;
+
+  const avgRef = (rMin + rMax) / 2;
+  if (avgRef <= 0 || mejorPrecio >= avgRef) return 0;
+  return Math.round(((avgRef - mejorPrecio) / avgRef) * 100);
+}
+
+function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, exchangeRateArs, hoy, requestedOrigin = 'BUE') {
   const ahoraIso = new Date().toISOString();
   const iata = String(dest.iata || '').toUpperCase();
-  const originIata = esCabotaje ? 'AEP' : 'EZE';
+  const safeReqOrigin = sanitizeOriginIata(requestedOrigin);
+  const originIata = safeReqOrigin === 'BUE' ? (esCabotaje ? 'AEP' : 'EZE') : safeReqOrigin;
+  const kiwiOriginSlug = KIWI_ORIGIN_SLUGS[safeReqOrigin] || safeReqOrigin.toLowerCase();
   const formatArsLocal = (n) => '$ ' + Math.round(n).toLocaleString('es-AR') + ' ARS';
 
   const salidasVivas = ofertasValidas.slice(0, 6).map((oferta, idx) => {
@@ -126,6 +185,7 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
     return {
       opcion: idx + 1,
       etiqueta_opcion: `Salida ${String.fromCharCode(65 + idx)}`,
+      origen_iata: safeReqOrigin,
       fecha_ida: oferta.depart_date,
       fecha_vuelta: oferta.return_date,
       fechas_texto: fechasTexto,
@@ -135,7 +195,7 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
       precio_ars: precioArs,
       precio_texto: esCabotaje ? formatArsLocal(precioArs) : `US$ ${precioUsd}`,
       google_flights_url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${iata} from ${originIata} on ${oferta.depart_date} through ${oferta.return_date}`)}&hl=es`,
-      kiwi_url: `https://www.kiwi.com/es/search/results/buenos-aires-argentina/${encodeURIComponent(iata.toLowerCase())}/${oferta.depart_date}/${oferta.return_date}?affilid=flightbot`,
+      kiwi_url: `https://www.kiwi.com/es/search/results/${encodeURIComponent(kiwiOriginSlug)}/${encodeURIComponent(iata.toLowerCase())}/${oferta.depart_date}/${oferta.return_date}?affilid=flightbot`,
       aerolinea_gate: canal,
       found_at: foundAt,
       antiguedad_hs: Number.isFinite(antiguedadHs) ? antiguedadHs : 0.1,
@@ -143,9 +203,9 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
     };
   });
 
-  // Combinar salidas frescas (<= 72h) del catálogo local con las vivas de Travelpayouts sin pisar horizontes
+  // Combinar salidas frescas (<= 72h) del catálogo local SOLO cuando el origen pedido es BUE
   const salidasVivasFrescas = salidasVivas.filter(s => s.antiguedad_hs <= 72);
-  const salidasBaseFrescas = recolectarSalidasCatalogo(dest, hoy);
+  const salidasBaseFrescas = safeReqOrigin === 'BUE' ? recolectarSalidasCatalogo(dest, hoy) : [];
 
   const mapaCombinado = new Map();
   for (const s of [...salidasBaseFrescas, ...salidasVivasFrescas]) {
@@ -166,8 +226,11 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
 
   const mejor = salidas[0];
   const baseRel = (dest.oportunidad_relampago && typeof dest.oportunidad_relampago === 'object') ? dest.oportunidad_relampago : {};
-  const ahorroStr = baseRel.ahorro_porcentaje || '20% OFF';
-  const ahorroNum = parseInt(ahorroStr, 10) || 20;
+  // Calcular rebaja real respecto al promedio del termómetro (jamás inventar '20% OFF')
+  const mejorValor = esCabotaje ? Number(mejor.precio_ars || 0) : Number(mejor.precio_usd || 0);
+  const ahorroNum = computeRealDiscountPct(dest, mejorValor, esCabotaje);
+  const ahorroStr = ahorroNum >= 5 ? `${ahorroNum}% OFF` : '';
+  const esRelampagoReal = ahorroNum >= 12;
 
   const salidas3m = salidas.filter(s => Number(s.dias_restantes || 0) <= 90).slice(0, 3);
   const salidasPlanificar = salidas.filter(s => Number(s.dias_restantes || 0) > 90).slice(0, 3);
@@ -199,8 +262,8 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
 
   const oportunidadRelampago = {
     ...baseRel,
-    activa: true,
-    titulo: baseRel.titulo || '🔥 Oportunidad Relámpago',
+    activa: esRelampagoReal,
+    titulo: esRelampagoReal ? (baseRel.titulo || '🔥 Oportunidad Relámpago') : '📡 Tarifa del Radar',
     subtitulo: `Salida en ${mejor.dias_restantes} días · Actualizado en vivo`,
     aerolinea: mejor.aerolinea_gate,
     fechas: mejor.fechas_texto,
@@ -413,12 +476,18 @@ module.exports = async function handler(req, res) {
     return res.status(405).json({ error: 'Method Not Allowed' });
   }
 
-  // 1. Si existe BACKEND_API_URL configurado y activo, usarlo como prioridad
+  // Leer y validar aeropuerto de origen dinámico (?origin=COR, MDZ, ROS, SLA, BRC, BUE...)
+  const rawOriginParam = (req.query && req.query.origin) || '';
+  const requestedOrigin = sanitizeOriginIata(rawOriginParam);
+  res.setHeader('X-FlightBot-Origin', requestedOrigin);
+
+  // 1. Si existe BACKEND_API_URL configurado y activo, usarlo como prioridad (solo BUE o pasando ?origin=)
   const backendUrl = process.env.BACKEND_API_URL;
   if (esUrlRemotaSegura(backendUrl)) {
     try {
       const baseUrl = backendUrl.trim().replace(/\/+$/, '');
-      const apiUrl = baseUrl.endsWith('/api/vuelos') ? baseUrl : `${baseUrl}/api/vuelos`;
+      const baseApi = baseUrl.endsWith('/api/vuelos') ? baseUrl : `${baseUrl}/api/vuelos`;
+      const apiUrl = `${baseApi}?origin=${encodeURIComponent(requestedOrigin)}`;
 
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 3500);
@@ -459,12 +528,13 @@ module.exports = async function handler(req, res) {
   try {
     const exchangeRateArs = await fetchLiveExchangeRate();
     const encodedToken = encodeURIComponent(tpToken);
-    const urlArs = `https://api.travelpayouts.com/v2/prices/latest?currency=ars&origin=BUE&period_type=year&page=1&limit=200&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
-    const urlUsd = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=BUE&period_type=year&page=1&limit=200&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
+    const encodedOrigin = encodeURIComponent(requestedOrigin);
+    const urlArs = `https://api.travelpayouts.com/v2/prices/latest?currency=ars&origin=${encodedOrigin}&period_type=year&page=1&limit=200&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
+    const urlUsd = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=${encodedOrigin}&period_type=year&page=1&limit=200&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
 
     // Consultas específicas para rutas de alto interés que podrían quedar fuera del top 200
-    const urlGig = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=BUE&destination=GIG&period_type=year&page=1&limit=5&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
-    const urlFco = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=BUE&destination=FCO&period_type=year&page=1&limit=5&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
+    const urlGig = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=${encodedOrigin}&destination=GIG&period_type=year&page=1&limit=5&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
+    const urlFco = `https://api.travelpayouts.com/v2/prices/latest?currency=usd&origin=${encodedOrigin}&destination=FCO&period_type=year&page=1&limit=5&show_to_affiliates=true&sorting=price&token=${encodedToken}`;
 
     const [resArs, resUsd, resGig, resFco] = await Promise.allSettled([
       consultarTravelpayouts(urlArs),
@@ -518,30 +588,41 @@ module.exports = async function handler(req, res) {
       if (ofertasValidas.length === 0) {
         return {
           ...dest,
+          origen_iata: requestedOrigin,
+          tarifa_origen_en_vivo: false,
           categoria_region: normalizarCategoriaRegion(dest)
-        }; // Conservar datos base si no hay cotización fresca disponible
+        }; // Conservar referencia base señalizando que no hubo cotización fresca para ese origen
       }
 
-      // Clonar destino para mutación limpia y normalizar región
+      // Clonar destino para mutación limpia y normalizar región y origen
       const destActualizado = JSON.parse(JSON.stringify(dest));
+      destActualizado.origen_iata = requestedOrigin;
+      destActualizado.tarifa_origen_en_vivo = true;
       destActualizado.categoria_region = normalizarCategoriaRegion(destActualizado);
       const vuelosBase = Array.isArray(destActualizado.vuelos) ? destActualizado.vuelos : [];
 
-      // Actualizar los puestos de vuelo con las opciones más económicas reales
-      const nuevosVuelos = vuelosBase.map((vueloBase, idx) => {
-        const oferta = ofertasValidas[idx] || ofertasValidas[0];
-        if (!oferta) return vueloBase;
+      // Deduplicar ofertas reales distintas por fecha+emisor y nunca clonar la misma oferta bajo otra aerolínea
+      const ofertasUnicas = [];
+      const seenOfferKeys = new Set();
+      for (const oferta of ofertasValidas) {
+        const canal = String(oferta.gate || oferta.airline || '').trim();
+        if (canal.toLowerCase().includes('flybondi')) continue;
+        const key = `${oferta.depart_date}_${oferta.return_date}_${canal.toLowerCase()}`;
+        if (seenOfferKeys.has(key)) continue;
+        seenOfferKeys.add(key);
+        ofertasUnicas.push(oferta);
+      }
 
+      const puestosMedallas = ['🥇', '🥈', '🥉'];
+      const nuevosVuelos = ofertasUnicas.slice(0, 3).map((oferta, idx) => {
+        const vueloBase = vuelosBase[idx] || vuelosBase[0] || {};
         const depDate = new Date(oferta.depart_date + 'T00:00:00');
         const retDate = new Date(oferta.return_date + 'T00:00:00');
         const nochesCalc = Math.max(1, Math.round((retDate - depDate) / (1000 * 60 * 60 * 24)));
         const fechasLegibles = formatearRangoFechas(oferta.depart_date, oferta.return_date);
 
-        const canalEmisor = oferta.gate || oferta.airline || 'Kiwi.com';
-        const aerolineaNombre = (vueloBase.aerolinea && !vueloBase.aerolinea.includes('Flybondi'))
-          ? vueloBase.aerolinea
-          : canalEmisor;
-
+        // Respetar estrictamente el canal/aerolínea real devuelto por Travelpayouts sin mezclar nombres de otro slot
+        const canalEmisor = String(oferta.gate || oferta.airline || 'Kiwi.com');
         let precioFormateado = '';
         let precioNumArs = 0;
         let precioNumUsd = 0;
@@ -561,7 +642,8 @@ module.exports = async function handler(req, res) {
 
         return {
           ...vueloBase,
-          aerolinea: aerolineaNombre,
+          puesto: puestosMedallas[idx] || `#${idx + 1}`,
+          aerolinea: canalEmisor,
           fechas: fechasLegibles,
           fecha_ida: oferta.depart_date,
           fecha_vuelta: oferta.return_date,
@@ -585,8 +667,8 @@ module.exports = async function handler(req, res) {
         }
       }
 
-      // Actualizar salidas relámpago en vivo para /relampago y /vuelos
-      const relampagoVivo = construirSalidasRelampagoEnVivo(destActualizado, ofertasValidas, esCabotaje, exchangeRateArs, hoy);
+      // Actualizar salidas relámpago en vivo para /relampago y /vuelos respetando el origen seleccionado
+      const relampagoVivo = construirSalidasRelampagoEnVivo(destActualizado, ofertasValidas, esCabotaje, exchangeRateArs, hoy, requestedOrigin);
       if (relampagoVivo) {
         destActualizado.salidas_reales = relampagoVivo.salidas;
         destActualizado.salidas_reales_cazadas = relampagoVivo.salidasRealesCazadas;
@@ -608,4 +690,5 @@ module.exports = async function handler(req, res) {
   }
 };
 
+module.exports.sanitizeOriginIata = sanitizeOriginIata;
 module.exports.default = module.exports;

@@ -118,12 +118,20 @@
               </div>
             </div>
           </div>
-          <button type="button" onclick="window.toggleFlightBotChat(false)" aria-label="Ocultar asistente Rolli"
-                  class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors cursor-pointer flex-shrink-0">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-              <polyline points="6 9 12 15 18 9"/>
-            </svg>
-          </button>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button type="button" onclick="window.resetFlightBotChat()" title="Reiniciar conversación" aria-label="Reiniciar conversación"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+            </button>
+            <button type="button" onclick="window.toggleFlightBotChat(false)" aria-label="Ocultar asistente Rolli"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <!-- Historial de Mensajes -->
@@ -422,7 +430,7 @@
     if (guiasKbLoadingPromise) return guiasKbLoadingPromise;
     guiasKbLoadingPromise = new Promise((resolve) => {
       const s = document.createElement('script');
-      s.src = 'js/guias-kb.js?v=20261122';
+      s.src = '/js/guias-kb.js?v=20261122';
       s.async = true;
       s.onload = () => resolve(window.FB_GUIAS_KB || {});
       s.onerror = () => resolve({});

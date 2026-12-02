@@ -11,7 +11,13 @@
     });
   }
 
-  // Extrae un precio numérico comparable (USD si existe, o ARS en cabotaje) de un objeto destino
+  function parseRangeNumeric(raw) {
+    if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+    const digits = String(raw || '').replace(/[^0-9]/g, '');
+    return digits ? parseInt(digits, 10) : 0;
+  }
+
+  // Extrae un precio numérico comparable (USD si existe, o ARS en cabotaje) sin fabricar series sintéticas
   function extractPriceMetrics(dest) {
     if (!dest) return null;
     const vuelos = Array.isArray(dest.vuelos) ? dest.vuelos : [];
@@ -25,44 +31,75 @@
       })
       .filter(function (n) { return n > 0; });
 
-    if (prices.length === 0) return null;
+    const op = dest.oportunidad_relampago || {};
+    const opPrice = isCabotaje ? Number(op.precio_ars || 0) : Number(op.precio_usd_num || 0);
+    const currentPrice = (Number.isFinite(opPrice) && opPrice > 0)
+      ? opPrice
+      : (prices.length > 0 ? Math.min.apply(null, prices) : 0);
 
-    const currentPrice = prices[0];
+    if (currentPrice <= 0) return null;
+
+    // 1. Priorizar serie histórica real si existen al menos 3 observaciones verificadas
     const histSeries = Array.isArray(dest.historial_precios) && dest.historial_precios.length >= 3
       ? dest.historial_precios.map(Number).filter(function (n) { return Number.isFinite(n) && n > 0; })
       : null;
 
-    let series;
     if (histSeries && histSeries.length >= 3) {
-      series = histSeries;
-    } else {
-      // Construir serie de referencia estable a partir de las ofertas reales del destino
-      const sorted = prices.slice().sort(function (a, b) { return a - b; });
-      const minRef = sorted[0];
-      const maxRef = sorted[sorted.length - 1] > minRef ? sorted[sorted.length - 1] : Math.round(minRef * 1.24);
-      const midRef = Math.round((minRef + maxRef) / 2);
-      series = [
-        Math.round(maxRef * 0.96),
-        maxRef,
-        Math.round(midRef * 1.04),
-        midRef,
-        Math.round((minRef + midRef) / 2),
-        currentPrice
-      ];
+      const minPrice = Math.min.apply(null, histSeries);
+      const maxPrice = Math.max.apply(null, histSeries);
+      const avgPrice = histSeries.reduce(function (acc, n) { return acc + n; }, 0) / histSeries.length;
+      return {
+        isCabotaje: isCabotaje,
+        currencyLabel: isCabotaje ? 'ARS' : 'USD',
+        currentPrice: currentPrice,
+        minPrice: minPrice,
+        avgPrice: avgPrice,
+        maxPrice: maxPrice,
+        series: histSeries,
+        hasRealHistory: true
+      };
     }
 
-    const minPrice = Math.min.apply(null, series);
-    const maxPrice = Math.max.apply(null, series);
-    const avgPrice = series.reduce(function (acc, n) { return acc + n; }, 0) / series.length;
+    // 2. Fallback honesto: rango real del termómetro del destino (sin inventar curvas descendentes)
+    const term = dest.termometro || {};
+    const rMinRaw = String(term.rango_min || '');
+    const rMaxRaw = String(term.rango_max || '');
+    let rMin = parseRangeNumeric(rMinRaw);
+    let rMax = parseRangeNumeric(rMaxRaw);
 
+    if (!isCabotaje && (rMinRaw.indexOf('€') !== -1 || rMaxRaw.indexOf('€') !== -1)) {
+      rMin = Math.round(rMin * 1.09);
+      rMax = Math.round(rMax * 1.09);
+    }
+
+    const validRange = isCabotaje
+      ? (rMin >= 10000 && rMax > rMin)
+      : (rMin > 0 && rMin < 10000 && rMax > rMin);
+
+    if (validRange) {
+      const avgRef = (rMin + rMax) / 2;
+      return {
+        isCabotaje: isCabotaje,
+        currencyLabel: isCabotaje ? 'ARS' : 'USD',
+        currentPrice: currentPrice,
+        minPrice: rMin,
+        avgPrice: avgRef,
+        maxPrice: rMax,
+        series: [],
+        hasRealHistory: false
+      };
+    }
+
+    // 3. Si no hay historial ni rango de mercado válido, informar estado neutral sin sesgo verde
     return {
       isCabotaje: isCabotaje,
       currencyLabel: isCabotaje ? 'ARS' : 'USD',
       currentPrice: currentPrice,
-      minPrice: minPrice,
-      avgPrice: avgPrice,
-      maxPrice: maxPrice,
-      series: series
+      minPrice: 0,
+      avgPrice: 0,
+      maxPrice: 0,
+      series: [],
+      hasRealHistory: false
     };
   }
 

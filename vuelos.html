@@ -21,7 +21,6 @@
   <script src="js/radar-data.js" defer></script>
   <script src="js/cupones-data.js" defer></script>
   <script src="js/resorts-data.js" defer></script>
-  <script src="/js/auth.js" defer></script>
   <link rel="manifest" href="/manifest.json">
   <script src="js/price-verdict.js?v=6" defer></script>
   <script src="js/guias-kb.js" defer></script>
@@ -820,13 +819,13 @@
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2 font-mono border"
                  style="background-color: var(--brand-subtle); border-color: var(--brand-border); color: var(--brand-primary);">
               <span class="w-2 h-2 rounded-full animate-ping" style="background-color: var(--brand-primary);"></span>
-              <span>Tarifas de Referencia del Radar</span>
+              <span>Cotización en Vivo &amp; Tarifas Reales del Radar</span>
             </div>
             <h2 id="fb-results-title" class="text-xl sm:text-2xl font-extrabold dark:text-white text-slate-900 tracking-tight">
-              Vuelos encontrados: <span id="fb-results-origin-label" class="text-blue-600">BUE</span> ➔ <span id="fb-results-dest-label" class="text-blue-600">PTY</span>
+              Ruta consultada: <span id="fb-results-origin-label" class="text-blue-600">BUE</span> ➔ <span id="fb-results-dest-label" class="text-blue-600">PTY</span>
             </h2>
             <p id="fb-results-subtitle" class="text-xs sm:text-sm dark:text-slate-400 text-slate-600 mt-1">
-              Fechas seleccionadas · Precios de referencia detectados por el radar (pueden variar al emitir; validá el valor final en Google Flights, Kiwi o Despegar)
+              Validá el precio y los horarios exactos de tus fechas en vivo, o compará con las salidas reales cazadas por nuestro Radar 24/7.
             </p>
           </div>
 
@@ -925,55 +924,60 @@
 
         <!-- CONTENIDO DEL FEED (Oculto mientras carga) -->
         <div id="fb-results-content" class="hidden">
+
+          <!-- BANNER DE BÚSQUEDA EXACTA EN VIVO (Fechas elegidas por el usuario, sin inventar horarios ni precios) -->
+          <div id="fb-exact-dates-banner" class="mt-6 mb-7 p-5 rounded-3xl dark:bg-[#0b0c16]/85 bg-slate-50 border dark:border-cyan-500/25 border-slate-200 shadow-md">
+            <!-- Renderizado dinámicamente por renderizarFeedResultados() -->
+          </div>
           
-          <!-- TOP 3 VUELOS DESTACADOS (Bento Cards) -->
-          <div class="mt-6 mb-8">
-            <div class="flex items-center justify-between mb-4">
-              <h3 class="text-sm sm:text-base font-extrabold dark:text-white text-slate-900 flex items-center gap-2">
-                <span>🏆</span>
-                <span>Top 3 Opciones Recomendadas para tu Viaje</span>
+          <!-- TOP 3 SALIDAS REALES DETECTADAS POR EL RADAR -->
+          <div id="fb-top3-section" class="mt-6 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-4">
+              <h3 id="fb-top3-heading" class="text-sm sm:text-base font-extrabold dark:text-white text-slate-900 flex items-center gap-2">
+                <span>📡</span>
+                <span>Mejores Salidas Reales Detectadas por el Radar</span>
               </h3>
-              <span class="text-xs font-bold text-slate-400 dark:text-slate-500">Seleccionadas por precio, duración y conveniencia</span>
+              <span id="fb-top3-caption" class="text-xs font-bold text-slate-400 dark:text-slate-500">Fechas reales cazadas por Aviasales / Radar 24/7 (sin horarios inventados)</span>
             </div>
 
             <div id="fb-top3-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <!-- Renderizado dinámico de Card 1, Card 2, Card 3 -->
+              <!-- Renderizado dinámico de salidas reales verificadas -->
             </div>
           </div>
 
-          <!-- LISTADO / TABLA DE OTRAS ALTERNATIVAS Y COMBINACIONES DE HORARIOS -->
+          <!-- LISTADO / TABLA DE OTRAS SALIDAS REALES DETECTADAS POR EL RADAR -->
           <div id="fb-more-flights-section" class="mt-8 pt-6 border-t dark:border-slate-800 border-slate-200">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
                 <h3 class="text-sm sm:text-base font-extrabold dark:text-white text-slate-900 flex items-center gap-2">
-                  <span>🕒</span>
-                  <span>Otras alternativas de vuelos y combinaciones de horarios</span>
+                  <span>🗓️</span>
+                  <span>Otras fechas reales detectadas por el Radar</span>
                 </h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  Distintas frecuencias del día para que elijas según tu conveniencia horaria.
+                  Alternativas reales registradas para este destino con fecha exacta y enlace directo para validar disponibilidad en vivo.
                 </p>
               </div>
               <span id="fb-more-flights-badge" class="self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 border dark:border-slate-700 border-slate-200">
-                Opciones disponibles
+                Salidas reales
               </span>
             </div>
 
-            <!-- Tabla de vuelos responsive con scroll horizontal suave -->
+            <!-- Tabla de salidas reales responsive con scroll horizontal suave -->
             <div class="overflow-x-auto rounded-2xl border dark:border-slate-800 border-slate-200 shadow-xs fb-custom-scrollbar">
               <table class="w-full text-left border-collapse text-xs">
                 <thead>
                   <tr class="dark:bg-[#0b0c16]/80 bg-slate-100/80 border-b dark:border-slate-800 border-slate-200 text-slate-500 uppercase tracking-wider font-bold">
-                    <th class="py-3 px-4">Aerolínea</th>
-                    <th class="py-3 px-4">Horario (Ida)</th>
-                    <th class="py-3 px-4">Horario (Vuelta)</th>
-                    <th class="py-3 px-4">Escalas & Duración</th>
-                    <th class="py-3 px-4">Equipaje</th>
-                    <th class="py-3 px-4 text-right">Precio Total</th>
-                    <th class="py-3 px-4 text-center">Acción Directa</th>
+                    <th class="py-3 px-4">Aerolínea / Canal</th>
+                    <th class="py-3 px-4">Fechas Reales</th>
+                    <th class="py-3 px-4">Estadía</th>
+                    <th class="py-3 px-4">Escalas</th>
+                    <th class="py-3 px-4">Detección</th>
+                    <th class="py-3 px-4 text-right">Precio Ref.</th>
+                    <th class="py-3 px-4 text-center">Validar en Vivo</th>
                   </tr>
                 </thead>
                 <tbody id="fb-more-flights-tbody" class="divide-y dark:divide-slate-800 divide-slate-200 dark:bg-slate-900/60 bg-white">
-                  <!-- Filas inyectadas por JS -->
+                  <!-- Filas reales inyectadas por JS -->
                 </tbody>
               </table>
             </div>
@@ -1046,6 +1050,23 @@
               <span>🌴 Resorts All-Inclusive</span>
               <span id="badge-count-tab-resorts" data-fb-stat="resorts" class="px-1.5 py-0.2 rounded-md bg-cyan-500/15 text-cyan-500 text-[10px] font-mono">31</span>
             </button>
+          </div>
+
+          <!-- Selector de Aeropuerto de Origen del Radar (Sincronizado con /api/vuelos?origin=) -->
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-2xl dark:bg-slate-900 bg-white border dark:border-slate-800 border-slate-200 shadow-sm text-xs font-bold">
+            <label for="radar-origin-select" class="text-[10px] uppercase font-bold text-slate-400 pl-1">🛫 Desde:</label>
+            <select id="radar-origin-select" onchange="window.cambiarOrigenRadar && window.cambiarOrigenRadar(this.value)"
+                    aria-label="Aeropuerto de origen del Radar"
+                    class="bg-transparent dark:text-cyan-300 text-slate-800 font-extrabold text-xs pr-2 py-1 focus:outline-none cursor-pointer">
+              <option value="BUE" class="dark:bg-slate-900">Buenos Aires (EZE/AEP)</option>
+              <option value="COR" class="dark:bg-slate-900">Córdoba (COR)</option>
+              <option value="MDZ" class="dark:bg-slate-900">Mendoza (MDZ)</option>
+              <option value="ROS" class="dark:bg-slate-900">Rosario (ROS)</option>
+              <option value="SLA" class="dark:bg-slate-900">Salta (SLA)</option>
+              <option value="BRC" class="dark:bg-slate-900">Bariloche (BRC)</option>
+              <option value="SCL" class="dark:bg-slate-900">Santiago (SCL)</option>
+              <option value="MVD" class="dark:bg-slate-900">Montevideo (MVD)</option>
+            </select>
           </div>
 
           <!-- Selector Tri-Moneda: Default (Cabotaje ARS, Europa EUR, Resto USD) / ARS / USD -->
@@ -2334,11 +2355,12 @@
               </div>
 
               <div class="flex flex-col items-start sm:items-end gap-2 flex-shrink-0">
-                <a href="https://t.me/GnZFlightBot?start=alerta_${dest.id}" target="_blank" rel="noopener noreferrer"
-                   class="px-3.5 py-2 rounded-xl text-xs font-bold border dark:border-slate-700 border-slate-300 dark:text-slate-200 text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap">
+                <button type="button"
+                        onclick="window.fbTriggerOneTapPriceAlert ? window.fbTriggerOneTapPriceAlert('${String(dest.iata || '').split('/')[0].trim().replace(/[^A-Za-z]/g, '')}', ${Math.max(50, Math.round(Number((dest.oportunidad_relampago && dest.oportunidad_relampago.precio_usd_num) || (Array.isArray(dest.vuelos) && dest.vuelos[0] && dest.vuelos[0].precio_usd) || 500) * 0.95))}, this) : window.open('https://t.me/GnZFlightBot?start=alerta_${encodeURIComponent(dest.id || '')}', '_blank', 'noopener,noreferrer')"
+                        class="px-3.5 py-2 rounded-xl text-xs font-bold border dark:border-slate-700 border-slate-300 dark:text-slate-200 text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap cursor-pointer">
                   <span>🔔</span>
                   <span>Activar Alerta de Precio</span>
-                </a>
+                </button>
                 <div class="flex flex-wrap items-center gap-1.5">
                   ${sharePillsHtml}
                 </div>
@@ -2931,9 +2953,62 @@
       }
       window.actualizarBurbujaYTarjetasRolli = actualizarBurbujaYTarjetasRolli;
 
-      // Sincronización asíncrona con API de vuelos y fallback resiliente a datos locales
-      async function sincronizarVuelosDesdeApi() {
+      // Gestión del aeropuerto de origen activo para el Radar dinámico (?origin=BUE|COR|MDZ|ROS|SLA|BRC|SCL|MVD)
+      const RADAR_ORIGIN_ALLOWLIST = new Set(['BUE', 'COR', 'MDZ', 'ROS', 'SLA', 'BRC', 'SCL', 'MVD']);
+      const RADAR_ORIGIN_LABELS = {
+        BUE: 'Buenos Aires (EZE/AEP)',
+        COR: 'Córdoba (COR)',
+        MDZ: 'Mendoza (MDZ)',
+        ROS: 'Rosario (ROS)',
+        SLA: 'Salta (SLA)',
+        BRC: 'Bariloche (BRC)',
+        SCL: 'Santiago (SCL)',
+        MVD: 'Montevideo (MVD)'
+      };
+
+      function resolverOrigenInicialRadar() {
         try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const fromUrl = String(urlParams.get('origin') || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+          if (RADAR_ORIGIN_ALLOWLIST.has(fromUrl)) return fromUrl;
+          const saved = String(localStorage.getItem('fb_radar_origin') || '').trim().toUpperCase();
+          if (RADAR_ORIGIN_ALLOWLIST.has(saved)) return saved;
+        } catch (_e) {}
+        return 'BUE';
+      }
+
+      let currentRadarOrigin = resolverOrigenInicialRadar();
+
+      window.cambiarOrigenRadar = function(nuevoOrigen) {
+        const clean = String(nuevoOrigen || 'BUE').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+        const safeOrigin = RADAR_ORIGIN_ALLOWLIST.has(clean) ? clean : 'BUE';
+        currentRadarOrigin = safeOrigin;
+        try {
+          localStorage.setItem('fb_radar_origin', safeOrigin);
+        } catch (_e) {}
+
+        const selectEl = document.getElementById('radar-origin-select');
+        if (selectEl && selectEl.value !== safeOrigin) selectEl.value = safeOrigin;
+
+        const searchOrigInput = document.getElementById('fb-search-origin');
+        if (searchOrigInput && RADAR_ORIGIN_LABELS[safeOrigin]) {
+          searchOrigInput.value = RADAR_ORIGIN_LABELS[safeOrigin];
+        }
+
+        const badgeEl = document.getElementById('radar-badge-monitoreo');
+        if (badgeEl) {
+          badgeEl.textContent = `Actualizando tarifas desde ${safeOrigin}...`;
+        }
+
+        sincronizarVuelosDesdeApi(safeOrigin);
+      };
+
+      // Sincronización asíncrona con API de vuelos (con soporte ?origin=<IATA>) y fallback resiliente a datos locales
+      async function sincronizarVuelosDesdeApi(originOverride) {
+        try {
+          const activeOrigin = RADAR_ORIGIN_ALLOWLIST.has(String(originOverride || '').toUpperCase())
+            ? String(originOverride).toUpperCase()
+            : currentRadarOrigin;
           let apiUrl = '/api/vuelos';
           if (typeof process !== 'undefined' && process.env && process.env.BACKEND_API_URL) {
             const envBase = process.env.BACKEND_API_URL.trim().replace(/\/+$/, '');
@@ -2942,6 +3017,8 @@
             const winBase = window.BACKEND_API_URL.trim().replace(/\/+$/, '');
             apiUrl = winBase.endsWith('/api/vuelos') ? winBase : `${winBase}/api/vuelos`;
           }
+          const sep = apiUrl.includes('?') ? '&' : '?';
+          apiUrl = `${apiUrl}${sep}origin=${encodeURIComponent(activeOrigin)}`;
 
           const controller = new AbortController();
           const timer = setTimeout(() => controller.abort(), 8000);
@@ -2983,10 +3060,10 @@
               window.renderRadarDestino(currentDestinationId, true);
             }
 
-            // Actualizar indicador visual del radar con punto verde
+            // Actualizar indicador visual del radar con punto verde y origen activo
             const indicatorEl = document.getElementById('radar-live-indicator');
             if (indicatorEl) {
-              indicatorEl.innerHTML = '<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span>Radar sincronizado';
+              indicatorEl.innerHTML = `<span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-1.5"></span>Radar ${activeOrigin} sincronizado`;
               indicatorEl.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center shadow-xs transition-all';
             }
             const badgeEl = document.getElementById('radar-badge-monitoreo');
@@ -2999,10 +3076,10 @@
               const ahora = new Date();
               const hh = String(ahora.getHours()).padStart(2, '0');
               const mm = String(ahora.getMinutes()).padStart(2, '0');
-              syncEl.textContent = `Radar sincronizado hoy a las ${hh}:${mm} hs`;
+              syncEl.textContent = `Radar (${activeOrigin}) sincronizado hoy a las ${hh}:${mm} hs`;
             }
             if (badgeEl) {
-              badgeEl.innerHTML = `Radar de referencia · <strong>${destinosRemotos.length} Destinos oficiales</strong> · <span class="text-emerald-500 font-bold">Tarifas actualizadas</span>`;
+              badgeEl.innerHTML = `Radar desde <strong>${activeOrigin}</strong> · <strong>${destinosRemotos.length} Destinos</strong> · <span class="text-emerald-500 font-bold">Actualizado</span>`;
             }
           }
         } catch (_err) {
@@ -3012,6 +3089,12 @@
 
       // Inicialización al cargar la página
       document.addEventListener('DOMContentLoaded', () => {
+        const selectEl = document.getElementById('radar-origin-select');
+        if (selectEl) selectEl.value = currentRadarOrigin;
+        const searchOrigInput = document.getElementById('fb-search-origin');
+        if (searchOrigInput && currentRadarOrigin !== 'BUE' && RADAR_ORIGIN_LABELS[currentRadarOrigin]) {
+          searchOrigInput.value = RADAR_ORIGIN_LABELS[currentRadarOrigin];
+        }
         renderSidebar();
         actualizarContadoresRadar();
         window.renderRadarDestino('bariloche', true);
@@ -3678,6 +3761,177 @@
       // ==============================================================================
       // MOTOR DE CONSTRUCCIÓN Y RESOLUCIÓN DE VUELOS PARA EL FEED
       // ==============================================================================
+      // HELPER DE ALERTA EN 1 TOQUE (Mini App HMAC + Fallback Deep Link Telegram)
+      // ==============================================================================
+      window.fbTriggerOneTapPriceAlert = async function(destIata, targetUsd, btnEl) {
+        const cleanDest = String(destIata || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+        const cleanPrice = Math.max(50, Math.round(Number(targetUsd) || 500));
+        if (!cleanDest || cleanDest.length !== 3) return;
+
+        const origInput = document.getElementById('fb-search-origin');
+        const cleanOrigin = (origInput && origInput.value)
+          ? (extraerIataOCiudad(origInput.value) || 'BUE')
+          : 'BUE';
+
+        if (window.FlightBotTgApp && typeof window.FlightBotTgApp.createPriceAlertInOneTap === 'function') {
+          const prevText = btnEl ? btnEl.textContent : '';
+          if (btnEl && window.FlightBotTgApp.isInsideTelegram && window.FlightBotTgApp.isInsideTelegram()) {
+            btnEl.disabled = true;
+            btnEl.textContent = '⏳ Guardando alerta...';
+          }
+          try {
+            const ok = await window.FlightBotTgApp.createPriceAlertInOneTap(cleanDest, cleanPrice, cleanOrigin);
+            if (btnEl) {
+              btnEl.disabled = false;
+              if (ok) {
+                btnEl.textContent = '✅ Alerta activada';
+                setTimeout(() => { btnEl.textContent = prevText || '🔔 Activar Alerta de Precio'; }, 2800);
+              } else {
+                btnEl.textContent = prevText || '🔔 Activar Alerta de Precio';
+              }
+            }
+            return;
+          } catch (_err) {
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = prevText || '🔔 Activar Alerta de Precio';
+            }
+          }
+        }
+        const fallbackUrl = `https://t.me/GnZFlightBot?start=${encodeURIComponent(`alerta_${cleanDest.toLowerCase()}_${cleanPrice}`)}`;
+        window.open(fallbackUrl, '_blank', 'noopener,noreferrer');
+      };
+
+      // ==============================================================================
+      // MOTOR HONESTO DE RESOLUCIÓN DE SALIDAS REALES DEL RADAR (CERO DATOS FICTICIOS)
+      // ==============================================================================
+      function formatDetectionAgeLabel(foundAt, antiguedadHs) {
+        let hours = null;
+        if (foundAt) {
+          const raw = String(foundAt).trim();
+          const isoUtc = /(?:Z|[+-]\d{2}:?\d{2})$/.test(raw) ? raw : `${raw}Z`;
+          const ms = Date.parse(isoUtc);
+          if (Number.isFinite(ms) && ms <= Date.now() + 60000) {
+            hours = Math.max(0, (Date.now() - ms) / 3600000);
+          }
+        }
+        if (hours === null && typeof antiguedadHs === 'number' && Number.isFinite(antiguedadHs)) {
+          hours = Math.max(0, antiguedadHs);
+        }
+        if (hours === null) return 'Referencia del Radar';
+        if (hours < 1) return 'Detectada hace <1 h';
+        if (hours < 24) return `Detectada hace ${Math.round(hours)} hs`;
+        const days = Math.max(1, Math.round(hours / 24));
+        return `Detectada hace ${days} ${days === 1 ? 'día' : 'días'}`;
+      }
+
+      function collectRealRadarDepartures(matchRadar, originIata, destIata, bd, isCabotaje) {
+        if (!matchRadar || typeof matchRadar !== 'object') return [];
+        const rawPool = [];
+        const todayIso = new Date().toISOString().slice(0, 10);
+
+        const pushItem = (item, sourceLabel) => {
+          if (!item || typeof item !== 'object') return;
+          const aero = String(item.aerolinea_gate || item.aerolinea || item.emisor || '').trim();
+          if (aero.toLowerCase().includes('flybondi')) return;
+
+          const fechaIda = String(item.fecha_ida || '').trim();
+          const fechaVuelta = String(item.fecha_vuelta || '').trim();
+          if (fechaIda && fechaIda < todayIso) return;
+
+          const pUsd = Number(item.precio_usd || 0);
+          const pArs = Number(item.precio_ars || 0);
+          if (pUsd <= 0 && pArs <= 0) return;
+
+          rawPool.push({
+            aerolinea: aero || 'Aerolínea / OTA',
+            fecha_ida: fechaIda,
+            fecha_vuelta: fechaVuelta,
+            fechas_texto: String(item.fechas_texto || item.fechas || (fechaIda && fechaVuelta ? `${fechaIda} al ${fechaVuelta}` : 'Fechas del radar')),
+            noches: Number(item.noches || 0),
+            escalas: String(item.escalas || (item.es_directo === true ? 'Directo' : 'Ver escalas en vivo')),
+            es_directo: item.es_directo === true || /directo/i.test(String(item.escalas || '')),
+            precio_usd: pUsd > 0 ? pUsd : Math.round(pArs / TIPO_CAMBIO_USD_ARS),
+            precio_ars: pArs > 0 ? pArs : Math.round(pUsd * TIPO_CAMBIO_USD_ARS),
+            found_at: item.found_at || null,
+            antiguedad_hs: typeof item.antiguedad_hs === 'number' ? item.antiguedad_hs : null,
+            google_flights_url: item.google_flights_url || '',
+            kiwi_url: item.kiwi_url || '',
+            fuente: sourceLabel,
+            destacado: String(item.destacado || '')
+          });
+        };
+
+        if (Array.isArray(matchRadar.salidas_reales)) {
+          matchRadar.salidas_reales.forEach(s => pushItem(s, 'Radar en vivo'));
+        }
+        const caz = matchRadar.salidas_reales_cazadas;
+        if (caz && typeof caz === 'object') {
+          if (caz.esquema === 'multi_horizonte_v2') {
+            ((caz.proximos_3_meses && caz.proximos_3_meses.salidas) || []).forEach(s => pushItem(s, 'Radar 3 meses'));
+            ((caz.para_planificar && caz.para_planificar.salidas) || []).forEach(s => pushItem(s, 'Radar +3 meses'));
+          } else {
+            if (Array.isArray(caz.meses)) {
+              caz.meses.forEach(m => (m.salidas || []).forEach(s => pushItem(s, 'Radar Aviasales')));
+            }
+            if (caz.early_bird && Array.isArray(caz.early_bird.salidas)) {
+              caz.early_bird.salidas.forEach(s => pushItem(s, 'Radar Early Bird'));
+            }
+          }
+        }
+        if (Array.isArray(matchRadar.vuelos)) {
+          matchRadar.vuelos.forEach(v => pushItem(v, v && v.actualizado_en_vivo ? 'Radar verificado' : 'Referencia radar'));
+        }
+
+        // Deduplicar por fecha exacta + aerolínea conservando la cotización más reciente/económica
+        const dedupMap = new Map();
+        for (const item of rawPool) {
+          const key = `${item.fecha_ida || item.fechas_texto}_${item.fecha_vuelta || ''}_${item.aerolinea.toLowerCase()}`;
+          const prev = dedupMap.get(key);
+          const itemPrice = isCabotaje ? item.precio_ars : item.precio_usd;
+          const prevPrice = prev ? (isCabotaje ? prev.precio_ars : prev.precio_usd) : Infinity;
+          if (!prev || itemPrice < prevPrice) {
+            dedupMap.set(key, item);
+          }
+        }
+
+        const paxMult = bd.weightedMultiplier || bd.totalPax || 1;
+        const adtForAirlines = bd.adults + bd.youths;
+        const encOrig = encodeURIComponent(originIata);
+        const encDest = encodeURIComponent(destIata);
+        const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
+        const paxGfSuffix = (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1)
+          ? `%20for%20${adtForAirlines}%20adults${bd.children > 0 ? '%20' + bd.children + '%20children' : ''}${bd.infants > 0 ? '%20' + bd.infants + '%20infants' : ''}`
+          : '';
+
+        return Array.from(dedupMap.values())
+          .sort((a, b) => (isCabotaje ? a.precio_ars - b.precio_ars : a.precio_usd - b.precio_usd))
+          .map(item => {
+            const hasIsoPair = Boolean(item.fecha_ida && item.fecha_vuelta);
+            const gfUrl = item.google_flights_url && !paxGfSuffix
+              ? item.google_flights_url
+              : (hasIsoPair
+                ? `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${item.fecha_ida}%20through%20${item.fecha_vuelta}${paxGfSuffix}&hl=es&curr=USD`
+                : `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}${paxGfSuffix}&hl=es&curr=USD`);
+            const kiwiUrl = hasIsoPair
+              ? `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${item.fecha_ida}&return=${item.fecha_vuelta}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`
+              : (item.kiwi_url || `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`);
+            const despegarUrl = hasIsoPair
+              ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${item.fecha_ida}/${item.fecha_vuelta}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
+              : `https://www.despegar.com.ar/vuelos/${encOrig}/${encDest}`;
+
+            return {
+              ...item,
+              precio_usd_total: Math.round(item.precio_usd * paxMult),
+              precio_ars_total: Math.round(item.precio_ars * paxMult),
+              age_label: formatDetectionAgeLabel(item.found_at, item.antiguedad_hs),
+              url_google: gfUrl,
+              url_kiwi: kiwiUrl,
+              url_despegar: despegarUrl
+            };
+          });
+      }
+
       function construirFeedVuelos(originIata, destIata, departDate, returnDate, pax, cabin) {
         originIata = (originIata || 'BUE').toUpperCase();
         destIata = (destIata || '').toUpperCase();
@@ -3687,23 +3941,8 @@
         const encDest = encodeURIComponent(destIata);
         const bd = getPaxBreakdown();
         const paxNum = bd.totalPax || parseInt(pax, 10) || 1;
-        const paxMult = bd.weightedMultiplier || paxNum;
-
-        // Verificar si coincide con alguno de los 57 destinos del Radar
-        let matchRadar = null;
-        if (typeof window.RADAR_DATA !== 'undefined' && Array.isArray(window.RADAR_DATA)) {
-          matchRadar = window.RADAR_DATA.find(d => 
-            d.iata.toUpperCase() === destIata ||
-            d.id.toLowerCase() === destIata.toLowerCase() ||
-            d.ciudad.toLowerCase().includes(destIata.toLowerCase())
-          );
-        }
-
-        const hubData = AIRPORT_HUB_AIRLINES[destIata] || (matchRadar && AIRPORT_HUB_AIRLINES[matchRadar.iata]) || generarHubGenerico(destIata);
-
-        // URLs base para enlaces específicos con desglose de pasajeros y edades
         const isRound = flightSearchMode === 'roundtrip' && Boolean(safeReturnDate);
-        const adtForAirlines = bd.adults + bd.youths; // 12+ años abonan como adulto en IATA
+        const adtForAirlines = bd.adults + bd.youths;
         const paxGfSuffix = (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1)
           ? `%20for%20${adtForAirlines}%20adults${bd.children > 0 ? '%20' + bd.children + '%20children' : ''}${bd.infants > 0 ? '%20' + bd.infants + '%20infants' : ''}`
           : '';
@@ -3712,225 +3951,85 @@
           : `Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}${paxGfSuffix}`;
 
         const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
-
-        const baseGfUrl = `https://www.google.com/travel/flights?q=${qGf}&hl=es`;
-        const baseKiwiUrl = `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${safeDepartDate}${isRound ? '&return=' + safeReturnDate : ''}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`;
-        const baseDespegarUrl = isRound
-          ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${safeDepartDate}/${safeReturnDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
-          : `https://www.despegar.com.ar/shop/flights/results/oneway/${encOrig}/${encDest}/${safeDepartDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`;
-        const baseTgUrl = `https://t.me/GnZFlightBot?start=alerta_${encodeURIComponent(destIata.replace(/[^A-Z0-9]/g, ''))}_${safeDepartDate}`;
-
-        // Determinar precios base y opciones reales desde RADAR_DATA cuando el destino está monitoreado
-        const radarVuelos = (matchRadar && Array.isArray(matchRadar.vuelos)) ? matchRadar.vuelos : [];
-        const vRadar0 = radarVuelos[0] || null;
-        const vRadar1 = radarVuelos[1] || vRadar0;
-        const vRadar2 = radarVuelos[2] || vRadar1;
-
-        let baseUsd = hubData.precio_base_usd || 450;
-        let baseArs = Math.round(baseUsd * TIPO_CAMBIO_USD_ARS);
-
-        if (vRadar0) {
-          if (vRadar0.precio_usd) baseUsd = Number(vRadar0.precio_usd);
-          if (vRadar0.precio_ars) baseArs = Number(vRadar0.precio_ars);
-        }
-
-        const resolverPrecioRadar = (vObj, multFallback) => {
-          const pUsd = (vObj && Number(vObj.precio_usd) > 0)
-            ? Number(vObj.precio_usd)
-            : Math.round(baseUsd * multFallback);
-          const pArs = (vObj && Number(vObj.precio_ars) > 0)
-            ? Number(vObj.precio_ars)
-            : Math.round(baseArs * multFallback);
-          return {
-            usd: Math.round(pUsd * paxMult),
-            ars: Math.round(pArs * paxMult)
-          };
+        const exactUrls = {
+          google: `https://www.google.com/travel/flights?q=${qGf}&hl=es&curr=USD`,
+          kiwi: `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${safeDepartDate}${isRound ? '&return=' + safeReturnDate : ''}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`,
+          despegar: isRound
+            ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${safeDepartDate}/${safeReturnDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
+            : `https://www.despegar.com.ar/shop/flights/results/oneway/${encOrig}/${encDest}/${safeDepartDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`,
+          telegram: `https://t.me/GnZFlightBot?start=alerta_${encodeURIComponent(destIata.replace(/[^A-Z0-9]/g, ''))}_${safeDepartDate}`
         };
 
-        // Construcción de las 3 Tarjetas Destacadas
-        const top3 = [];
-
-        // Tarjeta 1: 🥇 Mejor Precio Detectado
-        const pCard1 = resolverPrecioRadar(vRadar0, 1);
-        const dirCard1 = vRadar0 ? /directo/i.test(vRadar0.escalas || '') : hubData.directo;
-        top3.push({
-          puesto: 1,
-          badge: '🥇 Mejor Precio Detectado',
-          badgeClass: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30',
-          borderClass: 'dark:border-emerald-500/30 border-emerald-500/20 hover:border-emerald-500/50',
-          tagline: (vRadar0 && vRadar0.destacado) ? vRadar0.destacado : 'Tarifa mínima confirmada',
-          aerolinea: (vRadar0 && vRadar0.aerolinea) ? vRadar0.aerolinea : hubData.aerolinea_lider,
-          emoji: hubData.emoji,
-          vuelo_nro: `${destIata.slice(0, 2)} ${Math.floor(1000 + Math.random() * 8999)}`,
-          cabina: cabin === 'business' ? 'Ejecutiva' : (cabin === 'premium' ? 'Premium' : 'Turista'),
-          ida: {
-            horario: hubData.frecuencias_ida[0] || '08:00 - 15:30',
-            duracion: hubData.duracion,
-            escalas: (vRadar0 && vRadar0.escalas) ? vRadar0.escalas : (dirCard1 ? `Directo (${originIata} ➔ ${destIata})` : `1 escala regular (${hubData.duracion})`),
-            esDirecto: dirCard1
-          },
-          vuelta: isRound ? {
-            horario: hubData.frecuencias_vuelta[0] || '17:00 - 00:30 (+1)',
-            duracion: hubData.duracion,
-            escalas: (vRadar0 && vRadar0.escalas) ? vRadar0.escalas : (dirCard1 ? `Directo (${destIata} ➔ ${originIata})` : `1 escala regular (${hubData.duracion})`),
-            esDirecto: dirCard1
-          } : null,
-          equipaje: hubData.equipaje,
-          precio_usd: pCard1.usd,
-          precio_ars: pCard1.ars,
-          url_google: `${baseGfUrl}&curr=USD`,
-          url_kiwi: baseKiwiUrl,
-          url_despegar: baseDespegarUrl,
-          url_telegram: baseTgUrl
-        });
-
-        // Tarjeta 2: ⚡ Vuelo Más Rápido (Directo / Non-stop)
-        const altRapida = hubData.alternativas && hubData.alternativas[0] ? hubData.alternativas[0] : hubData;
-        const pCard2 = resolverPrecioRadar(vRadar1, altRapida.mult || 1.1);
-        const dirCard2 = vRadar1 ? /directo/i.test(vRadar1.escalas || '') : hubData.directo;
-
-        top3.push({
-          puesto: 2,
-          badge: '⚡ Vuelo Más Rápido',
-          badgeClass: 'bg-sky-500/10 text-sky-500 dark:text-sky-400 border border-sky-500/30',
-          borderClass: 'dark:border-sky-500/30 border-sky-500/20 hover:border-sky-500/50',
-          tagline: (vRadar1 && vRadar1.destacado) ? vRadar1.destacado : 'Menor tiempo de viaje',
-          aerolinea: (vRadar1 && vRadar1.aerolinea) ? vRadar1.aerolinea : (altRapida.aerolinea || hubData.aerolinea_lider),
-          emoji: altRapida.emoji || '⚡',
-          vuelo_nro: `${destIata.slice(0, 2)} ${Math.floor(1000 + Math.random() * 8999)}`,
-          cabina: cabin === 'business' ? 'Ejecutiva' : (cabin === 'premium' ? 'Premium' : 'Turista'),
-          ida: {
-            horario: altRapida.ida || hubData.frecuencias_ida[1] || '11:20 - 18:45',
-            duracion: altRapida.duracion || hubData.duracion,
-            escalas: (vRadar1 && vRadar1.escalas) ? vRadar1.escalas : (altRapida.escalas || (dirCard2 ? `Directo (${originIata} ➔ ${destIata})` : `Conexión rápida`)),
-            esDirecto: dirCard2
-          },
-          vuelta: isRound ? {
-            horario: altRapida.vuelta || hubData.frecuencias_vuelta[1] || '19:30 - 02:50 (+1)',
-            duracion: altRapida.duracion || hubData.duracion,
-            escalas: (vRadar1 && vRadar1.escalas) ? vRadar1.escalas : (altRapida.escalas || (dirCard2 ? `Directo (${destIata} ➔ ${originIata})` : `Conexión rápida`)),
-            esDirecto: dirCard2
-          } : null,
-          equipaje: altRapida.equipaje || hubData.equipaje,
-          precio_usd: pCard2.usd,
-          precio_ars: pCard2.ars,
-          url_google: `${baseGfUrl}&curr=USD`,
-          url_kiwi: baseKiwiUrl,
-          url_despegar: baseDespegarUrl,
-          url_telegram: baseTgUrl
-        });
-
-        // Tarjeta 3: 🧳 Mejor Horario / Equipaje Completo
-        const altEquipaje = (hubData.alternativas && hubData.alternativas[1]) || (hubData.alternativas && hubData.alternativas[0]) || hubData;
-        const pCard3 = resolverPrecioRadar(vRadar2, altEquipaje.mult ? altEquipaje.mult * 1.12 : 1.25);
-        const dirCard3 = vRadar2 ? /directo/i.test(vRadar2.escalas || '') : hubData.directo;
-
-        top3.push({
-          puesto: 3,
-          badge: '🧳 Equipaje & Comodidad',
-          badgeClass: 'bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/30',
-          borderClass: 'dark:border-amber-500/30 border-amber-500/20 hover:border-amber-500/50',
-          tagline: (vRadar2 && vRadar2.destacado) ? vRadar2.destacado : 'Franquicia completa y horarios pico',
-          aerolinea: (vRadar2 && vRadar2.aerolinea) ? vRadar2.aerolinea : (altEquipaje.aerolinea || 'Aerolíneas Argentinas'),
-          emoji: altEquipaje.emoji || '🧳',
-          vuelo_nro: `${destIata.slice(0, 2)} ${Math.floor(1000 + Math.random() * 8999)}`,
-          cabina: cabin === 'business' ? 'Ejecutiva' : (cabin === 'premium' ? 'Premium' : 'Turista'),
-          ida: {
-            horario: altEquipaje.ida || hubData.frecuencias_ida[2] || '18:40 - 01:55 (+1)',
-            duracion: altEquipaje.duracion || hubData.duracion,
-            escalas: (vRadar2 && vRadar2.escalas) ? vRadar2.escalas : (altEquipaje.escalas || (dirCard3 ? `Directo (${originIata} ➔ ${destIata})` : `1 escala`)),
-            esDirecto: dirCard3
-          },
-          vuelta: isRound ? {
-            horario: altEquipaje.vuelta || hubData.frecuencias_vuelta[2] || '21:00 - 04:20 (+1)',
-            duracion: altEquipaje.duracion || hubData.duracion,
-            escalas: (vRadar2 && vRadar2.escalas) ? vRadar2.escalas : (altEquipaje.escalas || (dirCard3 ? `Directo (${destIata} ➔ ${originIata})` : `1 escala`)),
-            esDirecto: dirCard3
-          } : null,
-          equipaje: '🧳 Carry-on + 1 Valija en bodega de 23kg',
-          precio_usd: pCard3.usd,
-          precio_ars: pCard3.ars,
-          url_google: `${baseGfUrl}&curr=USD`,
-          url_kiwi: baseKiwiUrl,
-          url_despegar: baseDespegarUrl,
-          url_telegram: baseTgUrl
-        });
-
-        // Construcción del Listado / Tabla de Otras Alternativas (usando salidas reales del radar si existen)
-        const alternativasTabla = [];
-        const horariosEjemploIda = ['05:30 - 12:45', '09:15 - 16:30', '13:00 - 20:15', '17:20 - 00:35 (+1)', '22:15 - 05:30 (+1)'];
-        const horariosEjemploVuelta = ['08:00 - 15:15', '12:30 - 19:45', '16:15 - 23:30', '20:45 - 04:00 (+1)', '23:30 - 06:45 (+1)'];
-        const aerolineasNombres = Array.from(new Set([
-          ...radarVuelos.map(v => v && v.aerolinea).filter(Boolean),
-          hubData.aerolinea_lider,
-          'LATAM Airlines',
-          'Aerolíneas Argentinas',
-          'Copa Airlines'
-        ]));
-
-        const salidasRealesPool = [];
-        if (matchRadar && matchRadar.salidas_reales_cazadas && Array.isArray(matchRadar.salidas_reales_cazadas.meses)) {
-          matchRadar.salidas_reales_cazadas.meses.forEach(m => {
-            if (Array.isArray(m.salidas)) {
-              m.salidas.forEach(s => {
-                if (s && Number(s.precio_usd) > 0) salidasRealesPool.push(s);
-              });
-            }
-          });
+        // Buscar coincidencia exacta en el catálogo real de 57 destinos del Radar
+        let matchRadar = null;
+        if (typeof window.RADAR_DATA !== 'undefined' && Array.isArray(window.RADAR_DATA)) {
+          matchRadar = window.RADAR_DATA.find(d =>
+            String(d.iata || '').toUpperCase() === destIata ||
+            String(d.id || '').toLowerCase() === destIata.toLowerCase() ||
+            String(d.ciudad || '').toLowerCase().includes(destIata.toLowerCase())
+          );
         }
-        salidasRealesPool.sort((a, b) => Number(a.precio_usd || 99999) - Number(b.precio_usd || 99999));
 
-        for (let i = 0; i < 5; i++) {
-          const sReal = salidasRealesPool[i] || null;
-          const aero = (sReal && sReal.aerolinea) ? sReal.aerolinea : aerolineasNombres[i % aerolineasNombres.length];
-          const multFila = 0.95 + (i * 0.08);
-          const pUsdFila = sReal ? Math.round(Number(sReal.precio_usd) * paxMult) : Math.round(baseUsd * multFila * paxMult);
-          const pArsFila = (sReal && Number(sReal.precio_ars) > 0) ? Math.round(Number(sReal.precio_ars) * paxMult) : Math.round(baseArs * multFila * paxMult);
-          const esDirecta = sReal && typeof sReal.es_directo === 'boolean'
-            ? sReal.es_directo
-            : ((i % 2 === 0) && dirCard1);
-          const fechaLabel = (sReal && sReal.fechas_texto) ? ` (${sReal.fechas_texto})` : '';
+        const isCabotaje = Boolean(matchRadar && (matchRadar.es_cabotaje === true || matchRadar.categoria_region === 'cabotaje'));
+        const realDepartures = collectRealRadarDepartures(matchRadar, originIata, destIata, bd, isCabotaje);
 
-          alternativasTabla.push({
-            aerolinea: `${aero}${fechaLabel}`,
-            emoji: '✈️',
-            vuelo_nro: `${destIata.slice(0, 2)} ${Math.floor(1000 + i * 37)}`,
-            ida: {
-              horario: horariosEjemploIda[i],
-              duracion: esDirecta ? hubData.duracion : '9h 45m',
-              escalas: esDirecta ? 'Directo' : '1 escala'
-            },
-            vuelta: isRound ? {
-              horario: horariosEjemploVuelta[i],
-              duracion: esDirecta ? hubData.duracion : '9h 45m',
-              escalas: esDirecta ? 'Directo' : '1 escala'
-            } : null,
-            escalas_texto: esDirecta ? 'Directo (Sin escalas)' : '1 escala intermedia',
-            esDirecto: esDirecta,
-            equipaje: i === 1 ? '🧳 Carry-on + Bodega' : '🎒 Mochila incluida',
-            precio_usd: pUsdFila,
-            precio_ars: pArsFila,
-            url_google: (sReal && sReal.google_flights_url) ? sReal.google_flights_url : `${baseGfUrl}&curr=USD`
-          });
-        }
+        // Marcar si alguna salida real coincide exactamente con las fechas solicitadas
+        const labeledDepartures = realDepartures.map(dep => ({
+          ...dep,
+          matchesUserDates: Boolean(dep.fecha_ida && dep.fecha_ida === safeDepartDate && (!isRound || !dep.fecha_vuelta || dep.fecha_vuelta === safeReturnDate))
+        }));
+
+        const badgeMeta = [
+          {
+            badge: '🥇 Menor Tarifa Detectada',
+            badgeClass: 'bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/30',
+            borderClass: 'dark:border-emerald-500/30 border-emerald-500/20 hover:border-emerald-500/50'
+          },
+          {
+            badge: '🥈 2ª Tarifa Real del Radar',
+            badgeClass: 'bg-sky-500/10 text-sky-500 dark:text-sky-400 border border-sky-500/30',
+            borderClass: 'dark:border-sky-500/30 border-sky-500/20 hover:border-sky-500/50'
+          },
+          {
+            badge: '🥉 3ª Tarifa Real del Radar',
+            badgeClass: 'bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/30',
+            borderClass: 'dark:border-amber-500/30 border-amber-500/20 hover:border-amber-500/50'
+          }
+        ];
+
+        const top3 = labeledDepartures.slice(0, 3).map((dep, idx) => ({
+          ...dep,
+          puesto: idx + 1,
+          badge: dep.matchesUserDates ? '✅ Coincide con tus fechas' : badgeMeta[idx].badge,
+          badgeClass: badgeMeta[idx].badgeClass,
+          borderClass: badgeMeta[idx].borderClass,
+          cabina: cabin === 'business' ? 'Ejecutiva' : (cabin === 'premium' ? 'Premium' : 'Turista')
+        }));
+
+        const alternativasTabla = labeledDepartures.slice(3, 12);
+        const suggestedAlertUsd = top3[0] ? Math.max(50, Math.round(top3[0].precio_usd * 0.95)) : 650;
 
         return {
           top3: top3,
           alternativas: alternativasTabla,
+          exactUrls: exactUrls,
+          suggestedAlertUsd: suggestedAlertUsd,
           esRadar: Boolean(matchRadar),
+          esCabotaje: isCabotaje,
           destRadar: matchRadar,
           destIata: destIata,
           originIata: originIata,
-          departDate: departDate,
-          returnDate: returnDate,
+          departDate: safeDepartDate,
+          returnDate: safeReturnDate,
           isRound: isRound,
           pax: paxNum,
-          paxSummary: bd.summaryShort
+          paxSummary: bd.summaryShort,
+          cabinLabel: cabin === 'business' ? 'Ejecutiva' : (cabin === 'premium' ? 'Premium' : 'Turista')
         };
       }
 
       // ==============================================================================
-      // RENDERIZADO VISUAL DEL FEED DE RESULTADOS EN PANTALLA
+      // RENDERIZADO VISUAL HONESTO DEL FEED DE RESULTADOS EN PANTALLA
       // ==============================================================================
       function renderizarFeedResultados(feedData) {
         const originLabel = document.getElementById('fb-results-origin-label');
@@ -3938,12 +4037,18 @@
         const subtitle = document.getElementById('fb-results-subtitle');
         const shortcutRadar = document.getElementById('fb-results-radar-shortcut');
         const telegramCta = document.getElementById('fb-results-telegram-cta');
+        const exactBanner = document.getElementById('fb-exact-dates-banner');
+        const top3Section = document.getElementById('fb-top3-section');
+        const moreSection = document.getElementById('fb-more-flights-section');
 
         if (originLabel) originLabel.textContent = feedData.originIata;
         if (destLabel) destLabel.textContent = feedData.destIata;
         if (subtitle) {
           const paxLabel = feedData.paxSummary || `${feedData.pax} ${feedData.pax === 1 ? 'Pasajero' : 'Pasajeros'}`;
-          subtitle.textContent = `${feedData.isRound ? 'Ida y Vuelta (' + feedData.departDate + ' al ' + feedData.returnDate + ')' : 'Solo Ida (' + feedData.departDate + ')'} · ${paxLabel} · Tarifas con impuestos incluidos`;
+          const dateSummary = feedData.isRound
+            ? `Ida y Vuelta (${feedData.departDate} al ${feedData.returnDate})`
+            : `Solo Ida (${feedData.departDate})`;
+          subtitle.textContent = `${dateSummary} · ${paxLabel} · Cabina ${feedData.cabinLabel}`;
         }
 
         if (shortcutRadar) {
@@ -3957,163 +4062,215 @@
         }
 
         if (telegramCta) {
-          telegramCta.href = `https://t.me/GnZFlightBot?start=alerta_${feedData.destIata}_${feedData.departDate}`;
+          telegramCta.href = feedData.exactUrls.telegram;
         }
 
-        // 1. Renderizar Top 3 Cards
+        // 0. Banner principal: cotizar tus fechas exactas en vivo sin inventar vuelos
+        if (exactBanner) {
+          const destTitle = feedData.destRadar ? `${feedData.destRadar.ciudad} (${feedData.destIata})` : feedData.destIata;
+          const originNotice = (feedData.originIata !== 'BUE' && feedData.originIata !== 'EZE' && feedData.originIata !== 'AEP' && feedData.esRadar)
+            ? `<p class="text-[11px] text-amber-500 dark:text-amber-400 mt-1.5 font-semibold">ℹ️ Las referencias inferiores del Radar se monitorean desde Buenos Aires (EZE/AEP). Para volar desde <strong>${escaparHtmlVuelos(feedData.originIata)}</strong>, usá los botones en vivo de acá arriba.</p>`
+            : '';
+
+          exactBanner.innerHTML = `
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/15 text-cyan-500 dark:text-cyan-300 border border-cyan-500/30 mb-2">
+                  <span>⚡ Cotización Real en Vivo</span>
+                </div>
+                <h3 class="text-base sm:text-lg font-black dark:text-white text-slate-900">
+                  Ver disponibilidad y horarios reales: ${escaparHtmlVuelos(feedData.originIata)} ➔ ${escaparHtmlVuelos(destTitle)}
+                </h3>
+                <p class="text-xs dark:text-slate-400 text-slate-600 mt-1">
+                  En FlightBot no inventamos números de vuelo ni horarios estimados. Abrí tus fechas exactas (${escaparHtmlVuelos(feedData.departDate)}${feedData.isRound ? ' al ' + escaparHtmlVuelos(feedData.returnDate) : ''}) directo en los buscadores oficiales:
+                </p>
+                ${originNotice}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="${escaparHtmlVuelos(feedData.exactUrls.google)}" target="_blank" rel="noopener noreferrer"
+                   class="px-4 py-2.5 rounded-xl text-white font-extrabold text-xs shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1.5"
+                   style="background: var(--brand-gradient);">
+                  <span>✈️ Google Flights (En Vivo)</span>
+                  <span>↗</span>
+                </a>
+                <a href="${escaparHtmlVuelos(feedData.exactUrls.kiwi)}" target="_blank" rel="noopener noreferrer sponsored"
+                   class="px-3.5 py-2.5 rounded-xl dark:bg-slate-800 bg-white border dark:border-slate-700 border-slate-200 hover:border-emerald-500 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all inline-flex items-center gap-1">
+                  <span>🥝 Kiwi.com</span>
+                </a>
+                <a href="${escaparHtmlVuelos(feedData.exactUrls.despegar)}" target="_blank" rel="noopener noreferrer sponsored"
+                   class="px-3.5 py-2.5 rounded-xl dark:bg-slate-800 bg-white border dark:border-slate-700 border-slate-200 hover:border-purple-500 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all inline-flex items-center gap-1">
+                  <span>🛫 Despegar</span>
+                </a>
+                <button type="button"
+                        onclick="window.fbTriggerOneTapPriceAlert('${escaparHtmlVuelos(feedData.destIata)}', ${feedData.suggestedAlertUsd}, this)"
+                        class="px-3.5 py-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-500 dark:text-emerald-300 font-extrabold text-xs transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                  <span>🎯 Avisarme si baja de US$ ${feedData.suggestedAlertUsd}</span>
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        // 1. Renderizar Top 3 Salidas Reales del Radar (solo si existen datos reales verificados)
         const top3Grid = document.getElementById('fb-top3-cards-grid');
         if (top3Grid) {
-          top3Grid.innerHTML = feedData.top3.map(card => {
-            const vueltaHtml = card.vuelta ? `
-              <div class="p-3 rounded-2xl dark:bg-[#0b0c16]/70 bg-slate-50 border dark:border-slate-800/80 border-slate-200/80 mb-2">
-                <div class="flex items-center justify-between text-xs font-extrabold dark:text-slate-200 text-slate-800 mb-1">
-                  <span>🛬 Vuelta: ${escaparHtmlVuelos(card.vuelta.horario)}</span>
-                  <span class="font-normal text-[11px] text-slate-400">${escaparHtmlVuelos(card.vuelta.duracion)}</span>
-                </div>
-                <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                  <span class="w-1.5 h-1.5 rounded-full ${card.vuelta.esDirecto ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
-                  <span>${escaparHtmlVuelos(card.vuelta.escalas)}</span>
-                </div>
-              </div>` : '';
-
-            return `
-              <div class="rounded-3xl p-5 sm:p-6 border transition-all flex flex-col justify-between dark:bg-slate-900/90 bg-white shadow-lg hover:shadow-xl ${escaparHtmlVuelos(card.borderClass)}">
-                
-                <div>
-                  <!-- Badge superior de categoría -->
-                  <div class="flex items-center justify-between mb-4">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black uppercase tracking-wide ${escaparHtmlVuelos(card.badgeClass)}">
-                      ${escaparHtmlVuelos(card.badge)}
-                    </span>
-                    <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">${escaparHtmlVuelos(card.tagline)}</span>
-                  </div>
-
-                  <!-- Aerolínea y Cabina -->
-                  <div class="flex items-center gap-2.5 mb-4">
-                    <span class="text-2xl">${escaparHtmlVuelos(card.emoji)}</span>
-                    <div>
-                      <h4 class="font-black text-sm sm:text-base dark:text-white text-slate-900">${escaparHtmlVuelos(card.aerolinea)}</h4>
-                      <span class="text-[11px] text-slate-400 dark:text-slate-500 font-mono">Vuelo ${escaparHtmlVuelos(card.vuelo_nro)} · Cabina ${escaparHtmlVuelos(card.cabina)}</span>
-                    </div>
-                  </div>
-
-                  <!-- Horarios Ida y Vuelta -->
-                  <div class="mb-4">
-                    <div class="p-3 rounded-2xl dark:bg-[#0b0c16]/70 bg-slate-50 border dark:border-slate-800/80 border-slate-200/80 mb-2">
-                      <div class="flex items-center justify-between text-xs font-extrabold dark:text-slate-200 text-slate-800 mb-1">
-                        <span>🛫 Ida: ${escaparHtmlVuelos(card.ida.horario)}</span>
-                        <span class="font-normal text-[11px] text-slate-400">${escaparHtmlVuelos(card.ida.duracion)}</span>
-                      </div>
-                      <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                        <span class="w-1.5 h-1.5 rounded-full ${card.ida.esDirecto ? 'bg-emerald-500' : 'bg-amber-500'}"></span>
-                        <span>${escaparHtmlVuelos(card.ida.escalas)}</span>
-                      </div>
-                    </div>
-                    ${vueltaHtml}
-
-                    <!-- Franquicia de equipaje -->
-                    <div class="mt-2.5 px-2 text-[11px] font-semibold text-slate-600 dark:text-slate-400 flex items-center gap-1.5">
-                      <span>🎒</span>
-                      <span>${escaparHtmlVuelos(card.equipaje)}</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Bloque Inferior: Precios y Acciones Directas -->
-                <div class="pt-4 border-t dark:border-slate-800 border-slate-100">
-                  <div class="flex items-baseline justify-between mb-3.5">
-                    <div>
-                      <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">Precio Final Estimado</span>
-                      <div class="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-600 font-mono tracking-tight">
-                        US$ ${Number(card.precio_usd || 0).toLocaleString('es-AR')}
-                        <span class="text-xs font-bold text-slate-400 font-sans">($ ${Number(card.precio_ars || 0).toLocaleString('es-AR')} ARS)</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Botón Principal: Ver este vuelo en Google Flights -->
-                  <a href="${escaparHtmlVuelos(card.url_google)}" target="_blank" rel="noopener noreferrer"
-                     class="w-full py-3 px-3 rounded-xl text-white font-extrabold text-xs shadow-md hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2"
-                     style="background: var(--brand-gradient);">
-                    <span>✈️ Ver este vuelo en Google Flights</span>
-                    <span>↗</span>
-                  </a>
-
-                  <!-- Botones Secundarios: Kiwi y Despegar -->
-                  <div class="grid grid-cols-2 gap-1.5">
-                    <a href="${escaparHtmlVuelos(card.url_kiwi)}" target="_blank" rel="noopener noreferrer sponsored"
-                       class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-emerald-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center gap-1">
-                      <span>🥝 Kiwi.com</span>
-                    </a>
-                    <a href="${escaparHtmlVuelos(card.url_despegar)}" target="_blank" rel="noopener noreferrer sponsored"
-                       class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-purple-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center gap-1">
-                      <span>🛫 Despegar</span>
-                    </a>
-                  </div>
-                </div>
-
+          if (feedData.top3.length === 0) {
+            top3Grid.innerHTML = `
+              <div class="md:col-span-3 rounded-3xl p-6 border dark:border-slate-800 border-slate-200 dark:bg-slate-900/70 bg-slate-50 text-center">
+                <p class="text-sm font-extrabold dark:text-white text-slate-900 mb-1">
+                  📡 Todavía no hay salidas pre-cacheadas para ${escaparHtmlVuelos(feedData.destIata)} en el Radar público
+                </p>
+                <p class="text-xs dark:text-slate-400 text-slate-600 max-w-xl mx-auto">
+                  Usá los botones de <strong>Google Flights, Kiwi o Despegar</strong> de arriba para ver vuelos y precios reales en vivo para tus fechas exactas, o creá una alerta por precio objetivo con Rolli en Telegram.
+                </p>
               </div>
             `;
-          }).join('');
-        }
+          } else {
+            top3Grid.innerHTML = feedData.top3.map(card => {
+              const nochesTxt = card.noches > 0 ? `${card.noches} noches` : 'Ida y vuelta';
+              const priceMain = feedData.esCabotaje
+                ? `$ ${Number(card.precio_ars_total || 0).toLocaleString('es-AR')} ARS`
+                : `US$ ${Number(card.precio_usd_total || 0).toLocaleString('es-AR')}`;
+              const priceSub = feedData.esCabotaje
+                ? `(US$ ${Number(card.precio_usd_total || 0).toLocaleString('es-AR')} aprox.)`
+                : `($ ${Number(card.precio_ars_total || 0).toLocaleString('es-AR')} ARS aprox.)`;
+              const alertTarget = Math.max(50, Math.round(Number(card.precio_usd || 500) * 0.95));
 
-        // 2. Renderizar Tabla de Otras Alternativas
-        const tbody = document.getElementById('fb-more-flights-tbody');
-        const badgeCount = document.getElementById('fb-more-flights-badge');
-        if (badgeCount) {
-          badgeCount.textContent = `${feedData.alternativas.length} frecuencias y horarios disponibles`;
-        }
+              return `
+                <div class="rounded-3xl p-5 sm:p-6 border transition-all flex flex-col justify-between dark:bg-slate-900/90 bg-white shadow-lg hover:shadow-xl ${escaparHtmlVuelos(card.borderClass)}">
+                  <div>
+                    <!-- Badge de posición real -->
+                    <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wide ${escaparHtmlVuelos(card.badgeClass)}">
+                        ${escaparHtmlVuelos(card.badge)}
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-400 dark:text-slate-500">${escaparHtmlVuelos(card.age_label)}</span>
+                    </div>
 
-        if (tbody) {
-          tbody.innerHTML = feedData.alternativas.map(alt => {
-            const vueltaTd = alt.vuelta ? `
-              <div>${escaparHtmlVuelos(alt.vuelta.horario)}</div>
-              <div class="text-[10px] text-slate-400">${escaparHtmlVuelos(alt.vuelta.duracion)}</div>
-            ` : '<span class="text-slate-400">Solo ida</span>';
+                    <!-- Aerolínea / Emisor Real -->
+                    <div class="flex items-center gap-2.5 mb-4">
+                      <span class="text-2xl">✈️</span>
+                      <div>
+                        <h4 class="font-black text-sm sm:text-base dark:text-white text-slate-900">${escaparHtmlVuelos(card.aerolinea)}</h4>
+                        <span class="text-[11px] text-slate-400 dark:text-slate-500">${escaparHtmlVuelos(card.fuente)} · Cabina ${escaparHtmlVuelos(card.cabina)}</span>
+                      </div>
+                    </div>
 
-            const escalaBadge = alt.esDirecto
-              ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20">Directo</span>'
-              : '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/10 text-amber-500 dark:text-amber-400 border border-amber-500/20">1 escala</span>';
-
-            return `
-              <tr class="hover:dark:bg-slate-800/40 hover:bg-slate-50/80 transition-colors">
-                <td class="py-3 px-4">
-                  <div class="flex items-center gap-2">
-                    <span class="text-base">${escaparHtmlVuelos(alt.emoji)}</span>
-                    <div>
-                      <strong class="dark:text-white text-slate-900 block font-bold">${escaparHtmlVuelos(alt.aerolinea)}</strong>
-                      <span class="text-[10px] text-slate-400 font-mono">${escaparHtmlVuelos(alt.vuelo_nro)}</span>
+                    <!-- Fechas Reales de la Tarifa Detectada -->
+                    <div class="p-3.5 rounded-2xl dark:bg-[#0b0c16]/75 bg-slate-50 border dark:border-slate-800/80 border-slate-200/80 mb-3 space-y-1.5">
+                      <div class="flex items-center justify-between text-xs font-extrabold dark:text-slate-200 text-slate-800">
+                        <span>🗓️ ${escaparHtmlVuelos(card.fechas_texto)}</span>
+                        <span class="font-normal text-[11px] text-slate-400">${escaparHtmlVuelos(nochesTxt)}</span>
+                      </div>
+                      <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full ${card.es_directo ? 'bg-emerald-500' : 'bg-sky-500'}"></span>
+                        <span>${escaparHtmlVuelos(card.escalas)}</span>
+                      </div>
                     </div>
                   </div>
-                </td>
-                <td class="py-3 px-4 font-semibold text-slate-700 dark:text-slate-300">
-                  <div>${escaparHtmlVuelos(alt.ida.horario)}</div>
-                  <div class="text-[10px] text-slate-400">${escaparHtmlVuelos(alt.ida.duracion)}</div>
-                </td>
-                <td class="py-3 px-4 font-semibold text-slate-700 dark:text-slate-300">
-                  ${vueltaTd}
-                </td>
-                <td class="py-3 px-4">
-                  ${escalaBadge}
-                </td>
-                <td class="py-3 px-4 text-[11px] text-slate-500 dark:text-slate-400">
-                  ${escaparHtmlVuelos(alt.equipaje)}
-                </td>
-                <td class="py-3 px-4 text-right font-mono font-bold">
-                  <div class="dark:text-blue-400 text-blue-600 font-extrabold">US$ ${Number(alt.precio_usd || 0).toLocaleString('es-AR')}</div>
-                  <div class="text-[10px] text-slate-400">($ ${Number(alt.precio_ars || 0).toLocaleString('es-AR')})</div>
-                </td>
-                <td class="py-3 px-4 text-center">
-                  <a href="${escaparHtmlVuelos(alt.url_google)}" target="_blank" rel="noopener noreferrer"
-                     class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-extrabold text-[11px] text-white shadow-xs hover:brightness-110 active:scale-95 transition-all"
-                     style="background: var(--brand-gradient);">
-                    <span>Ver Vuelo</span>
-                    <span>↗</span>
-                  </a>
-                </td>
-              </tr>
-            `;
-          }).join('');
+
+                  <!-- Bloque Inferior: Precios Reales y Validación en Vivo -->
+                  <div class="pt-4 border-t dark:border-slate-800 border-slate-100">
+                    <div class="mb-3.5">
+                      <span class="text-[10px] uppercase font-bold text-slate-400 block tracking-wider">
+                        Tarifa detectada (${feedData.pax === 1 ? '1 pasajero' : feedData.pax + ' pasajeros aprox.'})
+                      </span>
+                      <div class="text-xl sm:text-2xl font-black text-blue-600 dark:text-cyan-300 font-mono tracking-tight">
+                        ${escaparHtmlVuelos(priceMain)}
+                        <span class="text-xs font-bold text-slate-400 font-sans block sm:inline">${escaparHtmlVuelos(priceSub)}</span>
+                      </div>
+                    </div>
+
+                    <a href="${escaparHtmlVuelos(card.url_google)}" target="_blank" rel="noopener noreferrer"
+                       class="w-full py-3 px-3 rounded-xl text-white font-extrabold text-xs shadow-md hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2"
+                       style="background: var(--brand-gradient);">
+                      <span>✈️ Validar estas fechas en Google Flights</span>
+                      <span>↗</span>
+                    </a>
+
+                    <div class="grid grid-cols-3 gap-1.5">
+                      <a href="${escaparHtmlVuelos(card.url_kiwi)}" target="_blank" rel="noopener noreferrer sponsored"
+                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-emerald-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center">
+                        <span>🥝 Kiwi</span>
+                      </a>
+                      <a href="${escaparHtmlVuelos(card.url_despegar)}" target="_blank" rel="noopener noreferrer sponsored"
+                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-purple-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center">
+                        <span>🛫 Despegar</span>
+                      </a>
+                      <button type="button"
+                              onclick="window.fbTriggerOneTapPriceAlert('${escaparHtmlVuelos(feedData.destIata)}', ${alertTarget}, this)"
+                              class="py-2 px-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-500 dark:text-emerald-300 font-bold text-[11px] text-center transition-all flex items-center justify-center cursor-pointer">
+                        <span>🎯 Alerta</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
+        }
+
+        if (top3Section) top3Section.classList.remove('hidden');
+
+        // 2. Renderizar Tabla solo si existen salidas adicionales reales (sin filas inventadas)
+        const tbody = document.getElementById('fb-more-flights-tbody');
+        const badgeCount = document.getElementById('fb-more-flights-badge');
+
+        if (moreSection) {
+          if (feedData.alternativas.length === 0) {
+            moreSection.classList.add('hidden');
+          } else {
+            moreSection.classList.remove('hidden');
+            if (badgeCount) {
+              badgeCount.textContent = `${feedData.alternativas.length} fechas reales adicionales`;
+            }
+            if (tbody) {
+              tbody.innerHTML = feedData.alternativas.map(alt => {
+                const escalaBadge = alt.es_directo
+                  ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20">Directo</span>'
+                  : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/10 text-sky-500 dark:text-sky-400 border border-sky-500/20">${escaparHtmlVuelos(alt.escalas)}</span>`;
+                const priceMain = feedData.esCabotaje
+                  ? `$ ${Number(alt.precio_ars_total || 0).toLocaleString('es-AR')} ARS`
+                  : `US$ ${Number(alt.precio_usd_total || 0).toLocaleString('es-AR')}`;
+                const priceSub = feedData.esCabotaje
+                  ? `(US$ ${Number(alt.precio_usd_total || 0).toLocaleString('es-AR')})`
+                  : `($ ${Number(alt.precio_ars_total || 0).toLocaleString('es-AR')})`;
+
+                return `
+                  <tr class="hover:dark:bg-slate-800/40 hover:bg-slate-50/80 transition-colors">
+                    <td class="py-3 px-4">
+                      <strong class="dark:text-white text-slate-900 block font-bold">${escaparHtmlVuelos(alt.aerolinea)}</strong>
+                      <span class="text-[10px] text-slate-400">${escaparHtmlVuelos(alt.fuente)}</span>
+                    </td>
+                    <td class="py-3 px-4 font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">
+                      ${escaparHtmlVuelos(alt.fechas_texto)}
+                    </td>
+                    <td class="py-3 px-4 text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      ${alt.noches > 0 ? escaparHtmlVuelos(alt.noches + ' noches') : 'Ida y vuelta'}
+                    </td>
+                    <td class="py-3 px-4">
+                      ${escalaBadge}
+                    </td>
+                    <td class="py-3 px-4 text-[11px] text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                      ${escaparHtmlVuelos(alt.age_label)}
+                    </td>
+                    <td class="py-3 px-4 text-right font-mono font-bold whitespace-nowrap">
+                      <div class="dark:text-cyan-300 text-blue-600 font-extrabold">${escaparHtmlVuelos(priceMain)}</div>
+                      <div class="text-[10px] text-slate-400">${escaparHtmlVuelos(priceSub)}</div>
+                    </td>
+                    <td class="py-3 px-4 text-center whitespace-nowrap">
+                      <a href="${escaparHtmlVuelos(alt.url_google)}" target="_blank" rel="noopener noreferrer"
+                         class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl font-extrabold text-[11px] text-white shadow-xs hover:brightness-110 active:scale-95 transition-all"
+                         style="background: var(--brand-gradient);">
+                        <span>Validar</span>
+                        <span>↗</span>
+                      </a>
+                    </td>
+                  </tr>
+                `;
+              }).join('');
+            }
+          }
         }
       }
 
@@ -4173,7 +4330,7 @@
           return;
         }
 
-        // MODO PREDETERMINADO: EXPERIENCIA EN PANTALLA CON FEED DE RESULTADOS
+        // MODO PREDETERMINADO: RENDERIZADO INMEDIATO DE COTIZACIÓN EN VIVO + SALIDAS REALES DEL RADAR
         const container = document.getElementById('fb-flight-results-container');
         const loader = document.getElementById('fb-results-loader');
         const contentEl = document.getElementById('fb-results-content');
@@ -4183,17 +4340,10 @@
           container.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        if (loader) loader.classList.remove('hidden');
-        if (contentEl) contentEl.classList.add('hidden');
-
-        // Simulación controlada de 550ms para escaneo heurístico de tarifas y renderizado
-        setTimeout(() => {
-          const feedData = construirFeedVuelos(originIata, destIata, departVal, returnVal, paxVal, cabinVal);
-          renderizarFeedResultados(feedData);
-
-          if (loader) loader.classList.add('hidden');
-          if (contentEl) contentEl.classList.remove('hidden');
-        }, 550);
+        if (loader) loader.classList.add('hidden');
+        const feedData = construirFeedVuelos(originIata, destIata, departVal, returnVal, paxVal, cabinVal);
+        renderizarFeedResultados(feedData);
+        if (contentEl) contentEl.classList.remove('hidden');
       };
 
       document.addEventListener('DOMContentLoaded', function() {

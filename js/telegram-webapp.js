@@ -82,18 +82,58 @@
     }
   }
 
-  // Crea una alerta de precio objetivo en 1 toque desde la Mini App o abre deep link en navegador normal
-  function createPriceAlertInOneTap(destinationIata, maxPriceUsd) {
+  // Crea una alerta de precio objetivo en 1 toque vía API autenticada (HMAC initData) o fallback deep link
+  async function createPriceAlertInOneTap(destinationIata, maxPriceUsd, originIata) {
     const dest = String(destinationIata || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
+    const orig = String(originIata || 'BUE').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'BUE';
     const price = Math.round(Number(maxPriceUsd) || 0);
     if (!dest || dest.length !== 3 || price < 10) return false;
 
-    if (sendActionToBot({ action: 'price_alert', destination: dest, max_price_usd: price })) {
-      return true;
+    const tg = getTelegramWebApp();
+    // 1. Dentro de Telegram Mini App: usar endpoint HTTPS autenticado con initData (funciona desde MenuButton e InlineKeyboard)
+    if (tg && isInsideTelegram() && tg.initData && tg.initData.length > 0) {
+      try {
+        if (tg.HapticFeedback && typeof tg.HapticFeedback.impactOccurred === 'function') {
+          tg.HapticFeedback.impactOccurred('light');
+        }
+        const response = await fetch('/api/miniapp/alerta', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            initData: tg.initData,
+            origin: orig,
+            destination: dest,
+            max_price_usd: price
+          })
+        });
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.ok) {
+            if (tg.HapticFeedback && typeof tg.HapticFeedback.notificationOccurred === 'function') {
+              tg.HapticFeedback.notificationOccurred('success');
+            }
+            if (typeof tg.showPopup === 'function') {
+              tg.showPopup({
+                title: '🎯 Alerta de Precio',
+                message: data.message || ('Alerta ' + orig + ' ➔ ' + dest + ' (máx. US$ ' + price + ') enviada a tu Telegram.'),
+                buttons: [{ type: 'ok' }]
+              });
+            }
+            return true;
+          }
+        }
+      } catch (_err) {
+        // Degradar al deep link seguro de Telegram
+      }
     }
-    // Fallback para usuarios abriendo desde navegador web normal
-    const deepUrl = 'https://t.me/GnZFlightBot?start=' + encodeURIComponent('alerta_' + dest.toLowerCase());
-    window.open(deepUrl, '_blank', 'noopener,noreferrer');
+
+    // 2. Fallback universal: deep link directo al bot con ruta y precio objetivo
+    const deepUrl = 'https://t.me/GnZFlightBot?start=' + encodeURIComponent('alerta_' + dest.toLowerCase() + '_' + price);
+    if (tg && isInsideTelegram() && typeof tg.openTelegramLink === 'function') {
+      tg.openTelegramLink(deepUrl);
+    } else {
+      window.open(deepUrl, '_blank', 'noopener,noreferrer');
+    }
     return false;
   }
 

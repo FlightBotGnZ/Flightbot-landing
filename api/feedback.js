@@ -8,7 +8,7 @@
  * - Despacho seguro a Telegram API si TELEGRAM_BOT_TOKEN está configurado.
  */
 
-const { extractClientIp, pruneRateLimitMap } = require('./_security');
+const { extractClientIp, isSafeRemoteHttpsUrl, pruneRateLimitMap } = require('./_security');
 
 const ALLOWED_ORIGINS = new Set([
   'https://flightbot.com.ar',
@@ -104,9 +104,31 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  // Notificación opcional por Telegram si las variables de entorno están cargadas en Vercel
-  const botToken = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  // 1. Intentar persistir en backend VM si BACKEND_API_URL HTTPS está configurado (Anti-SSRF)
+  let deliveredBackend = false;
+  const backendUrl = (process.env.BACKEND_API_URL || '').trim();
+  if (isSafeRemoteHttpsUrl(backendUrl)) {
+    try {
+      const target = `${backendUrl.replace(/\/+$/, '')}/api/feedback`;
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      const remoteRes = await fetch(target, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, contacto, tipo, estrellas, mensaje }),
+        signal: ctrl.signal
+      });
+      clearTimeout(timer);
+      deliveredBackend = Boolean(remoteRes && remoteRes.ok);
+    } catch (_err) {
+      deliveredBackend = false;
+    }
+  }
+
+  // 2. Notificación directa por Telegram si las variables de entorno están cargadas en Vercel
+  let deliveredTelegram = false;
+  const botToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
 
   if (botToken && chatId) {
     try {
@@ -131,7 +153,7 @@ module.exports = async function handler(req, res) {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 4000);
 
-      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      const tgRes = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -142,14 +164,26 @@ module.exports = async function handler(req, res) {
         signal: controller.signal
       });
       clearTimeout(timeout);
+      deliveredTelegram = Boolean(tgRes && tgRes.ok);
     } catch (_err) {
-      // Si falla Telegram, no romper la respuesta al usuario web
+      deliveredTelegram = false;
     }
+  }
+
+  // Nunca fingir éxito si ningún canal recibió el mensaje
+  if (!deliveredBackend && !deliveredTelegram) {
+    return res.status(503).json({
+      ok: false,
+      delivered: false,
+      mensaje: 'El buzón web está temporalmente sin conexión. Podés enviarnos tu comentario directo por Telegram (@GnZFlightBot).'
+    });
   }
 
   return res.status(200).json({
     ok: true,
-    mensaje: '¡Muchas gracias! Tu opinión fue guardada con éxito.'
+    delivered: true,
+    canales: { backend: deliveredBackend, telegram: deliveredTelegram },
+    mensaje: '¡Muchas gracias! Tu opinión fue recibida con éxito.'
   });
 };
 
