@@ -1,23 +1,18 @@
 /**
- * FlightBot - Endpoint de Auditoría y Salud de Modelos IA: /api/health-ia
- * Permite ejecutar Smoke Tests automáticos periódicos (Vercel Cron / UptimeRobot / CI).
+ * FlightBot - Endpoint de Auditoría y Salud de IA: /api/health-ia
+ * Audita el Router Multi-Proveedor de Chat (Groq -> Cerebras -> Cloudflare Workers AI)
+ * y el motor Gemini dedicado a OCR, con medición de latencia y alertas a Telegram.
  *
- * Directivas de Arquitectura y Seguridad Defensiva:
- * - Sin exposición de claves ni tokens en la respuesta.
- * - Validación HTTP 200 y medición de latencias por modelo.
- * - Auto-detección de modelos deprecados o degradados con alerta a Telegram.
+ * Directivas OWASP:
+ * - Autorización Bearer CRON_SECRET en tiempo constante (crypto.timingSafeEqual).
+ * - Sin exposición de claves, tokens ni account IDs en respuestas o logs.
+ * - Cooldown de 60 s en memoria para evitar abuso de cuotas y spam.
  */
 
 const crypto = require('crypto');
 
-const CANDIDATOS_FLASH = [
-  'gemini-3.5-flash-lite',
-  'gemini-3.1-flash-lite',
-  'gemini-flash-lite-latest',
-  'gemini-3-flash-preview'
-];
-
-// Cooldown en memoria serverless para evitar abuso de cuota Gemini o spam en Telegram
+const CF_ACCOUNT_ID_REGEX = /^[a-fA-F0-9]{16,64}$/;
+const GEMINI_OCR_MODEL = 'gemini-3.5-flash-lite';
 const HEALTH_COOLDOWN_MS = 60000;
 let ultimoChequeoTs = 0;
 let ultimoPayloadCache = null;
@@ -27,7 +22,6 @@ function validarAutorizacionCron(req) {
   const isProd = String(process.env.VERCEL_ENV || '').toLowerCase() === 'production';
 
   if (!cronSecret) {
-    // En producción sin CRON_SECRET configurado, bloquear acceso público abierto
     return { autorizado: !isProd, motivo: isProd ? 'CRON_SECRET no configurado en entorno productivo.' : 'ok' };
   }
 
@@ -46,30 +40,111 @@ function validarAutorizacionCron(req) {
   return { autorizado: true, motivo: 'ok' };
 }
 
+async function probeOpenAiProvider(name, url, apiKey, model, reasoningEffort) {
+  const t0 = Date.now();
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const body = {
+      model,
+      messages: [{ role: 'user', content: 'ping' }],
+      max_tokens: 16,
+      temperature: 0.0,
+      ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {})
+    };
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${apiKey}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(body),
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+    return {
+      proveedor: name,
+      rol: 'chat',
+      modelo: model,
+      ok: response.ok,
+      status: response.status,
+      latenciaMs: Date.now() - t0
+    };
+  } catch (err) {
+    return {
+      proveedor: name,
+      rol: 'chat',
+      modelo: model,
+      ok: false,
+      status: (err && err.name === 'AbortError') ? 408 : 500,
+      latenciaMs: Date.now() - t0
+    };
+  }
+}
+
+async function probeGeminiOcr(apiKey) {
+  const t0 = Date.now();
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4500);
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_OCR_MODEL}:generateContent`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-goog-api-key': apiKey
+      },
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: 'ping' }] }],
+        generationConfig: { maxOutputTokens: 5, temperature: 0.0 }
+      }),
+      signal: controller.signal
+    });
+    clearTimeout(timeout);
+    return {
+      proveedor: 'gemini',
+      rol: 'ocr',
+      modelo: GEMINI_OCR_MODEL,
+      ok: response.ok,
+      status: response.status,
+      latenciaMs: Date.now() - t0
+    };
+  } catch (err) {
+    return {
+      proveedor: 'gemini',
+      rol: 'ocr',
+      modelo: GEMINI_OCR_MODEL,
+      ok: false,
+      status: (err && err.name === 'AbortError') ? 408 : 500,
+      latenciaMs: Date.now() - t0
+    };
+  }
+}
+
 async function notificarTelegramFalla(operativos, fallidos, resultados) {
   const token = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
   const chatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
   if (!token || !chatId) return;
 
-  const esCritico = operativos.length === 0;
+  const chatOperativos = resultados.filter(r => r.rol === 'chat' && r.ok);
+  const esCritico = chatOperativos.length === 0;
   const titulo = esCritico
-    ? '🚨 <b>ALERTA CRÍTICA FLIGHTBOT WEB · CAÍDA TOTAL DE IA</b>'
-    : '⚠️ <b>GUARDIÁN IA FLIGHTBOT WEB · MODELO DEGRADADO DETECTADO</b>';
+    ? '🚨 <b>ALERTA CRÍTICA FLIGHTBOT WEB · CAÍDA TOTAL DE ROUTER IA</b>'
+    : '⚠️ <b>GUARDIÁN IA FLIGHTBOT WEB · PROVEEDOR DEGRADADO</b>';
 
-  const detalleModelos = resultados.map(r => {
-    const ic = r.ok ? '✅' : (r.status === 404 ? '⚠️' : '❌');
-    return `• ${ic} <code>${r.modelo}</code>: HTTP ${r.status} (${r.latenciaMs} ms)`;
+  const detalle = resultados.map(r => {
+    const ic = r.ok ? '✅' : (r.status === 404 || r.status === 410 ? '⚠️' : '❌');
+    return `• ${ic} <b>${r.proveedor}</b> (${r.rol}) · <code>${r.modelo}</code>: HTTP ${r.status} (${r.latenciaMs} ms)`;
   }).join('\n');
 
   const texto = `${titulo}\n\n` +
-    `• <b>Modelos Operativos:</b> <code>${operativos.join(', ') || 'Ninguno'}</code>\n` +
-    `• <b>Modelos con Fallo:</b> <code>${fallidos.join(', ') || 'Ninguno'}</code>\n\n` +
-    `<b>Diagnóstico en la Nube (Vercel):</b>\n${detalleModelos}\n\n` +
-    `<i>Verificación automática de Vercel Cron: ${new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}</i>`;
+    `• <b>Operativos:</b> <code>${operativos.join(', ') || 'Ninguno'}</code>\n` +
+    `• <b>Con Fallo:</b> <code>${fallidos.join(', ') || 'Ninguno'}</code>\n\n` +
+    `<b>Diagnóstico Router Multi-Proveedor:</b>\n${detalle}\n\n` +
+    `<i>Verificación automática: ${new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Buenos_Aires' })}</i>`;
 
   try {
-    const url = `https://api.telegram.org/bot${token}/sendMessage`;
-    await fetch(url, {
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ chat_id: chatId, text: texto, parse_mode: 'HTML' })
@@ -102,67 +177,61 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  const apiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
-  if (!apiKey) {
+  const tasks = [];
+  const groqKey = (process.env.GROQ_API_KEY || '').trim();
+  if (groqKey) {
+    tasks.push(probeOpenAiProvider(
+      'groq',
+      'https://api.groq.com/openai/v1/chat/completions',
+      groqKey,
+      (process.env.GROQ_CHAT_MODEL || 'openai/gpt-oss-20b').trim(),
+      (process.env.GROQ_REASONING_EFFORT || 'low').trim()
+    ));
+  }
+
+  const cerebrasKey = (process.env.CEREBRAS_API_KEY || '').trim();
+  if (cerebrasKey) {
+    tasks.push(probeOpenAiProvider(
+      'cerebras',
+      'https://api.cerebras.ai/v1/chat/completions',
+      cerebrasKey,
+      (process.env.CEREBRAS_CHAT_MODEL || 'llama3.1-8b').trim()
+    ));
+  }
+
+  const cfAccount = (process.env.CF_ACCOUNT_ID || '').trim();
+  const cfToken = (process.env.CF_AI_API_TOKEN || '').trim();
+  if (cfAccount && cfToken && CF_ACCOUNT_ID_REGEX.test(cfAccount)) {
+    tasks.push(probeOpenAiProvider(
+      'cloudflare',
+      `https://api.cloudflare.com/client/v4/accounts/${cfAccount}/ai/v1/chat/completions`,
+      cfToken,
+      (process.env.CF_CHAT_MODEL || '@cf/mistralai/mistral-small-3.1-24b-instruct').trim()
+    ));
+  }
+
+  const geminiKey = (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '').trim();
+  if (geminiKey) {
+    tasks.push(probeGeminiOcr(geminiKey));
+  }
+
+  if (tasks.length === 0) {
     return res.status(503).json({
       status: 'error',
-      mensaje: 'GEMINI_API_KEY no configurada en variables de entorno de Vercel.',
+      mensaje: 'No hay proveedores de IA configurados en variables de entorno de Vercel.',
       modelos_operativos: [],
       timestamp: new Date().toISOString()
     });
   }
 
-  const resultados = [];
-  const operativos = [];
-  const fallidos = [];
-
-  for (const modelo of CANDIDATOS_FLASH) {
-    const t0 = Date.now();
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 4500);
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent`;
-      const response = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': apiKey
-        },
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: 'ping' }] }],
-          generationConfig: { maxOutputTokens: 5, temperature: 0.0 }
-        }),
-        signal: controller.signal
-      });
-      clearTimeout(timeout);
-      const latenciaMs = Date.now() - t0;
-
-      if (response.ok) {
-        operativos.push(modelo);
-        resultados.push({ modelo, ok: true, status: response.status, latenciaMs });
-      } else {
-        fallidos.push(modelo);
-        resultados.push({ modelo, ok: false, status: response.status, latenciaMs });
-      }
-    } catch (err) {
-      fallidos.push(modelo);
-      resultados.push({
-        modelo,
-        ok: false,
-        status: (err && err.name === 'AbortError') ? 408 : 500,
-        latenciaMs: Date.now() - t0,
-        error: (err && err.message) || 'Error de conexion'
-      });
-    }
-  }
-
-  const hayDeprecados404 = resultados.some(r => r.status === 404);
+  const resultados = await Promise.all(tasks);
+  const operativos = resultados.filter(r => r.ok).map(r => `${r.proveedor}:${r.modelo}`);
+  const fallidos = resultados.filter(r => !r.ok).map(r => `${r.proveedor}:${r.modelo}`);
+  const hayDeprecados = resultados.some(r => r.status === 404 || r.status === 410);
   const estadoGral = operativos.length > 0 ? (fallidos.length === 0 ? 'healthy' : 'degraded') : 'down';
   const statusCode = estadoGral === 'down' ? 503 : 200;
 
-  // Notificar a Telegram solo ante caída total o deprecación real (HTTP 404)
-  if (estadoGral === 'down' || hayDeprecados404) {
+  if (estadoGral === 'down' || hayDeprecados) {
     await notificarTelegramFalla(operativos, fallidos, resultados);
   }
 

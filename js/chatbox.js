@@ -80,6 +80,34 @@
         -ms-overflow-style: none;
         scrollbar-width: none;
       }
+      /* Scrollbar fina Aurora Mint para el historial del chat (evita barra blanca nativa) */
+      #fb-chat-messages {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(99, 102, 241, 0.45) transparent;
+      }
+      #fb-chat-messages::-webkit-scrollbar {
+        width: 5px;
+      }
+      #fb-chat-messages::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      #fb-chat-messages::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.42);
+        border-radius: 9999px;
+      }
+      #fb-chat-messages::-webkit-scrollbar-thumb:hover {
+        background: rgba(34, 211, 238, 0.7);
+      }
+      /* Arrastre horizontal cómodo en los chips de destinos/sugerencias */
+      #fb-chat-pills {
+        cursor: grab;
+        user-select: none;
+        scroll-behavior: smooth;
+      }
+      #fb-chat-pills.fb-dragging {
+        cursor: grabbing;
+        scroll-behavior: auto;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -139,9 +167,19 @@
              class="flex-1 p-4 overflow-y-auto space-y-3 bg-slate-50/80 dark:bg-[#0b0c16]/80 text-sm scroll-smooth">
         </div>
 
-        <!-- Sugerencias Rápidas (Quick Replies) -->
-        <div id="fb-chat-pills"
-             class="px-3 py-2.5 bg-white dark:bg-[#111324] border-t border-slate-200 dark:border-indigo-950/40 flex gap-2 overflow-x-auto no-scrollbar">
+        <!-- Sugerencias Rápidas (Quick Replies con flechas, rueda y drag horizontal) -->
+        <div class="relative bg-white dark:bg-[#111324] border-t border-slate-200 dark:border-indigo-950/40 flex items-center">
+          <button id="fb-pills-prev" type="button" aria-label="Desplazar sugerencias a la izquierda"
+                  class="hidden absolute left-1 z-10 w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-indigo-700/60 text-slate-600 dark:text-cyan-300 shadow-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <div id="fb-chat-pills"
+               class="w-full px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+          </div>
+          <button id="fb-pills-next" type="button" aria-label="Desplazar sugerencias a la derecha"
+                  class="hidden absolute right-1 z-10 w-6 h-6 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-indigo-700/60 text-slate-600 dark:text-cyan-300 shadow-md flex items-center justify-center hover:scale-105 active:scale-95 transition-all cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
         </div>
 
         <!-- Formulario de Entrada -->
@@ -330,18 +368,106 @@
     renderPills(pills);
   }
 
+  // Actualiza visibilidad de las flechas ‹ › según el scroll horizontal de los chips
+  function updatePillsArrows() {
+    const bar = document.getElementById('fb-chat-pills');
+    const prevBtn = document.getElementById('fb-pills-prev');
+    const nextBtn = document.getElementById('fb-pills-next');
+    if (!bar || !prevBtn || !nextBtn) return;
+    const maxScroll = Math.max(0, bar.scrollWidth - bar.clientWidth);
+    if (maxScroll <= 4) {
+      prevBtn.classList.add('hidden');
+      nextBtn.classList.add('hidden');
+      return;
+    }
+    prevBtn.classList.toggle('hidden', bar.scrollLeft <= 4);
+    nextBtn.classList.toggle('hidden', bar.scrollLeft >= maxScroll - 4);
+  }
+
+  // Habilita rueda vertical->horizontal, botones ‹ › y arrastre con mouse sobre los chips
+  function bindPillsHorizontalScroll() {
+    const bar = document.getElementById('fb-chat-pills');
+    const prevBtn = document.getElementById('fb-pills-prev');
+    const nextBtn = document.getElementById('fb-pills-next');
+    if (!bar || bar._fb_scroll_bound) return;
+    bar._fb_scroll_bound = true;
+
+    bar.addEventListener('scroll', updatePillsArrows, { passive: true });
+
+    // Rueda del mouse desplaza horizontalmente los destinos/sugerencias
+    bar.addEventListener('wheel', function(e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && bar.scrollWidth > bar.clientWidth) {
+        e.preventDefault();
+        bar.scrollLeft += e.deltaY;
+        updatePillsArrows();
+      }
+    }, { passive: false });
+
+    // Click & drag con mouse en desktop sin romper clics normales en los chips
+    let isDown = false;
+    let startX = 0;
+    let startScrollLeft = 0;
+    let dragged = false;
+
+    bar.addEventListener('mousedown', function(e) {
+      if (e.button !== 0) return;
+      isDown = true;
+      dragged = false;
+      startX = e.pageX;
+      startScrollLeft = bar.scrollLeft;
+      bar.classList.add('fb-dragging');
+    });
+
+    window.addEventListener('mousemove', function(e) {
+      if (!isDown) return;
+      const dx = e.pageX - startX;
+      if (Math.abs(dx) > 5) dragged = true;
+      if (dragged) {
+        bar.scrollLeft = startScrollLeft - dx;
+        updatePillsArrows();
+      }
+    });
+
+    window.addEventListener('mouseup', function() {
+      if (!isDown) return;
+      isDown = false;
+      bar.classList.remove('fb-dragging');
+      if (dragged) {
+        bar._fb_suppress_click_until = Date.now() + 140;
+      }
+    });
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function() {
+        bar.scrollBy({ left: -160, behavior: 'smooth' });
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function() {
+        bar.scrollBy({ left: 160, behavior: 'smooth' });
+      });
+    }
+  }
+
   function renderPills(pills) {
     const bar = document.getElementById('fb-chat-pills');
     if (!bar) return;
+    bindPillsHorizontalScroll();
     bar.innerHTML = '';
     (pills || FB_INITIAL_PILLS).slice(0, 5).forEach(txt => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border dark:bg-slate-800 bg-slate-100 dark:border-slate-700 border-slate-200 dark:text-slate-200 text-slate-700 hover:brightness-110 transition-all flex-shrink-0 cursor-pointer';
       btn.textContent = txt;
-      btn.onclick = function() { window.sendFlightBotPrompt(txt); };
+      btn.onclick = function() {
+        if (bar._fb_suppress_click_until && Date.now() < bar._fb_suppress_click_until) return;
+        window.sendFlightBotPrompt(txt);
+      };
       bar.appendChild(btn);
     });
+    bar.scrollLeft = 0;
+    requestAnimationFrame(updatePillsArrows);
+    setTimeout(updatePillsArrows, 180);
   }
 
   function showTypingIndicator() {
@@ -378,6 +504,8 @@
       if (inp) setTimeout(() => inp.focus(), 120);
       const container = document.getElementById('fb-chat-messages');
       if (container) container.scrollTop = container.scrollHeight;
+      requestAnimationFrame(updatePillsArrows);
+      setTimeout(updatePillsArrows, 260);
     } else {
       win.classList.remove('fb-chat-open');
       storageSet(STORAGE_KEY_OPEN, 'false');

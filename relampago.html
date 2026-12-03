@@ -23,7 +23,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <script src="js/radar-data.js" defer></script>
   <script src="js/cupones-data.js" defer></script>
-  <script src="js/guias-kb.js" defer></script>
   <script src="js/chatbox.js" defer></script>
   <link rel="stylesheet" href="css/styles.css?v=20261123">
 
@@ -1144,11 +1143,11 @@
         if (elHeroCount) elHeroCount.textContent = `${todosActivos.length} Vuelos Flash`;
 
         const maxOff = todosActivos.reduce((acc, d) => {
-          const pct = parseInt((d.oportunidad_relampago && d.oportunidad_relampago.ahorro_porcentaje) || '0', 10) || 0;
+          const pct = parseInt((d.oportunidad_relampago && (d.oportunidad_relampago.ahorro_porcentaje || d.oportunidad_relampago.descuento_pct)) || '0', 10) || 0;
           return Math.max(acc, pct);
-        }, 0) || 35;
+        }, 0);
         const elMaxOff = document.getElementById('hero-stat-max-off');
-        if (elMaxOff) elMaxOff.textContent = `Hasta ${maxOff}% OFF`;
+        if (elMaxOff) elMaxOff.textContent = maxOff > 0 ? `Hasta ${maxOff}% OFF` : 'Tarifas Verificadas';
 
         const elChipTodos = document.getElementById('chip-todos');
         if (elChipTodos) elChipTodos.textContent = `Todos (${todosActivos.length})`;
