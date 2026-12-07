@@ -1,16 +1,393 @@
 /**
  * road-planner.js - FlightBot Escapadas y Rutas Viales
- * Única fuente de verdad (Single Source of Truth) para el cálculo de rutas,
- * semáforos viales, alertas de seguridad, peajes y paradas recomendadas.
+ * Motor unificado de peajes oficiales (Opción 2: geometría OSRM × cabinas GPS oficiales de
+ * AUBASA y Vialidad Nacional; Opción 1 fallback: tarifario sincronizado sin números hardcodeados).
  */
 
-// Base de conocimiento exhaustiva de corredores viales para Argentina y el Cono Sur
+// ============================================================================
+// MOTOR DE PEAJES OFICIALES (GPS × OSRM + FALLBACK TARIFARIO SIN HARDCODEO)
+// ============================================================================
+window.FB_TOLL_ENGINE = (function () {
+  const _osrmMemCache = new Map();
+  const OSRM_BASE_URL = 'https://router.project-osrm.org/route/v1/driving/';
+  const DEFAULT_SCOPE =
+    'Solo incluye cabinas oficiales de AUBASA y Vialidad Nacional (TelePASE Cat. Auto). ' +
+    'Peajes provinciales/municipales de otras jurisdicciones no están incluidos.';
+
+  function _getKb() {
+    return (typeof window !== 'undefined' && window.FB_ROAD_KB) ? window.FB_ROAD_KB : {};
+  }
+
+  function getTarifario() {
+    const kb = _getKb();
+    return (kb && kb.peajes_tarifario && typeof kb.peajes_tarifario === 'object') ? kb.peajes_tarifario : {};
+  }
+
+  function getCabinasGps() {
+    const kb = _getKb();
+    return (kb && Array.isArray(kb.peajes_cabinas_gps)) ? kb.peajes_cabinas_gps : [];
+  }
+
+  function getScopeDisclaimer() {
+    const kb = _getKb();
+    return (kb && kb.peajes_meta && kb.peajes_meta.alcance) ? String(kb.peajes_meta.alcance) : DEFAULT_SCOPE;
+  }
+
+  function _rate(tarifario, key) {
+    const v = Number(tarifario && tarifario[key]);
+    if (Number.isFinite(v) && v > 0) return Math.round(v);
+    const ref = Number(tarifario && tarifario.cabina_nacional_ref);
+    return (Number.isFinite(ref) && ref > 0) ? Math.round(ref) : 0;
+  }
+
+  function _sumKeys(tarifario, keys) {
+    if (!Array.isArray(keys) || keys.length === 0) return 0;
+    let total = 0;
+    for (let i = 0; i < keys.length; i++) {
+      total += _rate(tarifario, keys[i]);
+    }
+    return total;
+  }
+
+  function _fmt(n) {
+    return '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
+  }
+
+  // Distancia perpendicular en km de un punto (lat, lon) a un segmento [p1, p2]
+  function pointToSegmentKm(lat, lon, lat1, lon1, lat2, lon2) {
+    const cosLat = Math.cos((lat * Math.PI) / 180);
+    const kx = 111.32 * cosLat;
+    const ky = 111.32;
+    const px = lon * kx;
+    const py = lat * ky;
+    const x1 = lon1 * kx;
+    const y1 = lat1 * ky;
+    const x2 = lon2 * kx;
+    const y2 = lat2 * ky;
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const segLen2 = dx * dx + dy * dy;
+    if (segLen2 <= 1e-12) {
+      return Math.hypot(px - x1, py - y1);
+    }
+    let t = ((px - x1) * dx + (py - y1) * dy) / segLen2;
+    if (t < 0) t = 0;
+    else if (t > 1) t = 1;
+    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  }
+
+  // Cruza polilínea GeoJSON [[lon, lat], ...] contra las 49 cabinas oficiales GPS
+  function detectarPeajesEnPolilinea(coords) {
+    const cabinas = getCabinasGps();
+    if (!Array.isArray(coords) || coords.length < 2 || cabinas.length === 0) {
+      return null;
+    }
+
+    // Bounding box rápido de la polilínea para descartar cabinas lejanas en O(1)
+    let minLat = 90, maxLat = -90, minLon = 180, maxLon = -180;
+    for (let i = 0; i < coords.length; i++) {
+      const lon = coords[i][0];
+      const lat = coords[i][1];
+      if (lat < minLat) minLat = lat;
+      if (lat > maxLat) maxLat = lat;
+      if (lon < minLon) minLon = lon;
+      if (lon > maxLon) maxLon = lon;
+    }
+    const padDeg = 0.05;
+    const hits = [];
+
+    for (let b = 0; b < cabinas.length; b++) {
+      const cab = cabinas[b];
+      const cLat = Number(cab.lat);
+      const cLon = Number(cab.lon);
+      const radio = Number(cab.radio_km) || 1.5;
+      if (
+        cLat < minLat - padDeg || cLat > maxLat + padDeg ||
+        cLon < minLon - padDeg || cLon > maxLon + padDeg
+      ) {
+        continue;
+      }
+
+      let minDist = Infinity;
+      let hitIdx = -1;
+      for (let i = 0; i < coords.length - 1; i++) {
+        const c1 = coords[i];
+        const c2 = coords[i + 1];
+        const d = pointToSegmentKm(cLat, cLon, c1[1], c1[0], c2[1], c2[0]);
+        if (d < minDist) {
+          minDist = d;
+          hitIdx = i;
+          if (d < 0.08) break;
+        }
+      }
+      if (minDist <= radio) {
+        hits.push({
+          idx: hitIdx,
+          id: cab.id,
+          nombre: cab.nombre,
+          ruta: cab.ruta,
+          operador: cab.operador,
+          tarifa_ars: Math.round(Number(cab.tarifa_ars) || 0)
+        });
+      }
+    }
+
+    hits.sort((a, b) => a.idx - b.idx);
+
+    const totalIda = hits.reduce((acc, h) => acc + h.tarifa_ars, 0);
+    const scope = getScopeDisclaimer();
+    let detalle;
+    if (hits.length > 0) {
+      const partes = hits.map(h => `${h.nombre} (${h.ruta}: ${_fmt(h.tarifa_ars)})`);
+      detalle =
+        `Peajes oficiales detectados en tu traza GPS (AUBASA / Vialidad Nacional · TelePASE auto): ` +
+        `${partes.join(' + ')}. Total por tramo: ${_fmt(totalIda)}. ${scope}`;
+    } else {
+      detalle =
+        `Sin cabinas oficiales de AUBASA ni Vialidad Nacional sobre esta traza ($0). ${scope}`;
+    }
+
+    return {
+      peajesIda: totalIda,
+      peajesDetalle: detalle,
+      cabinas: hits,
+      modo: 'gps_osrm'
+    };
+  }
+
+  // Consulta OSRM (con caché en memoria + sessionStorage y timeout defensivo)
+  async function consultarOsrmRuta(origLat, origLon, destLat, destLon, timeoutMs) {
+    if (!Number.isFinite(origLat) || !Number.isFinite(origLon) || !Number.isFinite(destLat) || !Number.isFinite(destLon)) {
+      return null;
+    }
+    const key = `fb_osrm_${origLat.toFixed(3)}_${origLon.toFixed(3)}_${destLat.toFixed(3)}_${destLon.toFixed(3)}`;
+    if (_osrmMemCache.has(key)) {
+      return _osrmMemCache.get(key);
+    }
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.coords) && parsed.coords.length >= 2) {
+          _osrmMemCache.set(key, parsed);
+          return parsed;
+        }
+      }
+    } catch (_) {}
+
+    const url = `${OSRM_BASE_URL}${origLon.toFixed(5)},${origLat.toFixed(5)};${destLon.toFixed(5)},${destLat.toFixed(5)}?overview=full&geometries=geojson`;
+    const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeoutMs || 3500) : null;
+
+    try {
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.routes) || !data.routes[0] || !data.routes[0].geometry) {
+        return null;
+      }
+      const route = data.routes[0];
+      const rawCoords = route.geometry.coordinates || [];
+      if (rawCoords.length < 2) return null;
+
+      // Reducir ligeramente densidad extrema (>1200 puntos) preservando fidelidad < 100 m para caché ágil
+      let coords = rawCoords;
+      if (rawCoords.length > 1200) {
+        const step = Math.ceil(rawCoords.length / 900);
+        coords = [];
+        for (let i = 0; i < rawCoords.length; i += step) coords.push(rawCoords[i]);
+        if (coords[coords.length - 1] !== rawCoords[rawCoords.length - 1]) {
+          coords.push(rawCoords[rawCoords.length - 1]);
+        }
+      }
+
+      const result = {
+        distanciaKm: Math.max(1, Math.round((Number(route.distance) || 0) / 1000)),
+        duracionHoras: Math.max(0.25, (Number(route.duration) || 0) / 3600),
+        coords: coords
+      };
+      _osrmMemCache.set(key, result);
+      try {
+        sessionStorage.setItem(key, JSON.stringify(result));
+      } catch (_) {}
+      return result;
+    } catch (_) {
+      return null;
+    } finally {
+      if (timer) clearTimeout(timer);
+    }
+  }
+
+  // Fallback Opción 1: cálculo 100% derivado del tarifario oficial sincronizado (cero hardcodeo)
+  function estimarPeajesFallback(opts) {
+    const t = getTarifario();
+    const scope = getScopeDisclaimer();
+    const distIda = Math.max(1, Number(opts && opts.distIda) || 350);
+    const cKey = (opts && opts.cKey) || '';
+    const esSantaFe = Boolean(opts && opts.esSantaFe);
+    const esCordoba = Boolean(opts && opts.esCordoba);
+    const origEsPata = Boolean(opts && opts.origEsPata);
+    const destEsPata = Boolean(opts && opts.destEsPata);
+
+    if (origEsPata && destEsPata) {
+      return {
+        peajesIda: 0,
+        peajesDetalle: `Sin cabinas nacionales de Vialidad Nacional en rutas patagónicas ($0). ${scope}`,
+        modo: 'fallback_tarifario'
+      };
+    }
+
+    if (esSantaFe) {
+      if (cKey === 'cordillera_sur') {
+        const r8 = _rate(t, 'rn8_corredor');
+        const r5 = _rate(t, 'rn5_cabina');
+        const total = r8 + r5;
+        return {
+          peajesIda: total,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): RN 8 Venado Tuerto (${_fmt(r8)}) + RN 5 Trenque Lauquen (${_fmt(r5)}). Total ida: ${_fmt(total)}. ${scope}`,
+          modo: 'fallback_tarifario'
+        };
+      }
+      if (cKey === 'centro_norte') {
+        const au = _rate(t, 'au_ros_cba');
+        const total = 2 * au;
+        return {
+          peajesIda: total,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): Au. Rosario-Córdoba (Carcarañá + James Craik: 2 × ${_fmt(au)} = ${_fmt(total)}). ${scope}`,
+          modo: 'fallback_tarifario'
+        };
+      }
+      if (cKey === 'cuyo') {
+        const r8 = _rate(t, 'rn8_corredor');
+        const r7m = _rate(t, 'rn7_mediterraneo');
+        const r7c = _rate(t, 'rn7_cuyo');
+        const total = r8 + r7m + r7c;
+        return {
+          peajesIda: total,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): RN 8 Venado Tuerto (${_fmt(r8)}) + RN 7 Vicuña Mackenna (${_fmt(r7m)}) + La Paz (${_fmt(r7c)}). Total ida: ${_fmt(total)}. ${scope}`,
+          modo: 'fallback_tarifario'
+        };
+      }
+      if (cKey === 'litoral_brasil') {
+        const rv = _rate(t, 'rn174_rosario_victoria');
+        const ce = _rate(t, 'rn14_colonia_elia');
+        const ye = _rate(t, 'rn14_yerua');
+        const total = rv + ce + ye;
+        return {
+          peajesIda: total,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): Puente Rosario-Victoria (${_fmt(rv)}) + RN 14 Colonia Elía (${_fmt(ce)}) + Yeruá (${_fmt(ye)}). Total ida: ${_fmt(total)}. ${scope}`,
+          modo: 'fallback_tarifario'
+        };
+      }
+    }
+
+    if (esCordoba) {
+      if (cKey === 'cordillera_sur') {
+        const r7 = _rate(t, 'rn7_mediterraneo');
+        return {
+          peajesIda: r7,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): cruce RN 7 Vicuña Mackenna (${_fmt(r7)}). ${scope} (No incluye Caminos de las Sierras RAC).`,
+          modo: 'fallback_tarifario'
+        };
+      }
+      if (cKey === 'cuyo') {
+        const r7c = _rate(t, 'rn7_cuyo');
+        return {
+          peajesIda: r7c,
+          peajesDetalle: `Vialidad Nacional (TelePASE auto): RN 7 La Paz (${_fmt(r7c)}). ${scope} (No incluye peajes provinciales de Córdoba ni San Luis).`,
+          modo: 'fallback_tarifario'
+        };
+      }
+    }
+
+    // Estimación proporcional dinámica usando la mediana vigente de cabinas de Vialidad Nacional
+    const refCabina = _rate(t, 'cabina_nacional_ref');
+    const cabinasEst = distIda < 90 ? 0 : Math.max(1, Math.round(distIda / 240));
+    const total = cabinasEst * refCabina;
+    return {
+      peajesIda: total,
+      peajesDetalle:
+        cabinasEst > 0
+          ? `Estimación dinámica Vialidad Nacional (sin conexión OSRM · ${cabinasEst} cabina${cabinasEst > 1 ? 's' : ''} ref. × ${_fmt(refCabina)} = ${_fmt(total)} por tramo). ${scope}`
+          : `Tramo corto sin cabinas troncales estimadas ($0). ${scope}`,
+      modo: 'fallback_tarifario'
+    };
+  }
+
+  // Orquestador unificado: Opción 2 (OSRM + GPS) con Fallback automático a Opción 1 (tarifario oficial)
+  async function resolverPeajesParaRuta(opts) {
+    const esAmba = Boolean(opts && opts.esAmba);
+    const esPlantillaExacta = Boolean(opts && opts.esPlantillaExacta);
+    const plantilla = opts && opts.plantilla;
+
+    // Para las 14 rutas insignia curadas desde AMBA (donde recomendamos traza segura ej. RP 20 o RN 12 AR),
+    // respetamos el desglose oficial sincronizado de esa traza recomendada.
+    if (esAmba && esPlantillaExacta && plantilla && Number.isFinite(Number(plantilla.peajes_ida_ars))) {
+      return {
+        peajesIda: Math.round(Number(plantilla.peajes_ida_ars)),
+        peajesDetalle: String(plantilla.peajes_detalle || getScopeDisclaimer()),
+        distanciaOsrmKm: null,
+        modo: 'corredor_oficial'
+      };
+    }
+
+    // Opción 2: cualquier ruta nueva, destino intermedio o salida desde el interior -> GPS × OSRM real
+    const nOrig = opts && opts.nOrig;
+    const nDest = opts && opts.nDest;
+    if (
+      nOrig && nDest &&
+      Number.isFinite(Number(nOrig.lat)) && Number.isFinite(Number(nOrig.lon)) &&
+      Number.isFinite(Number(nDest.lat)) && Number.isFinite(Number(nDest.lon))
+    ) {
+      const osrm = await consultarOsrmRuta(
+        Number(nOrig.lat), Number(nOrig.lon),
+        Number(nDest.lat), Number(nDest.lon),
+        3500
+      );
+      if (osrm && osrm.coords) {
+        const resGps = detectarPeajesEnPolilinea(osrm.coords);
+        if (resGps) {
+          return {
+            peajesIda: resGps.peajesIda,
+            peajesDetalle: resGps.peajesDetalle,
+            cabinas: resGps.cabinas,
+            distanciaOsrmKm: osrm.distanciaKm,
+            modo: 'gps_osrm'
+          };
+        }
+      }
+    }
+
+    // Fallback Opción 1: tarifario oficial sincronizado sin ningún valor hardcodeado
+    const fb = estimarPeajesFallback(opts || {});
+    return {
+      peajesIda: fb.peajesIda,
+      peajesDetalle: fb.peajesDetalle,
+      distanciaOsrmKm: null,
+      modo: fb.modo
+    };
+  }
+
+  return {
+    getTarifario,
+    getCabinasGps,
+    getScopeDisclaimer,
+    sumBoothKeys: (keys) => _sumKeys(getTarifario(), keys),
+    pointToSegmentKm,
+    detectarPeajesEnPolilinea,
+    consultarOsrmRuta,
+    estimarPeajesFallback,
+    resolverPeajesParaRuta
+  };
+})();
+
+// Base de conocimiento de escapadas (peajes calculados dinámicamente desde FB_ROAD_KB.peajes_tarifario)
 const CORREDORES_VIALES_KB = {
   bariloche: {
     nombre: "Bariloche & Región de los Lagos",
     km: 1580,
-    peajes: 19000,
-    peajesDesc: "RN 5 (Olivera, 9 de Julio, Trenque Lauquen)",
+    cabinasIda: ["acceso_oeste", "acceso_oeste", "rn5_cabina", "rn5_cabina", "rn5_cabina"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Oeste + RN 5 (Olivera, 9 de Julio, Trenque Lauquen)",
     traza: "RN 5 ➔ RP 20 (Ruta del Desierto) ➔ RN 151 ➔ RN 237",
     esPata: true,
     semaforo: {
@@ -24,8 +401,8 @@ const CORREDORES_VIALES_KB = {
   costa: {
     nombre: "Partido de La Costa (San Bernardo / Mar de Ajó / Mar del Tuyú)",
     km: 345,
-    peajes: 21500,
-    peajesDesc: "Samborombón + Maipú / La Huella RP 11 (AUBASA)",
+    cabinasIda: ["aubasa_dock_sud_hudson", "aubasa_dock_sud_hudson", "aubasa_rp2_samborombon_maipu", "aubasa_rp11_la_huella"],
+    peajesDesc: "AUBASA (TelePASE auto): AU La Plata + Samborombón + La Huella (RP 11)",
     traza: "Autovía 2 (Dolores) ➔ RP 63 ➔ RP 11 Interbalnearia",
     esPata: false,
     semaforo: {
@@ -39,8 +416,8 @@ const CORREDORES_VIALES_KB = {
   mardel: {
     nombre: "Mar del Plata & Chapadmalal",
     km: 415,
-    peajes: 21500,
-    peajesDesc: "Samborombón + Maipú (Autovía 2 AUBASA)",
+    cabinasIda: ["aubasa_dock_sud_hudson", "aubasa_dock_sud_hudson", "aubasa_rp2_samborombon_maipu", "aubasa_rp2_samborombon_maipu"],
+    peajesDesc: "AUBASA (TelePASE auto): AU La Plata + Samborombón + Maipú (Autovía 2)",
     traza: "Autovía 2 directa a Mar del Plata ➔ RP 11 a Chapadmalal",
     esPata: false,
     semaforo: {
@@ -54,8 +431,8 @@ const CORREDORES_VIALES_KB = {
   pinamar: {
     nombre: "Pinamar, Cariló & Villa Gesell",
     km: 365,
-    peajes: 21500,
-    peajesDesc: "Samborombón + Maipú / La Huella RP 11 (AUBASA)",
+    cabinasIda: ["aubasa_dock_sud_hudson", "aubasa_dock_sud_hudson", "aubasa_rp2_samborombon_maipu", "aubasa_rp11_la_huella"],
+    peajesDesc: "AUBASA (TelePASE auto): AU La Plata + Samborombón + La Huella (RP 11)",
     traza: "Autovía 2 ➔ RP 63 ➔ RP 11 ➔ RP 56 (Autovía) ➔ RP 74",
     esPata: false,
     semaforo: {
@@ -69,9 +446,9 @@ const CORREDORES_VIALES_KB = {
   tandil: {
     nombre: "Tandil & Sierras del Tandil",
     km: 360,
-    peajes: 16000,
-    peajesDesc: "Samborombón + Las Armas (Autovía 2) o Peajes RN 3",
-    traza: "Autovía 2 (km 299 Las Armas) ➔ RP 74 (o RN 3 ➔ RP 30)",
+    cabinasIda: ["acceso_riccheri", "rn3_canuelas", "rn226_dorado"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Riccheri + RN 3 Cañuelas + RN 226 Vasconia",
+    traza: "RN 3 ➔ RP 30 / RN 226 (o Autovía 2 hasta Las Armas ➔ RP 74)",
     esPata: false,
     semaforo: {
       nivel: "verde",
@@ -84,8 +461,8 @@ const CORREDORES_VIALES_KB = {
   ventana: {
     nombre: "Sierra de la Ventana & Villa Ventana",
     km: 560,
-    peajes: 12000,
-    peajesDesc: "Cañuelas + Azul (RN 3)",
+    cabinasIda: ["acceso_riccheri", "rn3_canuelas", "rn226_hinojo"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Riccheri + RN 3 Cañuelas + RN 226 Hinojo",
     traza: "RN 3 (Azul / Olavarría) ➔ RP 76 (Tornquist / Ventana)",
     esPata: false,
     semaforo: {
@@ -99,8 +476,8 @@ const CORREDORES_VIALES_KB = {
   colon: {
     nombre: "Colón & Parque Nacional El Palmar",
     km: 330,
-    peajes: 11000,
-    peajesDesc: "Puente Zárate-Brazo Largo + Colonia Elía (RN 14)",
+    cabinasIda: ["acceso_norte", "rn12_zarate", "rn14_colonia_elia"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + Zárate-Brazo Largo + Colonia Elía (RN 14)",
     traza: "RN 9 ➔ Zárate-Brazo Largo ➔ RN 12 ➔ RN 14 (Autovía)",
     esPata: false,
     semaforo: {
@@ -114,8 +491,8 @@ const CORREDORES_VIALES_KB = {
   calamuchita: {
     nombre: "Córdoba: Valle de Calamuchita (VGB / Cumbrecita)",
     km: 720,
-    peajes: 18000,
-    peajesDesc: "Panamericana + Carcarañá + James Craik + Red Accesos Córdoba",
+    cabinasIda: ["acceso_norte", "rn9_zarate", "rn9_lagos", "au_ros_cba", "au_ros_cba"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Panamericana + RN 9 Zárate + Gral. Lagos + Carcarañá + James Craik (no incluye RAC Córdoba)",
     traza: "Autopista RN 9 (Rosario ➔ Córdoba) ➔ RP C45 ➔ RP 5",
     esPata: false,
     semaforo: {
@@ -129,8 +506,8 @@ const CORREDORES_VIALES_KB = {
   traslasierra: {
     nombre: "Córdoba: Valle de Traslasierra (Mina Clavero / Nono)",
     km: 830,
-    peajes: 20000,
-    peajesDesc: "Autopista RN 9 + Accesos Córdoba + RP 34",
+    cabinasIda: ["acceso_norte", "rn9_zarate", "rn9_lagos", "au_ros_cba", "au_ros_cba"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Autopista RN 9 + Au. Rosario-Córdoba (no incluye RAC Córdoba)",
     traza: "RN 9 ➔ Córdoba ➔ RP 34 (Camino de las Altas Cumbres a 2.200 m)",
     esPata: false,
     semaforo: {
@@ -144,8 +521,8 @@ const CORREDORES_VIALES_KB = {
   montehermoso: {
     nombre: "Monte Hermoso & Pehuen Có",
     km: 630,
-    peajes: 12000,
-    peajesDesc: "Cañuelas + Azul + Tres Arroyos (RN 3)",
+    cabinasIda: ["acceso_riccheri", "rn3_canuelas", "rn226_hinojo"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Riccheri + RN 3 Cañuelas + RN 226 Hinojo",
     traza: "RN 3 (Azul ➔ Coronel Dorrego) ➔ RP 78",
     esPata: false,
     semaforo: {
@@ -159,8 +536,8 @@ const CORREDORES_VIALES_KB = {
   merlo: {
     nombre: "Villa de Merlo (San Luis)",
     km: 780,
-    peajes: 14000,
-    peajesDesc: "Peajes Corredores Centrales + San Luis",
+    cabinasIda: ["acceso_norte", "rn8_corredor", "rn8_corredor", "rn8_corredor"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + RN 8 Larena, Solís y Venado Tuerto (no incluye peajes provinciales de San Luis)",
     traza: "RN 8 / RN 7 ➔ Río Cuarto ➔ RP 1 / Autopista de los Comechingones",
     esPata: false,
     semaforo: {
@@ -174,8 +551,8 @@ const CORREDORES_VIALES_KB = {
   mendoza: {
     nombre: "Mendoza & Valle de Uco",
     km: 1050,
-    peajes: 15000,
-    peajesDesc: "Peajes Corredor RN 7 + Autopistas San Luis",
+    cabinasIda: ["acceso_oeste", "acceso_oeste", "rn7_mediterraneo", "rn7_mediterraneo", "rn7_mediterraneo", "rn7_cuyo"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Oeste + RN 7 Villa Espil, Junín, Vicuña Mackenna y La Paz (no incluye San Luis)",
     traza: "RN 7 directa a Mendoza ➔ RP 86 al Valle de Uco",
     esPata: false,
     semaforo: {
@@ -189,8 +566,8 @@ const CORREDORES_VIALES_KB = {
   areco: {
     nombre: "San Antonio de Areco",
     km: 120,
-    peajes: 6000,
-    peajesDesc: "Panamericana Ramal Pilar + Peaje Larena RN 8",
+    cabinasIda: ["acceso_norte", "rn8_corredor", "rn8_corredor"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + RN 8 Larena y Solís",
     traza: "RN 8 (Autopista Panamericana Ramal Pilar ➔ Solís)",
     esPata: false,
     semaforo: {
@@ -204,8 +581,8 @@ const CORREDORES_VIALES_KB = {
   chascomus: {
     nombre: "Chascomús y Laguna",
     km: 125,
-    peajes: 8600,
-    peajesDesc: "Samborombón AUBASA (Autovía 2)",
+    cabinasIda: ["aubasa_dock_sud_hudson", "aubasa_dock_sud_hudson", "aubasa_rp2_samborombon_maipu"],
+    peajesDesc: "AUBASA (TelePASE auto): AU La Plata + Samborombón (Autovía 2)",
     traza: "Autovía 2 directa hasta el acceso norte de Chascomús",
     esPata: false,
     semaforo: {
@@ -219,8 +596,8 @@ const CORREDORES_VIALES_KB = {
   jofre: {
     nombre: "Tomás Jofré & Mercedes",
     km: 100,
-    peajes: 5200,
-    peajesDesc: "Autopista del Oeste + Peaje Olivera RN 5",
+    cabinasIda: ["acceso_oeste", "acceso_oeste", "rn5_cabina"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Oeste + RN 5 Olivera",
     traza: "Acceso Oeste ➔ RN 5 hasta Mercedes ➔ RP 42 a Jofré",
     esPata: false,
     semaforo: {
@@ -234,8 +611,8 @@ const CORREDORES_VIALES_KB = {
   sanpedro: {
     nombre: "San Pedro & Vuelta de Obligado",
     km: 170,
-    peajes: 6500,
-    peajesDesc: "Panamericana Escobar + Peaje Zárate RN 9",
+    cabinasIda: ["acceso_norte", "rn9_zarate"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + RN 9 Zárate/Lima",
     traza: "RN 9 (Panamericana Ramal Campana ➔ San Pedro)",
     esPata: false,
     semaforo: {
@@ -249,8 +626,8 @@ const CORREDORES_VIALES_KB = {
   vicentelopez: {
     nombre: "Costanera Vicente López & Olivos",
     km: 18,
-    peajes: 1500,
-    peajesDesc: "Autopista Illia / Paseo del Bajo (opcional)",
+    cabinasIda: [],
+    peajesDesc: "Sin cabinas de AUBASA ni Vialidad Nacional (peajes urbanos AUSA no incluidos)",
     traza: "Av. Lugones / Av. del Libertador ➔ Av. Gral Paz ➔ Paseo de la Costa",
     esPata: false,
     semaforo: {
@@ -264,8 +641,8 @@ const CORREDORES_VIALES_KB = {
   carloskeen: {
     nombre: "Carlos Keen & Luján",
     km: 80,
-    peajes: 6000,
-    peajesDesc: "Acceso Oeste RN 7 (Ituzaingó + Luján)",
+    cabinasIda: ["acceso_oeste", "acceso_oeste"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Oeste (Ituzaingó + Luján)",
     traza: "Acceso Oeste (RN 7) ➔ Empalme camino asfaltado a Carlos Keen",
     esPata: false,
     semaforo: {
@@ -279,8 +656,8 @@ const CORREDORES_VIALES_KB = {
   lobos: {
     nombre: "Lobos & Laguna de Lobos",
     km: 100,
-    peajes: 6500,
-    peajesDesc: "Autopista Riccheri + Ezeiza-Cañuelas + RN 205",
+    cabinasIda: ["acceso_riccheri", "rn205_uribelarrea"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Riccheri + RN 205 Uribelarrea",
     traza: "Autopista Ezeiza-Cañuelas ➔ RN 205 directo a Lobos",
     esPata: false,
     semaforo: {
@@ -294,8 +671,8 @@ const CORREDORES_VIALES_KB = {
   uribelarrea: {
     nombre: "Uribelarrea (Cañuelas)",
     km: 85,
-    peajes: 5500,
-    peajesDesc: "Autopista Riccheri + Ezeiza-Cañuelas",
+    cabinasIda: ["acceso_riccheri", "rn205_uribelarrea"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Riccheri + RN 205 Uribelarrea",
     traza: "Autopista Ezeiza-Cañuelas ➔ RN 205 (km 82.5)",
     esPata: false,
     semaforo: {
@@ -309,8 +686,8 @@ const CORREDORES_VIALES_KB = {
   gualeguaychu: {
     nombre: "Gualeguaychú & Playas de Río",
     km: 230,
-    peajes: 8000,
-    peajesDesc: "Zárate-Brazo Largo + RN 14 (Autovía Artigas)",
+    cabinasIda: ["acceso_norte", "rn12_zarate"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + Zárate-Brazo Largo (RN 12)",
     traza: "RN 9 Panamericana ➔ Complejo Zárate-Brazo Largo ➔ RN 12 ➔ RN 14",
     esPata: false,
     semaforo: {
@@ -324,8 +701,8 @@ const CORREDORES_VIALES_KB = {
   rosario: {
     nombre: "Rosario & Costanera del Paraná",
     km: 300,
-    peajes: 9500,
-    peajesDesc: "Panamericana RN 9 (Zárate, Baradero, San Nicolás, Gral. Lagos)",
+    cabinasIda: ["acceso_norte", "rn9_zarate", "rn9_lagos"],
+    peajesDesc: "Vialidad Nacional (TelePASE auto): Acceso Norte + RN 9 Zárate/Lima + Gral. Lagos",
     traza: "Autopista Panamericana RN 9 directa Buenos Aires - Rosario",
     esPata: false,
     semaforo: {
@@ -339,8 +716,8 @@ const CORREDORES_VIALES_KB = {
   necochea: {
     nombre: "Necochea & Quequén",
     km: 510,
-    peajes: 18500,
-    peajesDesc: "Samborombón + Maipú (Autovía 2) + RP 74 / RP 86",
+    cabinasIda: ["aubasa_dock_sud_hudson", "aubasa_dock_sud_hudson", "aubasa_rp2_samborombon_maipu", "aubasa_rp2_samborombon_maipu"],
+    peajesDesc: "AUBASA (TelePASE auto): AU La Plata + Samborombón + Maipú (Autovía 2)",
     traza: "Autovía 2 hasta Las Armas ➔ RP 74 (Tandil/Juárez) ➔ RP 86 hasta Necochea",
     esPata: false,
     semaforo: {
@@ -353,65 +730,77 @@ const CORREDORES_VIALES_KB = {
   }
 };
 
-// Función para obtener los datos del corredor a partir del texto ingresado
+// Función para obtener los datos del corredor con peajes hidratados en vivo desde FB_ROAD_KB
+function _hidratarCorredor(item) {
+  const peajesIda = window.FB_TOLL_ENGINE.sumBoothKeys(item.cabinasIda || []);
+  const scope = window.FB_TOLL_ENGINE.getScopeDisclaimer();
+  return Object.assign({}, item, {
+    peajesIda: peajesIda,
+    peajes: peajesIda * 2,
+    peajesDesc: `${item.peajesDesc}. ${scope}`
+  });
+}
+
 function obtenerCorredorVial(destinoTexto) {
-  if (!destinoTexto) return CORREDORES_VIALES_KB.costa;
+  if (!destinoTexto) return _hidratarCorredor(CORREDORES_VIALES_KB.costa);
   const d = destinoTexto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   if (d.includes('bariloche') || d.includes('angostura') || d.includes('san martin') || d.includes('lagos')) {
-    return CORREDORES_VIALES_KB.bariloche;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.bariloche);
   } else if (d.includes('tuyu') || d.includes('bernardo') || d.includes('ajo') || d.includes('costa') || d.includes('teresita')) {
-    return CORREDORES_VIALES_KB.costa;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.costa);
   } else if (d.includes('plata') || d.includes('chapadmalal') || d.includes('miramar')) {
-    return CORREDORES_VIALES_KB.mardel;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.mardel);
   } else if (d.includes('pinamar') || d.includes('gesell') || d.includes('carilo') || d.includes('pampas')) {
-    return CORREDORES_VIALES_KB.pinamar;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.pinamar);
   } else if (d.includes('tandil')) {
-    return CORREDORES_VIALES_KB.tandil;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.tandil);
   } else if (d.includes('ventana') || d.includes('tornquist')) {
-    return CORREDORES_VIALES_KB.ventana;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.ventana);
   } else if (d.includes('colon') || d.includes('palmar')) {
-    return CORREDORES_VIALES_KB.colon;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.colon);
   } else if (d.includes('calamuchita') || d.includes('belgrano') || d.includes('cumbrecita') || d.includes('santa rosa')) {
-    return CORREDORES_VIALES_KB.calamuchita;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.calamuchita);
   } else if (d.includes('traslasierra') || d.includes('mina clavero') || d.includes('nono') || d.includes('san javier')) {
-    return CORREDORES_VIALES_KB.traslasierra;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.traslasierra);
   } else if (d.includes('monte hermoso') || d.includes('pehuen')) {
-    return CORREDORES_VIALES_KB.montehermoso;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.montehermoso);
   } else if (d.includes('merlo') || d.includes('san luis')) {
-    return CORREDORES_VIALES_KB.merlo;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.merlo);
   } else if (d.includes('mendoza') || d.includes('uco') || d.includes('san rafael')) {
-    return CORREDORES_VIALES_KB.mendoza;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.mendoza);
   } else if (d.includes('areco') || d.includes('vagues')) {
-    return CORREDORES_VIALES_KB.areco;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.areco);
   } else if (d.includes('chascomus')) {
-    return CORREDORES_VIALES_KB.chascomus;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.chascomus);
   } else if (d.includes('jofre') || d.includes('mercedes')) {
-    return CORREDORES_VIALES_KB.jofre;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.jofre);
   } else if (d.includes('san pedro') || d.includes('obligado')) {
-    return CORREDORES_VIALES_KB.sanpedro;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.sanpedro);
   } else if (d.includes('vicente lopez') || d.includes('olivos')) {
-    return CORREDORES_VIALES_KB.vicentelopez;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.vicentelopez);
   } else if (d.includes('carlos keen') || d.includes('keen')) {
-    return CORREDORES_VIALES_KB.carloskeen;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.carloskeen);
   } else if (d.includes('lobos')) {
-    return CORREDORES_VIALES_KB.lobos;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.lobos);
   } else if (d.includes('uribelarrea') || d.includes('uribe')) {
-    return CORREDORES_VIALES_KB.uribelarrea;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.uribelarrea);
   } else if (d.includes('gualeguaychu') || d.includes('nandubaysal')) {
-    return CORREDORES_VIALES_KB.gualeguaychu;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.gualeguaychu);
   } else if (d.includes('rosario')) {
-    return CORREDORES_VIALES_KB.rosario;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.rosario);
   } else if (d.includes('necochea') || d.includes('quequen')) {
-    return CORREDORES_VIALES_KB.necochea;
+    return _hidratarCorredor(CORREDORES_VIALES_KB.necochea);
   }
 
-  // Fallback seguro
+  // Fallback dinámico sin números fijos (derivado de tarifa promedio oficial de Vialidad Nacional)
+  const fb = window.FB_TOLL_ENGINE.estimarPeajesFallback({ distIda: 380 });
   return {
     nombre: destinoTexto,
     km: 380,
-    peajes: 15000,
-    peajesDesc: "Peajes según cabinas de la traza",
+    peajesIda: fb.peajesIda,
+    peajes: fb.peajesIda * 2,
+    peajesDesc: fb.peajesDetalle,
     traza: "Ruta Nacional según corredor de viaje",
     esPata: false,
     semaforo: {
@@ -449,7 +838,7 @@ window.actualizarContadoresEscapadas = function() {
   }
   const subtitleEl = document.getElementById('escapadas-header-subtitle');
   if (subtitleEl && !countBadge) {
-    subtitleEl.innerHTML = `Explorá las <b>${total} guías</b> organizadas en 4 anillos con base en Buenos Aires. Calculá presupuesto real con <b>nafta actualizada ($${naftaRef.toLocaleString('es-AR')}/L)</b>, peajes exactos, tramos rotos y <b>ahorro por Ley Patagónica</b>.`;
+    subtitleEl.innerHTML = `Explorá las <b>${total} guías</b> organizadas en 4 anillos con base en Buenos Aires. Calculá presupuesto real con <b>nafta actualizada ($${naftaRef.toLocaleString('es-AR')}/L)</b>, peajes oficiales de <b>AUBASA y Vialidad Nacional</b>, tramos rotos y <b>ahorro por Ley Patagónica</b>.`;
   }
 
   const titulosBase = {

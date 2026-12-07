@@ -4741,7 +4741,7 @@
                 <div class="space-y-1.5">
                   <div class="text-[10px] uppercase font-bold text-slate-400 flex items-center justify-between">
                     <span>Termómetro Estacional (Piso / Noche)</span>
-                    <span class="text-emerald-500">Ahorro hasta -38%</span>
+                    <span class="text-emerald-500">${(r.termometro_estacional && r.termometro_estacional.alta > 0 && r.termometro_estacional.baja > 0 && r.termometro_estacional.alta > r.termometro_estacional.baja) ? ('Hasta -' + Math.round(((r.termometro_estacional.alta - r.termometro_estacional.baja) / r.termometro_estacional.alta) * 100) + '% en baja') : 'Compará temporadas'}</span>
                   </div>
                   <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono">
                     <div class="p-1.5 rounded-xl ${currentResortsTemporada === 'alta' ? 'ring-2 ring-amber-500 bg-amber-500/10' : 'dark:bg-slate-800/80 bg-slate-100'} border dark:border-slate-700/80 border-slate-200 cursor-pointer" onclick="window.filtrarResortsTemporada('alta')">

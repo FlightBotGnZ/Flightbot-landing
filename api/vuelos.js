@@ -715,6 +715,7 @@ module.exports = async function handler(req, res) {
     return res.status(200).json(catalogoDinamico);
   } catch (_err) {
     // 5. Fallback resiliente al catálogo local si falla el pipeline de Travelpayouts
+    res.setHeader('X-FlightBot-Usd-Ars', String(cachedExchangeRateArs || EXCHANGE_RATE_FALLBACK));
     res.setHeader('Cache-Control', 's-maxage=600, stale-while-revalidate=1800');
     return res.status(200).json(catalogo);
   }

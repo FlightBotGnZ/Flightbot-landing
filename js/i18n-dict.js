@@ -510,7 +510,7 @@
     'Guías de Escapadas en Auto & Road Trips': 'Road Trip & Driving Getaway Guides',
     'Explorá las': 'Explore',
     'guías organizadas en 4 anillos con base en Buenos Aires. Calculá presupuesto real con': 'guides organized in 4 distance rings from Buenos Aires. Calculate real budgets with',
-    'nafta Shell ($2.200)': 'Shell fuel ($2,200)',
+    'nafta actualizada (Secretaría de Energía)': 'live official fuel prices',
     ', peajes exactos, tramos rotos y': ', exact tolls, rough-road alerts, and',
     'ahorro por Ley Patagónica': 'Patagonian Tax-Free Fuel Savings',
     'Escapadas': 'Road Trips',

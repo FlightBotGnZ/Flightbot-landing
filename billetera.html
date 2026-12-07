@@ -1852,6 +1852,14 @@
         }
       };
 
+      // Limpiar tarjetas seleccionadas desde Purgar / Restablecer Bóveda
+      window.limpiarTarjetasBilletera = function() {
+        _selectedWalletCards.clear();
+        try { localStorage.removeItem("fb_user_wallet_cards"); } catch (_e) {}
+        renderWalletChips();
+        window.renderPromosCatalog();
+      };
+
       // Inicialización en DOMContentLoaded
       document.addEventListener("DOMContentLoaded", function() {
         renderWalletChips();
@@ -3107,8 +3115,8 @@
         renderizarDocumentos();
         actualizarMetricas();
         actualizarEstadoSeguridadUI();
-        if (typeof window.renderizarMisTarjetasGuardadas === 'function') {
-          window.renderizarMisTarjetasGuardadas();
+        if (typeof window.limpiarTarjetasBilletera === 'function') {
+          window.limpiarTarjetasBilletera();
         }
       }
     };

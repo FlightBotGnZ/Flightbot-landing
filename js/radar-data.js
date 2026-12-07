@@ -161,7 +161,7 @@
     "salidas_reales_cazadas": {
       "iata": "BRC",
       "ciudad": "Bariloche & Región de los Lagos",
-      "actualizado_at": "2026-12-07T19:13:40.465653+00:00",
+      "actualizado_at": "2026-12-07T23:11:43.964008+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -384,7 +384,7 @@
     "salidas_reales_cazadas": {
       "iata": "COR",
       "ciudad": "Córdoba & Sierras",
-      "actualizado_at": "2026-12-07T19:13:56.524859+00:00",
+      "actualizado_at": "2026-12-07T23:12:00.030237+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -602,7 +602,7 @@
     "salidas_reales_cazadas": {
       "iata": "FTE",
       "ciudad": "El Calafate & Glaciares",
-      "actualizado_at": "2026-12-07T19:14:12.583926+00:00",
+      "actualizado_at": "2026-12-07T23:12:16.049968+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -823,7 +823,7 @@
     "salidas_reales_cazadas": {
       "iata": "JUJ",
       "ciudad": "Jujuy & Quebrada de Humahuaca",
-      "actualizado_at": "2026-12-07T19:14:28.661110+00:00",
+      "actualizado_at": "2026-12-07T23:12:32.123203+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1039,7 +1039,7 @@
     "salidas_reales_cazadas": {
       "iata": "MDZ",
       "ciudad": "Mendoza & Valle de Uco",
-      "actualizado_at": "2026-12-07T19:14:44.718106+00:00",
+      "actualizado_at": "2026-12-07T23:12:48.143196+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1263,7 +1263,7 @@
     "salidas_reales_cazadas": {
       "iata": "NQN",
       "ciudad": "Neuquén & Alto Valle",
-      "actualizado_at": "2026-12-07T19:15:00.775312+00:00",
+      "actualizado_at": "2026-12-07T23:13:04.655977+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1478,7 +1478,7 @@
     "salidas_reales_cazadas": {
       "iata": "IGR",
       "ciudad": "Puerto Iguazú & Triple Frontera",
-      "actualizado_at": "2026-12-07T19:15:16.829388+00:00",
+      "actualizado_at": "2026-12-07T23:13:20.713128+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1697,7 +1697,7 @@
     "salidas_reales_cazadas": {
       "iata": "REL",
       "ciudad": "Puerto Madryn & Península Valdés",
-      "actualizado_at": "2026-12-07T19:15:32.850697+00:00",
+      "actualizado_at": "2026-12-07T23:13:36.763471+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1913,7 +1913,7 @@
     "salidas_reales_cazadas": {
       "iata": "SLA",
       "ciudad": "Salta & Valles Calchaquíes",
-      "actualizado_at": "2026-12-07T19:15:48.910901+00:00",
+      "actualizado_at": "2026-12-07T23:13:52.826717+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2129,7 +2129,7 @@
     "salidas_reales_cazadas": {
       "iata": "CPC",
       "ciudad": "San Martín de los Andes & Chapelco",
-      "actualizado_at": "2026-12-07T19:16:04.967449+00:00",
+      "actualizado_at": "2026-12-07T23:14:08.885510+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2345,7 +2345,7 @@
     "salidas_reales_cazadas": {
       "iata": "USH",
       "ciudad": "Ushuaia & Tierra del Fuego",
-      "actualizado_at": "2026-12-07T19:16:21.023507+00:00",
+      "actualizado_at": "2026-12-07T23:14:24.969691+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2568,7 +2568,7 @@
     "salidas_reales_cazadas": {
       "iata": "FLN",
       "ciudad": "Florianópolis & Ilha da Magia",
-      "actualizado_at": "2026-12-07T19:16:37.401422+00:00",
+      "actualizado_at": "2026-12-07T23:14:41.030329+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2787,7 +2787,7 @@
     "salidas_reales_cazadas": {
       "iata": "MCZ",
       "ciudad": "Maceió & Maragogi (Caribe Brasileño)",
-      "actualizado_at": "2026-12-07T19:16:53.459627+00:00",
+      "actualizado_at": "2026-12-07T23:14:57.095950+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2997,7 +2997,7 @@
     "salidas_reales_cazadas": {
       "iata": "NAT",
       "ciudad": "Natal & Praia da Pipa",
-      "actualizado_at": "2026-12-07T19:17:09.517316+00:00",
+      "actualizado_at": "2026-12-07T23:15:13.163963+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3215,7 +3215,7 @@
     "salidas_reales_cazadas": {
       "iata": "REC",
       "ciudad": "Recife & Porto de Galinhas",
-      "actualizado_at": "2026-12-07T19:17:25.572613+00:00",
+      "actualizado_at": "2026-12-07T23:15:29.221796+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3432,7 +3432,7 @@
     "salidas_reales_cazadas": {
       "iata": "GIG",
       "ciudad": "Río de Janeiro",
-      "actualizado_at": "2026-12-07T19:17:41.662872+00:00",
+      "actualizado_at": "2026-12-07T23:15:45.239906+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3653,7 +3653,7 @@
     "salidas_reales_cazadas": {
       "iata": "SSA",
       "ciudad": "Salvador de Bahía & Costa dos Coqueiros",
-      "actualizado_at": "2026-12-07T19:17:57.719120+00:00",
+      "actualizado_at": "2026-12-07T23:16:01.301808+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3874,7 +3874,7 @@
     "salidas_reales_cazadas": {
       "iata": "SCL",
       "ciudad": "Santiago de Chile & Cordillera",
-      "actualizado_at": "2026-12-07T19:18:13.774781+00:00",
+      "actualizado_at": "2026-12-07T23:16:17.376304+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4094,7 +4094,7 @@
     "salidas_reales_cazadas": {
       "iata": "ADZ",
       "ciudad": "San Andrés & Mar de 7 Colores",
-      "actualizado_at": "2026-12-07T19:18:29.831753+00:00",
+      "actualizado_at": "2026-12-07T23:16:33.447726+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4280,7 +4280,7 @@
     "salidas_reales_cazadas": {
       "iata": "CTG",
       "ciudad": "Cartagena de Indias & Islas del Rosario",
-      "actualizado_at": "2026-12-07T19:18:45.891599+00:00",
+      "actualizado_at": "2026-12-07T23:16:49.507750+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4491,7 +4491,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUZ",
       "ciudad": "Cusco & Machu Picchu",
-      "actualizado_at": "2026-12-07T19:19:01.910015+00:00",
+      "actualizado_at": "2026-12-07T23:17:05.527638+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4711,7 +4711,7 @@
     "salidas_reales_cazadas": {
       "iata": "JFK / EWR",
       "ciudad": "Nueva York (Manhattan & Broadway)",
-      "actualizado_at": "2026-12-07T19:19:49.994759+00:00",
+      "actualizado_at": "2026-12-07T23:17:53.619799+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4927,7 +4927,7 @@
     "salidas_reales_cazadas": {
       "iata": "MIA",
       "ciudad": "Miami & Sur de Florida",
-      "actualizado_at": "2026-12-07T19:20:06.050223+00:00",
+      "actualizado_at": "2026-12-07T23:18:09.663054+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5148,7 +5148,7 @@
     "salidas_reales_cazadas": {
       "iata": "MCO",
       "ciudad": "Orlando (Disney & Universal)",
-      "actualizado_at": "2026-12-07T19:20:22.068949+00:00",
+      "actualizado_at": "2026-12-07T23:18:25.721821+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5358,7 +5358,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUN",
       "ciudad": "Cancún & Riviera Maya",
-      "actualizado_at": "2026-12-07T19:20:38.129654+00:00",
+      "actualizado_at": "2026-12-07T23:18:41.755803+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5550,7 +5550,7 @@
     "salidas_reales_cazadas": {
       "iata": "MEX",
       "ciudad": "Ciudad de México (CDMX) & Teotihuacán",
-      "actualizado_at": "2026-12-07T19:20:54.184795+00:00",
+      "actualizado_at": "2026-12-07T23:18:57.811349+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5795,7 +5795,7 @@
     "salidas_reales_cazadas": {
       "iata": "PUJ",
       "ciudad": "Punta Cana",
-      "actualizado_at": "2026-12-07T19:21:10.375656+00:00",
+      "actualizado_at": "2026-12-07T23:19:13.868349+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6012,7 +6012,7 @@
     "salidas_reales_cazadas": {
       "iata": "AUA",
       "ciudad": "Aruba (Caribe Holandés)",
-      "actualizado_at": "2026-12-07T19:21:26.442558+00:00",
+      "actualizado_at": "2026-12-07T23:19:29.925546+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6204,7 +6204,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUR",
       "ciudad": "Curazao & Willemstad",
-      "actualizado_at": "2026-12-07T19:21:42.498772+00:00",
+      "actualizado_at": "2026-12-07T23:19:45.982453+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6418,7 +6418,7 @@
     "salidas_reales_cazadas": {
       "iata": "HAV",
       "ciudad": "La Habana & Playas de Varadero",
-      "actualizado_at": "2026-12-07T19:22:14.576444+00:00",
+      "actualizado_at": "2026-12-07T23:20:18.054557+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6636,7 +6636,7 @@
     "salidas_reales_cazadas": {
       "iata": "PTY",
       "ciudad": "Ciudad de Panamá, San Blas & Bocas del Toro",
-      "actualizado_at": "2026-12-07T19:22:30.596424+00:00",
+      "actualizado_at": "2026-12-07T23:20:34.129604+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6845,7 +6845,7 @@
     "salidas_reales_cazadas": {
       "iata": "SJO",
       "ciudad": "Costa Rica: Volcán Arenal, Manuel Antonio & Guanacaste",
-      "actualizado_at": "2026-12-07T19:23:02.675218+00:00",
+      "actualizado_at": "2026-12-07T23:21:06.207756+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7089,7 +7089,7 @@
     "salidas_reales_cazadas": {
       "iata": "MAD",
       "ciudad": "Madrid",
-      "actualizado_at": "2026-12-07T19:23:18.695833+00:00",
+      "actualizado_at": "2026-12-07T23:21:22.268682+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7314,7 +7314,7 @@
     "salidas_reales_cazadas": {
       "iata": "BCN",
       "ciudad": "Barcelona & Costa Brava",
-      "actualizado_at": "2026-12-07T19:23:34.765090+00:00",
+      "actualizado_at": "2026-12-07T23:21:38.345896+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7511,7 +7511,7 @@
     "salidas_reales_cazadas": {
       "iata": "LIS",
       "ciudad": "Lisboa, Sintra & Oporto",
-      "actualizado_at": "2026-12-07T19:24:38.865228+00:00",
+      "actualizado_at": "2026-12-07T23:22:42.412694+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7755,7 +7755,7 @@
     "salidas_reales_cazadas": {
       "iata": "FCO",
       "ciudad": "Roma",
-      "actualizado_at": "2026-12-07T19:24:54.923344+00:00",
+      "actualizado_at": "2026-12-07T23:22:58.470888+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7980,7 +7980,7 @@
     "salidas_reales_cazadas": {
       "iata": "CDG",
       "ciudad": "París & Île-de-France",
-      "actualizado_at": "2026-12-07T19:25:42.971708+00:00",
+      "actualizado_at": "2026-12-07T23:23:46.728009+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8201,7 +8201,7 @@
     "salidas_reales_cazadas": {
       "iata": "LHR",
       "ciudad": "Londres",
-      "actualizado_at": "2026-12-07T19:26:31.230873+00:00",
+      "actualizado_at": "2026-12-07T23:24:34.827975+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8427,7 +8427,7 @@
     "salidas_reales_cazadas": {
       "iata": "BER",
       "ciudad": "Berlín & Cultura Vanguardista",
-      "actualizado_at": "2026-12-07T19:26:47.273581+00:00",
+      "actualizado_at": "2026-12-07T23:24:50.901723+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8643,7 +8643,7 @@
     "salidas_reales_cazadas": {
       "iata": "FRA",
       "ciudad": "Frankfurt (Hub Alemania)",
-      "actualizado_at": "2026-12-07T19:27:03.352336+00:00",
+      "actualizado_at": "2026-12-07T23:25:06.955860+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8831,7 +8831,7 @@
     "salidas_reales_cazadas": {
       "iata": "AMS",
       "ciudad": "Ámsterdam",
-      "actualizado_at": "2026-12-07T19:27:19.410327+00:00",
+      "actualizado_at": "2026-12-07T23:25:22.978438+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9044,7 +9044,7 @@
     "salidas_reales_cazadas": {
       "iata": "ATH",
       "ciudad": "Atenas & Islas Griegas",
-      "actualizado_at": "2026-12-07T19:27:35.481607+00:00",
+      "actualizado_at": "2026-12-07T23:25:39.036486+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9260,7 +9260,7 @@
     "salidas_reales_cazadas": {
       "iata": "OSL",
       "ciudad": "Oslo & Fiordos Noruegos",
-      "actualizado_at": "2026-12-07T19:27:51.558232+00:00",
+      "actualizado_at": "2026-12-07T23:25:55.137815+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9476,7 +9476,7 @@
     "salidas_reales_cazadas": {
       "iata": "KEF",
       "ciudad": "Reikiavik & Auroras Boreales",
-      "actualizado_at": "2026-12-07T19:28:07.646177+00:00",
+      "actualizado_at": "2026-12-07T23:26:11.159123+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9659,12 +9659,12 @@
       "antiguedad_hs": 31.8,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 42,
-      "precio_promedio_7d": 1299
+      "precio_promedio_7d": 1297
     },
     "salidas_reales_cazadas": {
       "iata": "IST",
       "ciudad": "Estambul",
-      "actualizado_at": "2026-12-07T19:28:23.881163+00:00",
+      "actualizado_at": "2026-12-07T23:26:27.232556+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9860,7 +9860,7 @@
     "salidas_reales_cazadas": {
       "iata": "DXB",
       "ciudad": "Dubái",
-      "actualizado_at": "2026-12-07T19:28:39.900041+00:00",
+      "actualizado_at": "2026-12-07T23:26:43.251244+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10057,7 +10057,7 @@
     "salidas_reales_cazadas": {
       "iata": "MLE",
       "ciudad": "Islas Maldivas & Atolones de Coral",
-      "actualizado_at": "2026-12-07T19:28:55.940499+00:00",
+      "actualizado_at": "2026-12-07T23:26:59.319642+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10265,7 +10265,7 @@
     "salidas_reales_cazadas": {
       "iata": "BKK",
       "ciudad": "Bangkok",
-      "actualizado_at": "2026-12-07T19:29:11.960163+00:00",
+      "actualizado_at": "2026-12-07T23:27:15.337767+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10478,7 +10478,7 @@
     "salidas_reales_cazadas": {
       "iata": "NRT",
       "ciudad": "Tokio (Narita / Haneda)",
-      "actualizado_at": "2026-12-07T19:30:00.010521+00:00",
+      "actualizado_at": "2026-12-07T23:28:03.476218+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10670,7 +10670,7 @@
     "salidas_reales_cazadas": {
       "iata": "ICN",
       "ciudad": "Seúl, Palacios Joseon & Isla de Jeju",
-      "actualizado_at": "2026-12-07T19:30:32.089994+00:00",
+      "actualizado_at": "2026-12-07T23:28:35.526485+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10901,12 +10901,12 @@
       "antiguedad_hs": 85.2,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 54,
-      "precio_promedio_7d": 1640
+      "precio_promedio_7d": 1637
     },
     "salidas_reales_cazadas": {
       "iata": "PEK / PKX",
       "ciudad": "Pekín (Ciudad Prohibida & Gran Muralla)",
-      "actualizado_at": "2026-12-07T19:31:20.195191+00:00",
+      "actualizado_at": "2026-12-07T23:29:23.614911+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11092,7 +11092,7 @@
     "salidas_reales_cazadas": {
       "iata": "SYD",
       "ciudad": "Sídney, Melbourne & Gran Barrera de Coral",
-      "actualizado_at": "2026-12-07T19:31:52.259905+00:00",
+      "actualizado_at": "2026-12-07T23:29:55.649690+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11165,7 +11165,7 @@
       "ahorro_porcentaje": "53% OFF",
       "criterio": "caida_20pct_7d",
       "descuento_pct": 53,
-      "precio_promedio_7d": 1588
+      "precio_promedio_7d": 1589
     }
   },
   {
@@ -11304,7 +11304,7 @@
     "salidas_reales_cazadas": {
       "iata": "AKL",
       "ciudad": "Nueva Zelanda: Auckland, Hobbiton & Queenstown",
-      "actualizado_at": "2026-12-07T19:32:24.353590+00:00",
+      "actualizado_at": "2026-12-07T23:30:27.726294+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11516,7 +11516,7 @@
     "salidas_reales_cazadas": {
       "iata": "PPT",
       "ciudad": "Polinesia Francesa: Tahití, Moorea & Bora Bora",
-      "actualizado_at": "2026-12-07T19:32:56.387425+00:00",
+      "actualizado_at": "2026-12-07T23:30:59.784683+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11747,12 +11747,12 @@
       "antiguedad_hs": null,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 51,
-      "precio_promedio_7d": 1522
+      "precio_promedio_7d": 1526
     },
     "salidas_reales_cazadas": {
       "iata": "CAI",
       "ciudad": "El Cairo & Pirámides de Giza",
-      "actualizado_at": "2026-12-07T19:33:12.406038+00:00",
+      "actualizado_at": "2026-12-07T23:31:15.803304+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11962,7 +11962,7 @@
     "salidas_reales_cazadas": {
       "iata": "RAK",
       "ciudad": "Marrakech & Atlas",
-      "actualizado_at": "2026-12-07T19:33:28.465351+00:00",
+      "actualizado_at": "2026-12-07T23:31:31.869148+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -12170,12 +12170,12 @@
       "antiguedad_hs": 31.7,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 37,
-      "precio_promedio_7d": 1185
+      "precio_promedio_7d": 1183
     },
     "salidas_reales_cazadas": {
       "iata": "CPT",
       "ciudad": "Ciudad del Cabo (Cape Town)",
-      "actualizado_at": "2026-12-07T19:33:44.521723+00:00",
+      "actualizado_at": "2026-12-07T23:31:47.888423+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",

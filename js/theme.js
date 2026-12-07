@@ -536,11 +536,25 @@
     }
   }
 
-  // 6. Inicialización al cargar el DOM
+  // 6. Sincronización automática del año en curso (copyright y etiquetas .current-year)
+  function sincronizarAnioGlobal() {
+    const anio = String(new Date().getFullYear());
+    document.querySelectorAll('.current-year').forEach(function (el) {
+      el.textContent = anio;
+    });
+    document.querySelectorAll('footer div, footer p, footer span').forEach(function (el) {
+      if (el.children.length === 0 && el.textContent && /©\s*20\d{2}\s+FlightBot/.test(el.textContent)) {
+        el.textContent = el.textContent.replace(/©\s*20\d{2}(\s+FlightBot)/g, '© ' + anio + '$1');
+      }
+    });
+  }
+
+  // 7. Inicialización al cargar el DOM
   document.addEventListener('DOMContentLoaded', function () {
     updateThemeControls();
     updateCurrencyControls();
     hidratarEstadisticasSitio();
+    sincronizarAnioGlobal();
     sincronizarTextosCotizacionFooter();
     actualizarDivisasEnVivo();
     initNavigationSpeculationRules();

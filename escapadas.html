@@ -299,7 +299,7 @@
       </h1>
       <p id="escapadas-header-subtitle" class="text-base sm:text-lg dark:text-slate-400 text-slate-600 max-w-2xl mx-auto mb-6 leading-relaxed">
         Explorá las <span id="escapadas-total-count">24</span> guías organizadas en 4 anillos con base en Buenos Aires. 
-        Calculá presupuesto real con <b id="escapadas-hero-nafta-label">nafta actualizada (Secretaría de Energía)</b>, peajes exactos, tramos rotos y <b>ahorro por Ley Patagónica</b>.
+        Calculá presupuesto real con <b id="escapadas-hero-nafta-label">nafta actualizada (Secretaría de Energía)</b>, peajes oficiales de <b>AUBASA y Vialidad Nacional</b>, tramos rotos y <b>ahorro por Ley Patagónica</b>.
       </p>
 
       <!-- Tira Bento de Telemetría Rutera (4 Métricas Clave) -->
@@ -616,7 +616,7 @@
                 <div class="text-xs dark:text-slate-400 text-slate-500 mt-0.5" id="fb-road-fuel-units">0 Litros</div>
               </div>
               <div class="p-4 rounded-2xl dark:bg-[#0b0c16] bg-slate-50 border dark:border-slate-800 border-slate-200">
-                <div class="text-[11px] uppercase font-bold text-slate-500">🎟️ Peajes (Ida y Vuelta)</div>
+                <div class="text-[11px] uppercase font-bold text-slate-500">🎟️ Peajes AUBASA / Vialidad (I/V)</div>
                 <div class="text-xl font-extrabold dark:text-white text-slate-900 mt-1" id="fb-road-tolls-cost">$0 ARS</div>
                 <div class="text-xs dark:text-slate-400 text-slate-500 mt-0.5" id="fb-road-tolls-oneway">$0 por tramo</div>
               </div>
@@ -630,6 +630,9 @@
             <div class="p-4 rounded-2xl dark:bg-[#0b0c16]/70 bg-slate-50 border dark:border-slate-800 border-slate-200 text-xs sm:text-sm dark:text-slate-300 text-slate-600 leading-relaxed">
               <div class="font-bold dark:text-white text-slate-900 mb-1">🎟️ Detalle de Peajes y TelePASE en este Corredor:</div>
               <p id="fb-road-tolls-detail"></p>
+              <p class="mt-2 pt-2 border-t dark:border-slate-800/80 border-slate-200/80 text-[11px] dark:text-slate-400 text-slate-500">
+                ℹ️ <strong>Alcance oficial:</strong> Este cálculo contempla únicamente los peajes oficiales publicados por <strong>AUBASA</strong> y <strong>Vialidad Nacional</strong> (tarifa TelePASE auto 2 ejes). Peajes provinciales, municipales o de otras concesionarias (ej. Red de Accesos a Córdoba, San Luis, AUSA CABA o tramos en el exterior) no están incluidos.
+              </p>
             </div>
           </div>
 
@@ -795,8 +798,8 @@
                   <span id="comp-auto-combustible" class="font-bold dark:text-slate-200 text-slate-800">$ 523.770</span>
                 </div>
                 <div class="flex items-center justify-between text-xs">
-                  <span class="dark:text-slate-400 text-slate-600">Peajes ida y vuelta:</span>
-                  <span id="comp-auto-peajes" class="font-bold dark:text-slate-200 text-slate-800">$ 19.000</span>
+                  <span class="dark:text-slate-400 text-slate-600">Peajes I/V (AUBASA / Vialidad Nac.):</span>
+                  <span id="comp-auto-peajes" class="font-bold dark:text-slate-200 text-slate-800">$ 13.106</span>
                 </div>
                 <div class="flex items-center justify-between text-xs font-semibold text-emerald-600 dark:text-emerald-400">
                   <span>Movilidad en destino:</span>
@@ -1175,8 +1178,21 @@
       let _currentPromoType = 'todos';
 
       function fmtARS(n) {
-        return '$' + Math.round(Number(n || 0)).toLocaleString('es-AR') + ' ARS';
+        const val = Math.round(Number(n || 0));
+        const moneda = (typeof window.getMonedaGlobal === 'function') ? window.getMonedaGlobal() : 'NATIVO';
+        if (moneda === 'USD' && typeof window.formatearPrecioMoneda === 'function') {
+          return window.formatearPrecioMoneda('$ ' + val, { es_cabotaje: true });
+        }
+        return '$' + val.toLocaleString('es-AR') + ' ARS';
       }
+
+      // Recalcular presupuesto de Modo Ruta al cambiar moneda o cotización DolarAPI en vivo
+      window.addEventListener('flightbot:currencyChange', function() {
+        if (typeof window.updateFlightBotRoadPlanner === 'function') window.updateFlightBotRoadPlanner();
+      });
+      window.addEventListener('flightbot:fxUpdate', function() {
+        if (typeof window.updateFlightBotRoadPlanner === 'function') window.updateFlightBotRoadPlanner();
+      });
 
       window.setPromoBrandFilter = function(b) {
         _currentPromoBrand = b;
@@ -1422,11 +1438,13 @@
             }
           }
 
-          // Buscar plantilla en destinos registrados
+          // Buscar plantilla exacta en destinos registrados
           let plantilla = null;
+          let esPlantillaExacta = false;
           for (let k in FB_ROAD_KB.destinos) {
             if (destNorm.includes(k) || k.includes(destNorm)) {
               plantilla = FB_ROAD_KB.destinos[k];
+              esPlantillaExacta = true;
               if (!cKey) cKey = plantilla.corredor_id;
               break;
             }
@@ -1456,11 +1474,47 @@
             distIda = Number(plantilla.distancia_km || 450);
           }
 
+          const esAmba = ['buenos aires', 'caba', 'capital federal', 'la plata', 'pilar', 'lujan', 'canuelas', 'campana', 'zarate'].includes(origNorm);
+          const provOrig = (nOrig && nOrig.prov) ? nOrig.prov : '';
+          const provDest = (nDest && nDest.prov) ? nDest.prov : '';
+          const esSantaFe = provOrig === 'Santa Fe' || ['rosario', 'santa fe', 'rafaela', 'venado tuerto', 'firmat', 'casilda'].includes(origNorm);
+          const esCordoba = provOrig === 'Córdoba' || ['cordoba', 'villa carlos paz', 'carlos paz', 'rio cuarto', 'villa maria', 'leones'].includes(origNorm);
+          const provsPata = ['Neuquén', 'Río Negro', 'Chubut', 'Santa Cruz', 'Tierra del Fuego'];
+          const origEsPata = provsPata.includes(provOrig);
+          const destEsPata = provsPata.includes(provDest) || cKey === 'cordillera_sur' || cKey === 'patagonia_sur';
+
+          // Motor oficial de peajes (Opción 2: geometría OSRM × 49 cabinas GPS; Fallback Opción 1: tarifario oficial sincronizado)
+          let peajesIda = 0;
+          let peajesDetalle = '';
+          if (window.FB_TOLL_ENGINE && typeof window.FB_TOLL_ENGINE.resolverPeajesParaRuta === 'function') {
+            const tollRes = await window.FB_TOLL_ENGINE.resolverPeajesParaRuta({
+              esAmba: esAmba,
+              esPlantillaExacta: esPlantillaExacta,
+              plantilla: plantilla,
+              nOrig: nOrig,
+              nDest: nDest,
+              distIda: distIda,
+              cKey: cKey,
+              esSantaFe: esSantaFe,
+              esCordoba: esCordoba,
+              origEsPata: origEsPata,
+              destEsPata: destEsPata
+            });
+            peajesIda = Number(tollRes.peajesIda || 0);
+            peajesDetalle = String(tollRes.peajesDetalle || '');
+            if (tollRes.distanciaOsrmKm && Number(tollRes.distanciaOsrmKm) > 0) {
+              distIda = Number(tollRes.distanciaOsrmKm);
+            }
+          } else {
+            peajesIda = Number((corrData && corrData.peajes_estimados_ida) || plantilla.peajes_ida_ars || 0);
+            peajesDetalle = (corrData && corrData.peajes_detalle) || plantilla.peajes_detalle || '';
+          }
+
           const fuelInfo = FB_ROAD_KB.combustibles[fuelKey] || FB_ROAD_KB.combustibles['nafta'];
           const naftaInfo = FB_ROAD_KB.combustibles['nafta'];
           const vehInfo = FB_ROAD_KB.vehiculos[vehKey] || FB_ROAD_KB.vehiculos['sedan'];
           // Aplicar exención impositiva ponderada por Ley Patagónica (-10% en nafta/diésel hacia Patagonia)
-          const esRutaPatagonica = (cKey === 'cordillera_sur' || cKey === 'patagonia_sur');
+          const esRutaPatagonica = (origEsPata || destEsPata);
           const factorPatagonia = (esRutaPatagonica && fuelKey !== 'gnc' && fuelKey !== 'electrico') ? 0.90 : 1.0;
           const precioUnidadEfectivo = Math.round(fuelInfo.precio_unidad * factorPatagonia);
           const precioNaftaEfectivo = Math.round(naftaInfo.precio_unidad * (esRutaPatagonica ? 0.90 : 1.0));
@@ -1474,10 +1528,8 @@
           const ahorroArs = Math.max(0, Math.round(naftaCostoTotal - costoCombustible));
           const ahorroPct = naftaCostoTotal > 0 ? Math.round((ahorroArs / naftaCostoTotal) * 100) : 0;
 
-          // Adaptación contextual según el punto de partida real y el corredor de destino
+          // Adaptación contextual de traza, paradores y hitos según el punto de partida real
           let rutaNombre = (corrData && corrData.ruta_principal) ? corrData.ruta_principal : (plantilla.ruta_nombre || 'Rutas Nacionales principales');
-          let peajesDetalle = (corrData && corrData.peajes_detalle) ? corrData.peajes_detalle : (plantilla.peajes_detalle || '');
-          let peajesIda = (corrData && corrData.peajes_estimados_ida) ? Number(corrData.peajes_estimados_ida) : Math.max(1500, Math.round((distIda / 400.0) * 3000));
           let hitosYpf = (plantilla.hitos_ypf_cartel && plantilla.hitos_ypf_cartel.length > 0)
             ? plantilla.hitos_ypf_cartel
             : ((corrData && corrData.hitos_ypf_cartel) ? corrData.hitos_ypf_cartel : []);
@@ -1492,11 +1544,6 @@
           let alertaGnc = (corrData && corrData.alerta_gnc !== undefined) ? corrData.alerta_gnc : plantilla.alerta_gnc;
           let horarioSalida = (corrData && corrData.horario_salida) ? corrData.horario_salida : (plantilla.horario_salida || {});
           let paradaNoche = (corrData && corrData.parada_noche !== undefined) ? corrData.parada_noche : plantilla.parada_noche;
-
-          const esAmba = ['buenos aires', 'caba', 'capital federal', 'la plata', 'pilar', 'lujan', 'canuelas', 'campana', 'zarate'].includes(origNorm);
-          const provOrig = (nOrig && nOrig.prov) ? nOrig.prov : '';
-          const esSantaFe = provOrig === 'Santa Fe' || ['rosario', 'santa fe', 'rafaela', 'venado tuerto', 'firmat', 'casilda'].includes(origNorm);
-          const esCordoba = provOrig === 'Córdoba' || ['cordoba', 'villa carlos paz', 'carlos paz', 'rio cuarto', 'villa maria', 'leones'].includes(origNorm);
 
           const esConsultaTramo152 = destNorm.includes('152') || destNorm.includes('casa de piedra') || origNorm.includes('152');
           if (esConsultaTramo152) {
@@ -1523,8 +1570,6 @@
             if (esSantaFe) {
               if (cKey === 'cordillera_sur') {
                 rutaNombre = 'RN 33 (Venado Tuerto - Rufino - Trenque Lauquen) ➔ RN 5 (Santa Rosa) ➔ RN 143 + RP 20 (Ruta del Desierto) ➔ RN 151 ➔ RN 22 / RN 237';
-                peajesIda = 5000;
-                peajesDetalle = 'RN 33 Corredores Viales (Venado Tuerto: ~$1.500) + RN 5 Trenque Lauquen ($1.500) + Cipolletti/Neuquén (~$2.000). Total estimado por tramo: ~$5.000 ARS (sin cabinas de peaje de Buenos Aires/AMBA).';
                 hitosYpf = [
                   { pueblo_cartel: 'Venado Tuerto', nombre_estacion: 'YPF Full Venado Tuerto', ruta: 'RN 33 y RN 8', km_cartel: 'Km 170', gnc: true, ev: true },
                   { pueblo_cartel: 'Rufino', nombre_estacion: 'YPF Full Rufino', ruta: 'RN 33 y RN 7', km_cartel: 'Km 265', gnc: true, ev: false },
@@ -1546,8 +1591,6 @@
               } else if (cKey === 'centro_norte') {
                 const esVGB = ['belgrano', 'calamuchita', 'reartes', 'cumbrecita'].some(w => destNorm.includes(w));
                 rutaNombre = esVGB ? 'Autopista Rosario - Córdoba (RN 9) ➔ RP C-45 / Autovía RP 5 (Valle de Calamuchita)' : 'Autopista Rosario - Córdoba (RN 9)';
-                peajesIda = 3500;
-                peajesDetalle = 'RN 9 Corredores Viales (Carcarañá ~$1.500, James Craik ~$1.500) + Red de Accesos a Córdoba RAC (~$1.500). Sin peajes de Buenos Aires/AMBA. Total ida: ~$3.500 ARS.';
                 hitosYpf = [
                   { pueblo_cartel: 'Carcarañá', nombre_estacion: 'YPF Full Carcarañá', ruta: 'Autopista RN 9', km_cartel: 'Km 48', gnc: false, ev: true },
                   { pueblo_cartel: 'Leones', nombre_estacion: 'YPF Full Leones (Megaparador)', ruta: 'Autopista RN 9', km_cartel: 'Km 155', gnc: true, ev: true },
@@ -1558,15 +1601,11 @@
                 paradores = (plantilla.paradores || []).filter(p => !p.pueblo_cartel || (!p.pueblo_cartel.includes('San Pedro') && !p.ruta_corta.includes('Panamericana')));
               } else if (cKey === 'cuyo') {
                 rutaNombre = 'RN 33 (hacia Rufino) ➔ RN 7 (Autopista Serranías Puntanas hacia San Luis y Mendoza)';
-                peajesIda = 5500;
-                peajesDetalle = 'RN 33 (Venado Tuerto: ~$1.500) + RN 7 (Vicuña Mackenna: ~$1.500) + Peajes San Luis y Desaguadero (~$2.500). Total ida: ~$5.500 ARS (sin cabinas de peaje de Buenos Aires/AMBA).';
                 hitosYpf = (plantilla.hitos_ypf_cartel || []).filter(h => !h.pueblo_cartel.includes('Areco') && !h.pueblo_cartel.includes('Junín'));
                 paradores = (plantilla.paradores || []).filter(p => !p.pueblo_cartel.includes('Junín'));
               }
             } else if (esCordoba && cKey === 'cordillera_sur') {
               rutaNombre = 'RN 36 (Autovía Córdoba - Río Cuarto) ➔ RN 35 (Vicuña Mackenna - Realicó - Santa Rosa) ➔ RN 143 + RP 20 (Ruta del Desierto) ➔ RN 151 / RN 22 ➔ RN 237';
-              peajesIda = 4500;
-              peajesDetalle = 'Caminos de las Sierras (RN 36: ~$1.500) + Corredor RN 35 + Cipolletti/Neuquén (~$2.000). Sin peajes de PBA/AMBA. Total estimado por tramo: ~$4.500 ARS.';
               hitosYpf = [
                 { pueblo_cartel: 'Río Cuarto', nombre_estacion: 'YPF Full Río Cuarto', ruta: 'Autovía RN 36', km_cartel: 'Km 215', gnc: true, ev: true },
                 { pueblo_cartel: 'Vicuña Mackenna', nombre_estacion: 'YPF Full Vicuña Mackenna', ruta: 'RN 35 y RN 7', km_cartel: 'Km 310', gnc: true, ev: false },
@@ -1591,15 +1630,11 @@
               const origNombre = nOrig ? nOrig.nombre : origStr;
               const destNombre = nDest ? nDest.nombre : destStr;
               rutaNombre = 'Tramo ' + origNombre + ' ➔ ' + destNombre + ' (' + rutaLimpia + ')';
-              peajesIda = Math.max(1500, Math.round((distIda / 800.0) * 4500));
-              peajesDetalle = 'Cabinas troncales de peaje en ruta (~$' + peajesIda.toLocaleString('es-AR') + ' ARS por tramo). Sin peajes de CABA/AMBA.';
               hitosYpf = (plantilla.hitos_ypf_cartel || []).filter(h => !h.pueblo_cartel || !['Chivilcoy', '9 de Julio', 'Pehuajó', 'Chascomús', 'San Pedro', 'Zárate'].some(ex => h.pueblo_cartel.includes(ex)));
               paradores = (plantilla.paradores || []).filter(p => !p.pueblo_cartel || !['Chivilcoy', '9 de Julio', 'Pehuajó', 'Chascomús', 'San Pedro', 'Zárate'].some(ex => p.pueblo_cartel.includes(ex)));
             }
           } else {
-            peajesIda = Number(plantilla.peajes_ida_ars || 4500);
-            peajesDetalle = plantilla.peajes_detalle || '';
-            rutaNombre = plantilla.ruta_nombre || '';
+            rutaNombre = plantilla.ruta_nombre || rutaNombre;
           }
 
           const peajesTotal = peajesIda * 2;
@@ -1789,6 +1824,19 @@
           }
         }
         if (mapsBtn && base.maps_url) mapsBtn.href = base.maps_url;
+
+        // Sincronizar URL compartible con los parámetros activos del planificador
+        if (window.history && typeof window.history.replaceState === 'function') {
+          try {
+            const nextUrl = new URL(window.location.href);
+            nextUrl.searchParams.set('origen', origStr.slice(0, 60));
+            nextUrl.searchParams.set('destino', destStr.slice(0, 60));
+            nextUrl.searchParams.set('combustible', fuelKey);
+            nextUrl.searchParams.set('vehiculo', vehKey);
+            nextUrl.searchParams.set('pax', String(pax));
+            window.history.replaceState({}, '', nextUrl.toString());
+          } catch (_e) {}
+        }
 
         // 3. Actualizar Horario Ideal y Estaciones 24 hs
         const hs = base.horario_salida || {};

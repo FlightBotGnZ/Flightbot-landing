@@ -1311,14 +1311,21 @@
         // Monto de ahorro sincronizado con la tarifa de la salida visible en el carrusel
         let ahorroMontoTexto = '';
         const salidaRef = salidaActiva || {};
+        const fxAhorro = (typeof window.getTiposCambioVivos === 'function' ? window.getTiposCambioVivos() : null) || { usdArs: 1350 };
+        const usdArsAhorro = Number(fxAhorro.usdArs) > 100 ? Number(fxAhorro.usdArs) : 1350;
+        const mostrarAhorroUsd = currentMoneda === 'USD' || (!dest.es_cabotaje && currentMoneda === 'DEFAULT');
         if (dest.es_cabotaje) {
           const precioRefArs = Number(salidaRef.precio_ars) || Number(rel.precio_ars) || 95000;
           const ahorroArs = Math.round(precioRefArs * (ahorroPctNum / 100));
-          ahorroMontoTexto = `Ahorrás $ ${ahorroArs.toLocaleString('es-AR')}`;
+          ahorroMontoTexto = mostrarAhorroUsd
+            ? `Ahorrás US$ ${Math.max(1, Math.round(ahorroArs / usdArsAhorro)).toLocaleString('en-US')}`
+            : `Ahorrás $ ${ahorroArs.toLocaleString('es-AR')}`;
         } else {
           const precioRefUsd = Number(salidaRef.precio_usd) || Number(rel.precio_usd_num) || 500;
           const ahorroUsd = Math.round(precioRefUsd * (ahorroPctNum / 100));
-          ahorroMontoTexto = `Ahorrás US$ ${ahorroUsd}`;
+          ahorroMontoTexto = mostrarAhorroUsd
+            ? `Ahorrás US$ ${ahorroUsd.toLocaleString('en-US')}`
+            : `Ahorrás $ ${Math.round(ahorroUsd * usdArsAhorro).toLocaleString('es-AR')}`;
         }
 
         // 2. Barra de Escasez y Cupos restantes basada en cercanía real de salida y nivel de descuento
