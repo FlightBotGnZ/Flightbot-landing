@@ -105,7 +105,7 @@
       cursor: pointer;
     }
     .faq-filter-btn.active {
-      background-color: var(--brand-primary);
+      background: var(--brand-gradient);
       color: #ffffff;
       box-shadow: 0 4px 12px var(--brand-glow);
     }
@@ -133,20 +133,7 @@
       border-radius: 3px;
     }
   </style>
-
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('fb_theme_mode') || 'light';
-      const savedColor = 'aurora-mint';
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      document.documentElement.setAttribute('data-color', savedColor);
-    })();
-  </script>
-  <script src="js/guias-data.js" defer></script>
+  <script src="js/guias-kb.js?v=20261122" defer></script>
   <script src="js/chatbox.js" defer></script>
 
   <!-- Schema Estructurado JSON-LD FAQPage para Google -->
@@ -176,7 +163,7 @@
         "name": "¿Con qué frecuencia se actualizan las tarifas y alertas?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "El radar opera con un sondeo escalonado: las 8 rutas de mayor demanda se escanean cada 6 horas y el catálogo extendido cada 24 horas. Si una tarifa cae por debajo de su umbral récord, el bot dispara la alerta al instante."
+          "text": "El catálogo completo de 57 destinos se actualiza cada 3 horas mediante el explorador Aviasales/Travelpayouts, y las rutas activas en Radar SerpApi se auditan cada 48 horas con caché gratuita. Si una tarifa cae por debajo de tu precio objetivo, Rolli dispara la alerta al instante en Telegram."
         }
       },
       {
@@ -184,7 +171,7 @@
         "name": "¿Mis datos y tarjetas en la Billetera están seguros?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Totalmente. La Billetera funciona en modo Offline-First con almacenamiento exclusivamente local en tu navegador (LocalStorage). FlightBot jamás envía ni almacena números de tarjeta, CVV ni datos bancarios en servidores externos."
+          "text": "Totalmente. La Billetera funciona en modo Offline-First en tu navegador con cifrado opcional real AES-256-GCM + PBKDF2 protegido por PIN y botón de purga rápida 'Restablecer Bóveda' para computadoras compartidas. FlightBot jamás envía ni almacena tus PNRs ni tarjetas en servidores externos."
         }
       },
       {
@@ -522,11 +509,11 @@
           </span>
         </summary>
         <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
-          El radar utiliza una arquitectura de sondeo escalonado:
+          El radar combina actualización frecuente y caché inteligente para maximizar frescura a costo cero:
           <ul class="list-disc pl-5 mt-2 space-y-1">
-            <li><strong>Top <span data-fb-stat="rutas_top">8</span> Rutas de Alta Demanda:</strong> Escaneadas cada 6 horas (Bariloche, Río de Janeiro, Miami, Madrid, Mendoza, Iguazú, Cancún y Punta Cana).</li>
-            <li><strong>Catálogo Extendido:</strong> Las restantes <span data-fb-stat="rutas_secundarias">49</span> rutas secundarias y de largo radio se sincronizan cada 24 horas.</li>
-            <li><strong>Registro Inteligente de 48 hs:</strong> Protege la velocidad de carga para que las consultas de usuarios abran en milisegundos.</li>
+            <li><strong>Explorador Unificado cada 3 horas:</strong> Los <span data-fb-stat="destinos">57</span> destinos del catálogo público se refrescan automáticamente cada 3 horas con tarifas verificadas de Travelpayouts / Aviasales.</li>
+            <li><strong>Radar Profundo cada 48 horas y Caché Gratuita:</strong> Las rutas monitoreadas con SerpApi rotan automáticamente su ventana de fechas y sirven resultados cacheados durante 48 hs sin consumir fichas.</li>
+            <li><strong>Dólar en vivo (DolarAPI):</strong> La conversión entre ARS, USD y EUR se sincroniza automáticamente cada 30 minutos con el Dólar MEP y Euro vigentes.</li>
           </ul>
           <p class="mt-2 text-xs dark:text-slate-400 text-slate-500">
             <strong>Importante:</strong> Los valores publicados en la web corresponden al último sondeo del radar y funcionan como referencia orientativa. Dado que la disponibilidad aérea varía minuto a minuto, el importe definitivo se confirma siempre al hacer clic en Google Flights, Kiwi, Despegar o la aerolínea emisora.
@@ -546,7 +533,10 @@
           </span>
         </summary>
         <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
-          <strong>100% privados y locales.</strong> La Billetera funciona bajo arquitectura <em>Offline-First</em> utilizando el almacenamiento local (LocalStorage) de tu propio dispositivo. FlightBot jamás envía ni almacena tus números de reserva, códigos PNR, pasaportes ni tarjetas en servidores externos. Funciona sin internet incluso en pleno vuelo o en zonas de aeropuerto sin señal.
+          <strong>100% privados y locales.</strong> La Billetera funciona bajo arquitectura <em>Offline-First (PWA)</em> directamente en tu navegador, con <strong>cifrado real opcional AES-256-GCM + PBKDF2 protegido por PIN</strong>. FlightBot jamás envía ni almacena tus números de reserva, códigos PNR ni tarjetas en servidores externos, y funciona incluso en modo avión.
+          <p class="mt-2 text-xs dark:text-amber-300/90 text-amber-800">
+            <strong>Recomendación en equipos compartidos:</strong> Si accedés desde una computadora pública (hotel o cibercafé), no guardes datos permanentes y utilizá el botón <strong>"Restablecer / Purgar Bóveda"</strong> antes de cerrar la sesión.
+          </p>
         </div>
       </details>
 
@@ -623,7 +613,7 @@
           </span>
         </summary>
         <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
-          Cada una de las <a href="/guias/" class="text-blue-600 hover:underline font-bold"><span data-fb-stat="guias">57</span> guías de destino</a> está redactada por expertos locales e incluye: análisis de microclimas mes a mes, presupuesto diario estimado por persona (mochilero, medio y confort), transporte desde el aeropuerto, requisitos migratorios, mejores barrios para alojarse y consejos indispensables de seguridad.
+          Cada una de las <a href="/guias" class="text-blue-600 hover:underline font-bold"><span data-fb-stat="guias">57</span> guías de destino</a> reúne información práctica verificada para viajeros argentinos: atractivos imperdibles, clima por estación (Verano, Otoño, Invierno y Primavera), gastronomía típica, escapadas cercanas, comparativa de transporte local, mejores barrios para alojarse, requisitos migratorios y consejos de ahorro y seguridad.
         </div>
       </details>
 
@@ -639,12 +629,12 @@
           </span>
         </summary>
         <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
-          En nuestra sección de <a href="/#promos-portales" class="text-blue-600 hover:underline font-bold">Promos &amp; Salas VIP</a> detallamos los programas vigentes para Argentina (Visa Airport Companion, DragonPass, Mastercard Airport Experiences y Priority Pass). Encontrarás qué bancos otorgan pases bonificados anuales (ej: Santander Black, Galicia Eminent, BBVA Premium World) y qué costo tiene invitar acompañantes.
+          En nuestra sección de <a href="/billetera" class="text-blue-600 hover:underline font-bold">Billetera · Tarjetas &amp; Salas VIP</a> detallamos los programas vigentes para Argentina (Visa Airport Companion, DragonPass, Mastercard Airport Experiences y Priority Pass). Encontrarás qué bancos otorgan pases bonificados anuales (ej: Santander Black, Galicia Eminent, BBVA Premium World) y qué costo tiene invitar acompañantes.
         </div>
       </details>
 
       <!-- FAQ 10: Impuestos y Cotizaciones -->
-      <details class="faq-item group dark:bg-slate-900/80 bg-white/90 backdrop-blur-md rounded-3xl border dark:border-slate-800/80 border-slate-200/80 shadow-md hover:border-blue-500/40 hover:shadow-xl transition-all duration-300 overflow-hidden [&_summary::-webkit-details-marker]:hidden" data-category="billetera">
+      <details class="faq-item group dark:bg-slate-900/80 bg-white/90 backdrop-blur-md rounded-3xl border dark:border-slate-800/80 border-slate-200/80 shadow-md hover:border-blue-500/40 hover:shadow-xl transition-all duration-300 overflow-hidden [&_summary::-webkit-details-marker]:hidden" data-category="pagos">
         <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-base sm:text-lg dark:text-white text-slate-900 select-none hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
           <span class="flex items-center gap-3">
             <span class="text-blue-600 font-mono text-sm">10.</span>
@@ -656,6 +646,26 @@
         </summary>
         <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
           Las tarifas aéreas internacionales se cotizan en dólares estadounidenses oficiales con referencia a su equivalente en pesos para emisión local, considerando las percepciones fiscales vigentes. Te mostramos siempre la tarifa final transparente para que no te encuentres con sorpresas desagradables al momento de pagar en la aerolínea.
+        </div>
+      </details>
+
+      <!-- FAQ 11: Fichas semanales, Alertas por Precio Objetivo, Mini App y Modo Inline -->
+      <details class="faq-item group dark:bg-slate-900/80 bg-white/90 backdrop-blur-md rounded-3xl border dark:border-slate-800/80 border-slate-200/80 shadow-md hover:border-blue-500/40 hover:shadow-xl transition-all duration-300 overflow-hidden [&_summary::-webkit-details-marker]:hidden" data-category="radar">
+        <summary class="flex items-center justify-between p-5 sm:p-6 cursor-pointer font-bold text-base sm:text-lg dark:text-white text-slate-900 select-none hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="text-blue-600 font-mono text-sm">11.</span>
+            <span class="faq-question">¿Cómo funcionan las fichas semanales, alertas por precio objetivo y el Modo Inline en Telegram?</span>
+          </span>
+          <span class="w-8 h-8 rounded-full dark:bg-slate-800 bg-slate-100 flex items-center justify-center shrink-0 text-slate-500 group-open:rotate-180 transition-transform duration-200">
+            <svg class="w-4 h-4 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </span>
+        </summary>
+        <div class="faq-answer px-5 sm:px-6 pb-6 pt-1 text-sm sm:text-base dark:text-slate-300 text-slate-600 leading-relaxed border-t dark:border-slate-800/80 border-slate-100">
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Cuota semanal gratuita con rollover:</strong> Cada cuenta gratuita recibe <strong>4 fichas semanales</strong> (recarga los lunes 00:00 UTC) con acumulación de sobrantes hasta <strong>6 fichas</strong>. Las consultas cacheadas en 48 hs y el catálogo del Radar no consumen fichas (costo 0).</li>
+            <li><strong>Alertas por Precio Objetivo (<code>/alerta_precio</code>):</strong> Fijás el importe máximo en USD que querés pagar por un destino y Rolli te avisa apenas baja de ese umbral.</li>
+            <li><strong>Telegram Mini App y Modo Inline:</strong> Podés abrir FlightBot nativo dentro de Telegram desde el botón <em>"✈️ Abrir App"</em> o escribir <code>@GnZFlightBot miami</code> (o <code>dolar</code>, <code>bariloche</code>) en cualquier chat o grupo para compartir tarjetas de tarifas al instante.</li>
+          </ul>
         </div>
       </details>
 
@@ -844,63 +854,7 @@
       if (modal) modal.classList.add('hidden'), modal.classList.remove('flex');
     };
 
-    // Motor de Temas
-    function toggleMobileNav(force) {
-      const drawer = document.getElementById('mobile-nav-drawer');
-      const iconMenu = document.getElementById('nav-icon-menu');
-      const iconClose = document.getElementById('nav-icon-close');
-      if (!drawer) return;
-      const isClosed = drawer.classList.contains('hidden');
-      const open = force !== undefined ? force : isClosed;
-      if (open) {
-        drawer.classList.remove('hidden');
-        if (iconMenu) iconMenu.classList.add('hidden');
-        if (iconClose) iconClose.classList.remove('hidden');
-      } else {
-        drawer.classList.add('hidden');
-        if (iconMenu) iconMenu.classList.remove('hidden');
-        if (iconClose) iconClose.classList.add('hidden');
-      }
-    }
-
-    function setThemeColor(col) {
-      document.documentElement.setAttribute('data-color', col);
-      localStorage.setItem('fb_theme_color', col);
-      updateThemeControls();
-    }
-
-    function toggleThemeMode() {
-      const isDark = document.documentElement.classList.contains('dark');
-      if (isDark) {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('fb_theme_mode', 'light');
-      } else {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('fb_theme_mode', 'dark');
-      }
-      updateThemeControls();
-    }
-
-    function updateThemeControls() {
-      const col = document.documentElement.getAttribute('data-color') || 'blue';
-      const isDark = document.documentElement.classList.contains('dark');
-      const btnR = document.getElementById('theme-btn-ruby');
-      const btnB = document.getElementById('theme-btn-blue');
-      const modeIcon = document.getElementById('theme-mode-icon');
-
-      if (btnR && btnB) {
-        if (col === 'ruby') {
-          btnR.className = "w-4 h-4 rounded-full bg-blue-600 border-2 border-white dark:border-slate-900 transition-all scale-110 shadow-xs focus:outline-none";
-          btnB.className = "w-4 h-4 rounded-full bg-blue-600 border-2 border-transparent transition-all opacity-50 hover:opacity-100 focus:outline-none";
-        } else {
-          btnB.className = "w-4 h-4 rounded-full bg-blue-600 border-2 border-white dark:border-slate-900 transition-all scale-110 shadow-xs focus:outline-none";
-          btnR.className = "w-4 h-4 rounded-full bg-blue-600 border-2 border-transparent transition-all opacity-50 hover:opacity-100 focus:outline-none";
-        }
-      }
-      if (modeIcon) {
-        modeIcon.textContent = isDark ? '🌙' : '☀️';
-      }
-    }
+    // Motor de temas y menú móvil delegados a /js/theme.js (evita colisiones inline)
 
     function actualizarContadoresFaq() {
       const counts = { todas: items.length };

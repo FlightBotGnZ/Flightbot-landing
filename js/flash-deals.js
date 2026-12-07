@@ -77,8 +77,9 @@
           }
         } else {
           if (rMinRaw.includes('€') || rMaxRaw.includes('€')) {
-            rMin = Math.round(rMin * 1.09);
-            rMax = Math.round(rMax * 1.09);
+            const fxEurUsd = (globalScope.getTiposCambioVivos && globalScope.getTiposCambioVivos().eurUsd) || 1.08;
+            rMin = Math.round(rMin * fxEurUsd);
+            rMax = Math.round(rMax * fxEurUsd);
           }
           if (rMin < 10000) {
             avgRef = (rMin + rMax) / 2;
@@ -98,11 +99,35 @@
       const codeCountry = String(dest.codigo_pais || 'ar').toLowerCase().replace(/[^a-z]/g, '').slice(0, 2) || 'ar';
       const iataShort = String(dest.iata || '').split('/')[0].trim().slice(0, 4).toUpperCase();
       const noches = Number(op.noches || 7);
-      const fechas = String(op.fechas_texto || op.fechas || 'Fechas flexibles');
-      const aerolinea = String(op.aerolinea || 'Aerolínea');
-      const priceLabel = isCabotaje ? formatArs(currPrice) : ('US$ ' + Math.round(currPrice).toLocaleString('en-US'));
 
-      // Calcular antigüedad real hasta el momento actual para ser 100% transparentes
+      // Descartar automáticamente vuelos con fecha de salida pasada
+      const hoyIso = new Date().toISOString().slice(0, 10);
+      if (op.fecha_ida && /^\d{4}-\d{2}-\d{2}$/.test(String(op.fecha_ida)) && String(op.fecha_ida) < hoyIso) {
+        continue;
+      }
+
+      // Formatear fechas consistentemente desde fecha_ida / fecha_vuelta si existen
+      const mesesCortos = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+      let fechas = String(op.fechas_texto || op.fechas || 'Fechas flexibles');
+      if (op.fecha_ida && /^\d{4}-\d{2}-\d{2}$/.test(String(op.fecha_ida))) {
+        const p1 = String(op.fecha_ida).split('-');
+        const m1 = mesesCortos[Math.max(0, parseInt(p1[1], 10) - 1)] || p1[1];
+        if (op.fecha_vuelta && /^\d{4}-\d{2}-\d{2}$/.test(String(op.fecha_vuelta))) {
+          const p2 = String(op.fecha_vuelta).split('-');
+          const m2 = mesesCortos[Math.max(0, parseInt(p2[1], 10) - 1)] || p2[1];
+          fechas = p1[2] + ' ' + m1 + ' - ' + p2[2] + ' ' + m2 + ' ' + p2[0];
+        } else {
+          fechas = p1[2] + ' ' + m1;
+        }
+      }
+      const aerolinea = String(op.aerolinea || 'Aerolínea');
+      if (aerolinea.toLowerCase().includes('flybondi')) continue;
+      const nativePriceLabel = isCabotaje ? formatArs(currPrice) : ('US$ ' + Math.round(currPrice).toLocaleString('en-US'));
+      const priceLabel = (typeof globalScope.formatearPrecioMoneda === 'function')
+        ? globalScope.formatearPrecioMoneda(nativePriceLabel, dest)
+        : nativePriceLabel;
+
+      // Calcular antigüedad real hasta el momento actual y auto-expirar ofertas > 7 días (priorizando <= 72h)
       let hoursAgo = null;
       if (op.found_at) {
         const rawFound = String(op.found_at).trim();
@@ -115,6 +140,7 @@
       if (hoursAgo === null && typeof op.antiguedad_hs === 'number' && Number.isFinite(op.antiguedad_hs)) {
         hoursAgo = Math.max(0, op.antiguedad_hs);
       }
+      if (hoursAgo === null || hoursAgo > 168) continue;
 
       let foundAgeShort = 'Recién detectada';
       let foundAgeLabel = 'Oferta encontrada hace instantes · sujeta a cambio';
@@ -147,12 +173,16 @@
         foundAgeShort: foundAgeShort,
         antiguedad: foundAgeLabel,
         pctDiscount: pctDiscount,
-        posPct: posPct
+        posPct: posPct,
+        hoursAgo: hoursAgo
       });
     }
 
-    // Ordenar: mayor descuento porcentual real primero; a igualdad, menor posicion_pct en el termómetro
+    // Priorizar ofertas frescas (<= 72h), luego mayor descuento porcentual y menor posicion_pct
     scored.sort(function (a, b) {
+      const aFresh = a.hoursAgo <= 72 ? 0 : 1;
+      const bFresh = b.hoursAgo <= 72 ? 0 : 1;
+      if (aFresh !== bFresh) return aFresh - bFresh;
       if (b.pctDiscount !== a.pctDiscount) return b.pctDiscount - a.pctDiscount;
       return a.posPct - b.posPct;
     });
@@ -232,6 +262,10 @@
       document.addEventListener('DOMContentLoaded', renderTopDealsOnHome);
     } else {
       renderTopDealsOnHome();
+    }
+    if (typeof globalScope.addEventListener === 'function') {
+      globalScope.addEventListener('flightbot:fxUpdate', renderTopDealsOnHome);
+      globalScope.addEventListener('flightbot:currencyChange', renderTopDealsOnHome);
     }
   }
 

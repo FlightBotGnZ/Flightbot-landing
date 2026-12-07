@@ -68,8 +68,9 @@
     let rMax = parseRangeNumeric(rMaxRaw);
 
     if (!isCabotaje && (rMinRaw.indexOf('€') !== -1 || rMaxRaw.indexOf('€') !== -1)) {
-      rMin = Math.round(rMin * 1.09);
-      rMax = Math.round(rMax * 1.09);
+      const fxEurUsd = (globalScope.getTiposCambioVivos && globalScope.getTiposCambioVivos().eurUsd) || 1.08;
+      rMin = Math.round(rMin * fxEurUsd);
+      rMax = Math.round(rMax * fxEurUsd);
     }
 
     const validRange = isCabotaje

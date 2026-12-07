@@ -161,7 +161,7 @@
     "salidas_reales_cazadas": {
       "iata": "BRC",
       "ciudad": "Bariloche & Región de los Lagos",
-      "actualizado_at": "2026-12-05T11:37:44.826460+00:00",
+      "actualizado_at": "2026-12-07T19:13:40.465653+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -384,7 +384,7 @@
     "salidas_reales_cazadas": {
       "iata": "COR",
       "ciudad": "Córdoba & Sierras",
-      "actualizado_at": "2026-12-05T11:38:00.896398+00:00",
+      "actualizado_at": "2026-12-07T19:13:56.524859+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -602,7 +602,7 @@
     "salidas_reales_cazadas": {
       "iata": "FTE",
       "ciudad": "El Calafate & Glaciares",
-      "actualizado_at": "2026-12-05T11:38:16.954671+00:00",
+      "actualizado_at": "2026-12-07T19:14:12.583926+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -708,12 +708,12 @@
         "puesto": "🥉",
         "aerolinea": "Aerolíneas Argentinas",
         "escalas": "Directo (AEP ➔ JUJ)",
-        "fechas": "19 Ene - 26 Ene 2027",
+        "fechas": "13 Abr - 20 Abr 2027",
         "noches": 7,
         "precio": "$ 191.094 ARS (US$ 115 aprox)",
         "destacado": "Excelente puntualidad",
-        "fecha_ida": "2027-01-19",
-        "fecha_vuelta": "2027-01-26",
+        "fecha_ida": "2027-04-13",
+        "fecha_vuelta": "2027-04-20",
         "actualizado_en_vivo": true,
         "precio_ars": 191094,
         "precio_usd": 115
@@ -823,7 +823,7 @@
     "salidas_reales_cazadas": {
       "iata": "JUJ",
       "ciudad": "Jujuy & Quebrada de Humahuaca",
-      "actualizado_at": "2026-12-05T11:38:32.972451+00:00",
+      "actualizado_at": "2026-12-07T19:14:28.661110+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1039,7 +1039,7 @@
     "salidas_reales_cazadas": {
       "iata": "MDZ",
       "ciudad": "Mendoza & Valle de Uco",
-      "actualizado_at": "2026-12-05T11:38:48.990916+00:00",
+      "actualizado_at": "2026-12-07T19:14:44.718106+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1263,7 +1263,7 @@
     "salidas_reales_cazadas": {
       "iata": "NQN",
       "ciudad": "Neuquén & Alto Valle",
-      "actualizado_at": "2026-12-05T11:39:05.057458+00:00",
+      "actualizado_at": "2026-12-07T19:15:00.775312+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1348,12 +1348,12 @@
         "puesto": "🥈",
         "aerolinea": "JetSMART",
         "escalas": "Directo (AEP ➔ IGR)",
-        "fechas": "19 Ene - 24 Ene 2027",
+        "fechas": "13 Abr - 18 Abr 2027",
         "noches": 5,
         "precio": "$ 153.852 ARS (US$ 93 aprox)",
         "destacado": "Vuelo directo de 1h 50m",
-        "fecha_ida": "2027-01-19",
-        "fecha_vuelta": "2027-01-24",
+        "fecha_ida": "2027-04-13",
+        "fecha_vuelta": "2027-04-18",
         "actualizado_en_vivo": true,
         "precio_ars": 153852,
         "precio_usd": 93
@@ -1478,7 +1478,7 @@
     "salidas_reales_cazadas": {
       "iata": "IGR",
       "ciudad": "Puerto Iguazú & Triple Frontera",
-      "actualizado_at": "2026-12-05T11:39:21.076060+00:00",
+      "actualizado_at": "2026-12-07T19:15:16.829388+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1697,7 +1697,7 @@
     "salidas_reales_cazadas": {
       "iata": "REL",
       "ciudad": "Puerto Madryn & Península Valdés",
-      "actualizado_at": "2026-12-05T11:39:37.535741+00:00",
+      "actualizado_at": "2026-12-07T19:15:32.850697+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -1913,7 +1913,7 @@
     "salidas_reales_cazadas": {
       "iata": "SLA",
       "ciudad": "Salta & Valles Calchaquíes",
-      "actualizado_at": "2026-12-05T11:39:53.593024+00:00",
+      "actualizado_at": "2026-12-07T19:15:48.910901+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2129,7 +2129,7 @@
     "salidas_reales_cazadas": {
       "iata": "CPC",
       "ciudad": "San Martín de los Andes & Chapelco",
-      "actualizado_at": "2026-12-05T11:40:09.673309+00:00",
+      "actualizado_at": "2026-12-07T19:16:04.967449+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2202,12 +2202,12 @@
         "puesto": "🥇",
         "aerolinea": "JetSMART",
         "escalas": "Directo (AEP ➔ USH)",
-        "fechas": "29 Dic - 03 Ene 2029",
+        "fechas": "23 Mar - 28 Mar 2027",
         "noches": 5,
         "precio": "$ 215.209 ARS (US$ 130 aprox)",
         "destacado": "Tarifa récord más baja",
-        "fecha_ida": "2028-12-29",
-        "fecha_vuelta": "2029-01-03",
+        "fecha_ida": "2027-03-23",
+        "fecha_vuelta": "2027-03-28",
         "actualizado_en_vivo": true,
         "precio_ars": 215209,
         "precio_usd": 130
@@ -2345,7 +2345,7 @@
     "salidas_reales_cazadas": {
       "iata": "USH",
       "ciudad": "Ushuaia & Tierra del Fuego",
-      "actualizado_at": "2026-12-05T11:40:25.728907+00:00",
+      "actualizado_at": "2026-12-07T19:16:21.023507+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2568,7 +2568,7 @@
     "salidas_reales_cazadas": {
       "iata": "FLN",
       "ciudad": "Florianópolis & Ilha da Magia",
-      "actualizado_at": "2026-12-05T11:40:41.796386+00:00",
+      "actualizado_at": "2026-12-07T19:16:37.401422+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2787,7 +2787,7 @@
     "salidas_reales_cazadas": {
       "iata": "MCZ",
       "ciudad": "Maceió & Maragogi (Caribe Brasileño)",
-      "actualizado_at": "2026-12-05T11:40:57.852551+00:00",
+      "actualizado_at": "2026-12-07T19:16:53.459627+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -2997,7 +2997,7 @@
     "salidas_reales_cazadas": {
       "iata": "NAT",
       "ciudad": "Natal & Praia da Pipa",
-      "actualizado_at": "2026-12-05T11:41:13.931396+00:00",
+      "actualizado_at": "2026-12-07T19:17:09.517316+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3215,7 +3215,7 @@
     "salidas_reales_cazadas": {
       "iata": "REC",
       "ciudad": "Recife & Porto de Galinhas",
-      "actualizado_at": "2026-12-05T11:41:29.987978+00:00",
+      "actualizado_at": "2026-12-07T19:17:25.572613+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3432,7 +3432,7 @@
     "salidas_reales_cazadas": {
       "iata": "GIG",
       "ciudad": "Río de Janeiro",
-      "actualizado_at": "2026-12-05T11:41:46.056323+00:00",
+      "actualizado_at": "2026-12-07T19:17:41.662872+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3653,7 +3653,7 @@
     "salidas_reales_cazadas": {
       "iata": "SSA",
       "ciudad": "Salvador de Bahía & Costa dos Coqueiros",
-      "actualizado_at": "2026-12-05T11:42:02.074954+00:00",
+      "actualizado_at": "2026-12-07T19:17:57.719120+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -3874,7 +3874,7 @@
     "salidas_reales_cazadas": {
       "iata": "SCL",
       "ciudad": "Santiago de Chile & Cordillera",
-      "actualizado_at": "2026-12-05T11:42:18.146145+00:00",
+      "actualizado_at": "2026-12-07T19:18:13.774781+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4094,7 +4094,7 @@
     "salidas_reales_cazadas": {
       "iata": "ADZ",
       "ciudad": "San Andrés & Mar de 7 Colores",
-      "actualizado_at": "2026-12-05T11:42:34.203400+00:00",
+      "actualizado_at": "2026-12-07T19:18:29.831753+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4280,7 +4280,7 @@
     "salidas_reales_cazadas": {
       "iata": "CTG",
       "ciudad": "Cartagena de Indias & Islas del Rosario",
-      "actualizado_at": "2026-12-05T11:42:50.224982+00:00",
+      "actualizado_at": "2026-12-07T19:18:45.891599+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4491,7 +4491,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUZ",
       "ciudad": "Cusco & Machu Picchu",
-      "actualizado_at": "2026-12-05T11:43:06.293261+00:00",
+      "actualizado_at": "2026-12-07T19:19:01.910015+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4565,12 +4565,12 @@
         "puesto": "Top 1",
         "aerolinea": "American Airlines (Directo)",
         "escalas": "Directo sin escalas (10h 45m)",
-        "fechas": "22 Dic - 06 Ene 2029",
+        "fechas": "16 Mar - 31 Mar 2027",
         "noches": 15,
         "precio": "US$ 750 (aprox. $ 1.244.550 ARS)",
         "destacado": true,
-        "fecha_ida": "2028-12-22",
-        "fecha_vuelta": "2029-01-06",
+        "fecha_ida": "2027-03-16",
+        "fecha_vuelta": "2027-03-31",
         "actualizado_en_vivo": true,
         "precio_ars": 1244550,
         "precio_usd": 750
@@ -4711,7 +4711,7 @@
     "salidas_reales_cazadas": {
       "iata": "JFK / EWR",
       "ciudad": "Nueva York (Manhattan & Broadway)",
-      "actualizado_at": "2026-12-05T11:43:54.341468+00:00",
+      "actualizado_at": "2026-12-07T19:19:49.994759+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -4927,7 +4927,7 @@
     "salidas_reales_cazadas": {
       "iata": "MIA",
       "ciudad": "Miami & Sur de Florida",
-      "actualizado_at": "2026-12-05T11:44:10.390364+00:00",
+      "actualizado_at": "2026-12-07T19:20:06.050223+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5148,7 +5148,7 @@
     "salidas_reales_cazadas": {
       "iata": "MCO",
       "ciudad": "Orlando (Disney & Universal)",
-      "actualizado_at": "2026-12-05T11:44:26.455326+00:00",
+      "actualizado_at": "2026-12-07T19:20:22.068949+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5358,7 +5358,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUN",
       "ciudad": "Cancún & Riviera Maya",
-      "actualizado_at": "2026-12-05T11:44:42.501023+00:00",
+      "actualizado_at": "2026-12-07T19:20:38.129654+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5432,9 +5432,9 @@
         "puesto": "🥇",
         "aerolinea": "Avianca / Copa",
         "escalas": "1 escala (BOG / PTY)",
-        "fechas": "24 Dic - 11 Ene 2029",
-        "fecha_ida": "2028-12-24",
-        "fecha_vuelta": "2029-01-11",
+        "fechas": "18 Mar - 05 Abr 2027",
+        "fecha_ida": "2027-03-18",
+        "fecha_vuelta": "2027-04-05",
         "noches": 18,
         "precio": "US$ 750 (aprox. $ 1.244.550 ARS)",
         "destacado": "Tarifa récord",
@@ -5550,7 +5550,7 @@
     "salidas_reales_cazadas": {
       "iata": "MEX",
       "ciudad": "Ciudad de México (CDMX) & Teotihuacán",
-      "actualizado_at": "2026-12-05T11:44:58.567642+00:00",
+      "actualizado_at": "2026-12-07T19:20:54.184795+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5795,7 +5795,7 @@
     "salidas_reales_cazadas": {
       "iata": "PUJ",
       "ciudad": "Punta Cana",
-      "actualizado_at": "2026-12-05T11:45:14.593911+00:00",
+      "actualizado_at": "2026-12-07T19:21:10.375656+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -5991,11 +5991,11 @@
       "subtitulo": "Salida en 7 días · Detectado por Rolli hace 7 hs",
       "aerolinea": "Wingie",
       "escalas": "1 escala corta",
-      "fechas": "12 Dic - 19 Dic 2026",
-      "fecha_ida": "2026-12-12",
-      "fecha_vuelta": "2026-12-19",
-      "noches": 7,
-      "dias_para_el_vuelo": 7,
+      "fechas": "16 May - 22 May 2027",
+      "fecha_ida": "2027-05-16",
+      "fecha_vuelta": "2027-05-22",
+      "noches": 6,
+      "dias_para_el_vuelo": 161,
       "precio": "US$ 681",
       "precio_usd": "aprox. $ 1.130.100 ARS",
       "precio_ars": 1130100,
@@ -6012,7 +6012,7 @@
     "salidas_reales_cazadas": {
       "iata": "AUA",
       "ciudad": "Aruba (Caribe Holandés)",
-      "actualizado_at": "2026-12-05T11:45:30.669131+00:00",
+      "actualizado_at": "2026-12-07T19:21:26.442558+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6204,7 +6204,7 @@
     "salidas_reales_cazadas": {
       "iata": "CUR",
       "ciudad": "Curazao & Willemstad",
-      "actualizado_at": "2026-12-05T11:45:46.726933+00:00",
+      "actualizado_at": "2026-12-07T19:21:42.498772+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6418,7 +6418,7 @@
     "salidas_reales_cazadas": {
       "iata": "HAV",
       "ciudad": "La Habana & Playas de Varadero",
-      "actualizado_at": "2026-12-05T11:46:18.799409+00:00",
+      "actualizado_at": "2026-12-07T19:22:14.576444+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6490,7 +6490,7 @@
       "antiguedad_hs": 35.7,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 22,
-      "precio_promedio_7d": 956,
+      "precio_promedio_7d": 957,
       "ahorro_porcentaje": "22% OFF"
     },
     "historial_precios": [
@@ -6636,7 +6636,7 @@
     "salidas_reales_cazadas": {
       "iata": "PTY",
       "ciudad": "Ciudad de Panamá, San Blas & Bocas del Toro",
-      "actualizado_at": "2026-12-05T11:46:34.818488+00:00",
+      "actualizado_at": "2026-12-07T19:22:30.596424+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -6741,9 +6741,9 @@
         "puesto": "🥈",
         "aerolinea": "Copa Airlines",
         "escalas": "1 escala rápida (PTY)",
-        "fechas": "18 Feb - 28 Feb 2027",
-        "fecha_ida": "2027-02-18",
-        "fecha_vuelta": "2027-02-28",
+        "fechas": "13 May - 23 May 2027",
+        "fecha_ida": "2027-05-13",
+        "fecha_vuelta": "2027-05-23",
         "noches": 10,
         "precio": "US$ 788 (aprox. $ 1.307.607 ARS)",
         "destacado": "Conexión ágil",
@@ -6845,7 +6845,7 @@
     "salidas_reales_cazadas": {
       "iata": "SJO",
       "ciudad": "Costa Rica: Volcán Arenal, Manuel Antonio & Guanacaste",
-      "actualizado_at": "2026-12-05T11:47:06.850314+00:00",
+      "actualizado_at": "2026-12-07T19:23:02.675218+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7089,7 +7089,7 @@
     "salidas_reales_cazadas": {
       "iata": "MAD",
       "ciudad": "Madrid",
-      "actualizado_at": "2026-12-05T11:47:22.870867+00:00",
+      "actualizado_at": "2026-12-07T19:23:18.695833+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7314,7 +7314,7 @@
     "salidas_reales_cazadas": {
       "iata": "BCN",
       "ciudad": "Barcelona & Costa Brava",
-      "actualizado_at": "2026-12-05T11:47:38.931724+00:00",
+      "actualizado_at": "2026-12-07T19:23:34.765090+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7511,7 +7511,7 @@
     "salidas_reales_cazadas": {
       "iata": "LIS",
       "ciudad": "Lisboa, Sintra & Oporto",
-      "actualizado_at": "2026-12-05T11:48:42.995852+00:00",
+      "actualizado_at": "2026-12-07T19:24:38.865228+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7755,7 +7755,7 @@
     "salidas_reales_cazadas": {
       "iata": "FCO",
       "ciudad": "Roma",
-      "actualizado_at": "2026-12-05T11:48:59.038856+00:00",
+      "actualizado_at": "2026-12-07T19:24:54.923344+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -7980,7 +7980,7 @@
     "salidas_reales_cazadas": {
       "iata": "CDG",
       "ciudad": "París & Île-de-France",
-      "actualizado_at": "2026-12-05T11:49:47.123498+00:00",
+      "actualizado_at": "2026-12-07T19:25:42.971708+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8201,7 +8201,7 @@
     "salidas_reales_cazadas": {
       "iata": "LHR",
       "ciudad": "Londres",
-      "actualizado_at": "2026-12-05T11:50:35.218662+00:00",
+      "actualizado_at": "2026-12-07T19:26:31.230873+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8422,12 +8422,12 @@
       "antiguedad_hs": null,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 23,
-      "precio_promedio_7d": 1241
+      "precio_promedio_7d": 1240
     },
     "salidas_reales_cazadas": {
       "iata": "BER",
       "ciudad": "Berlín & Cultura Vanguardista",
-      "actualizado_at": "2026-12-05T11:50:51.278774+00:00",
+      "actualizado_at": "2026-12-07T19:26:47.273581+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8643,7 +8643,7 @@
     "salidas_reales_cazadas": {
       "iata": "FRA",
       "ciudad": "Frankfurt (Hub Alemania)",
-      "actualizado_at": "2026-12-05T11:51:07.336217+00:00",
+      "actualizado_at": "2026-12-07T19:27:03.352336+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -8831,7 +8831,7 @@
     "salidas_reales_cazadas": {
       "iata": "AMS",
       "ciudad": "Ámsterdam",
-      "actualizado_at": "2026-12-05T11:51:23.390921+00:00",
+      "actualizado_at": "2026-12-07T19:27:19.410327+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9044,7 +9044,7 @@
     "salidas_reales_cazadas": {
       "iata": "ATH",
       "ciudad": "Atenas & Islas Griegas",
-      "actualizado_at": "2026-12-05T11:51:39.483808+00:00",
+      "actualizado_at": "2026-12-07T19:27:35.481607+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9260,7 +9260,7 @@
     "salidas_reales_cazadas": {
       "iata": "OSL",
       "ciudad": "Oslo & Fiordos Noruegos",
-      "actualizado_at": "2026-12-05T11:51:55.517345+00:00",
+      "actualizado_at": "2026-12-07T19:27:51.558232+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9476,7 +9476,7 @@
     "salidas_reales_cazadas": {
       "iata": "KEF",
       "ciudad": "Reikiavik & Auroras Boreales",
-      "actualizado_at": "2026-12-05T11:52:11.573618+00:00",
+      "actualizado_at": "2026-12-07T19:28:07.646177+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9659,12 +9659,12 @@
       "antiguedad_hs": 31.8,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 42,
-      "precio_promedio_7d": 1304
+      "precio_promedio_7d": 1299
     },
     "salidas_reales_cazadas": {
       "iata": "IST",
       "ciudad": "Estambul",
-      "actualizado_at": "2026-12-05T11:52:27.592301+00:00",
+      "actualizado_at": "2026-12-07T19:28:23.881163+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9855,12 +9855,12 @@
       "antiguedad_hs": 26.1,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 43,
-      "precio_promedio_7d": 1320
+      "precio_promedio_7d": 1316
     },
     "salidas_reales_cazadas": {
       "iata": "DXB",
       "ciudad": "Dubái",
-      "actualizado_at": "2026-12-05T11:52:43.666298+00:00",
+      "actualizado_at": "2026-12-07T19:28:39.900041+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -9939,9 +9939,9 @@
         "puesto": "🥇",
         "aerolinea": "Qatar Airways / Emirates",
         "escalas": "2 escalas (GRU + DOH / DXB)",
-        "fechas": "05 Mar - 21 Mar 2027",
-        "fecha_ida": "2027-03-05",
-        "fecha_vuelta": "2027-03-21",
+        "fechas": "28 May - 13 Jun 2027",
+        "fecha_ida": "2027-05-28",
+        "fecha_vuelta": "2027-06-13",
         "noches": 16,
         "precio": "US$ 750 (aprox. $ 1.244.550 ARS)",
         "destacado": "Tarifa récord",
@@ -10057,7 +10057,7 @@
     "salidas_reales_cazadas": {
       "iata": "MLE",
       "ciudad": "Islas Maldivas & Atolones de Coral",
-      "actualizado_at": "2026-12-05T11:52:59.685950+00:00",
+      "actualizado_at": "2026-12-07T19:28:55.940499+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10260,12 +10260,12 @@
       "antiguedad_hs": 45.3,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 56,
-      "precio_promedio_7d": 1686
+      "precio_promedio_7d": 1688
     },
     "salidas_reales_cazadas": {
       "iata": "BKK",
       "ciudad": "Bangkok",
-      "actualizado_at": "2026-12-05T11:53:15.706370+00:00",
+      "actualizado_at": "2026-12-07T19:29:11.960163+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10473,12 +10473,12 @@
       "antiguedad_hs": 70.0,
       "criterio": "caida_20pct_7d",
       "descuento_pct": 58,
-      "precio_promedio_7d": 1780
+      "precio_promedio_7d": 1784
     },
     "salidas_reales_cazadas": {
       "iata": "NRT",
       "ciudad": "Tokio (Narita / Haneda)",
-      "actualizado_at": "2026-12-05T11:54:03.984131+00:00",
+      "actualizado_at": "2026-12-07T19:30:00.010521+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10670,7 +10670,7 @@
     "salidas_reales_cazadas": {
       "iata": "ICN",
       "ciudad": "Seúl, Palacios Joseon & Isla de Jeju",
-      "actualizado_at": "2026-12-05T11:54:36.050106+00:00",
+      "actualizado_at": "2026-12-07T19:30:32.089994+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -10891,7 +10891,7 @@
       "precio_usd": "aprox. $ 2.721.400 ARS",
       "precio_ars": 2721400,
       "precio_usd_num": 1640,
-      "ahorro_porcentaje": "55% OFF",
+      "ahorro_porcentaje": "54% OFF",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20PEK%20from%20EZE%20on%202027-10-14%20through%202027-11-09&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/pek/2027-10-14/2027-11-09?affilid=flightbot",
       "fechas_texto": "14 Oct - 09 Nov 2027",
@@ -10900,29 +10900,29 @@
       "found_at": "2026-12-01T14:13:18",
       "antiguedad_hs": 85.2,
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 55,
-      "precio_promedio_7d": 1660
+      "descuento_pct": 54,
+      "precio_promedio_7d": 1640
     },
     "salidas_reales_cazadas": {
       "iata": "PEK / PKX",
       "ciudad": "Pekín (Ciudad Prohibida & Gran Muralla)",
-      "actualizado_at": "2026-12-05T11:55:24.133125+00:00",
+      "actualizado_at": "2026-12-07T19:31:20.195191+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
         "nombre": "Próximos 3 meses",
         "nombre_mes": "Próximos 3 meses",
         "nombre_corto": "3 Meses",
-        "ahorro_porcentaje": "55% OFF",
-        "ahorro_pct_num": 55,
+        "ahorro_porcentaje": "54% OFF",
+        "ahorro_pct_num": 54,
         "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "51% OFF",
-        "ahorro_pct_num": 51,
+        "ahorro_porcentaje": "50% OFF",
+        "ahorro_pct_num": 50,
         "salidas": []
       },
       "meses": [],
@@ -10930,8 +10930,8 @@
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "51% OFF",
-        "ahorro_pct_num": 51,
+        "ahorro_porcentaje": "50% OFF",
+        "ahorro_pct_num": 50,
         "salidas": []
       },
       "early_bird_6_meses": null,
@@ -10941,16 +10941,16 @@
           "nombre": "Próximos 3 meses",
           "nombre_mes": "Próximos 3 meses",
           "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "55% OFF",
-          "ahorro_pct_num": 55,
+          "ahorro_porcentaje": "54% OFF",
+          "ahorro_pct_num": 54,
           "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
           "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
-          "ahorro_porcentaje": "51% OFF",
-          "ahorro_pct_num": 51,
+          "ahorro_porcentaje": "50% OFF",
+          "ahorro_pct_num": 50,
           "salidas": []
         }
       }
@@ -11092,23 +11092,23 @@
     "salidas_reales_cazadas": {
       "iata": "SYD",
       "ciudad": "Sídney, Melbourne & Gran Barrera de Coral",
-      "actualizado_at": "2026-12-05T11:55:56.212348+00:00",
+      "actualizado_at": "2026-12-07T19:31:52.259905+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
         "nombre": "Próximos 3 meses",
         "nombre_mes": "Próximos 3 meses",
         "nombre_corto": "3 Meses",
-        "ahorro_porcentaje": "52% OFF",
-        "ahorro_pct_num": 52,
+        "ahorro_porcentaje": "53% OFF",
+        "ahorro_pct_num": 53,
         "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "48% OFF",
-        "ahorro_pct_num": 48,
+        "ahorro_porcentaje": "49% OFF",
+        "ahorro_pct_num": 49,
         "salidas": []
       },
       "meses": [],
@@ -11116,8 +11116,8 @@
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "48% OFF",
-        "ahorro_pct_num": 48,
+        "ahorro_porcentaje": "49% OFF",
+        "ahorro_pct_num": 49,
         "salidas": []
       },
       "early_bird_6_meses": null,
@@ -11127,16 +11127,16 @@
           "nombre": "Próximos 3 meses",
           "nombre_mes": "Próximos 3 meses",
           "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "52% OFF",
-          "ahorro_pct_num": 52,
+          "ahorro_porcentaje": "53% OFF",
+          "ahorro_pct_num": 53,
           "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
           "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
-          "ahorro_porcentaje": "48% OFF",
-          "ahorro_pct_num": 48,
+          "ahorro_porcentaje": "49% OFF",
+          "ahorro_pct_num": 49,
           "salidas": []
         }
       }
@@ -11162,10 +11162,10 @@
       "fuente": "Aviasales Radar 3h",
       "found_at": "2026-12-05T00:32:14",
       "antiguedad_hs": 2.8,
-      "ahorro_porcentaje": "52% OFF",
+      "ahorro_porcentaje": "53% OFF",
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 52,
-      "precio_promedio_7d": 1577
+      "descuento_pct": 53,
+      "precio_promedio_7d": 1588
     }
   },
   {
@@ -11304,23 +11304,23 @@
     "salidas_reales_cazadas": {
       "iata": "AKL",
       "ciudad": "Nueva Zelanda: Auckland, Hobbiton & Queenstown",
-      "actualizado_at": "2026-12-05T11:56:28.248896+00:00",
+      "actualizado_at": "2026-12-07T19:32:24.353590+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
         "nombre": "Próximos 3 meses",
         "nombre_mes": "Próximos 3 meses",
         "nombre_corto": "3 Meses",
-        "ahorro_porcentaje": "47% OFF",
-        "ahorro_pct_num": 47,
+        "ahorro_porcentaje": "48% OFF",
+        "ahorro_pct_num": 48,
         "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "43% OFF",
-        "ahorro_pct_num": 43,
+        "ahorro_porcentaje": "44% OFF",
+        "ahorro_pct_num": 44,
         "salidas": []
       },
       "meses": [],
@@ -11328,8 +11328,8 @@
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "43% OFF",
-        "ahorro_pct_num": 43,
+        "ahorro_porcentaje": "44% OFF",
+        "ahorro_pct_num": 44,
         "salidas": []
       },
       "early_bird_6_meses": null,
@@ -11339,16 +11339,16 @@
           "nombre": "Próximos 3 meses",
           "nombre_mes": "Próximos 3 meses",
           "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "47% OFF",
-          "ahorro_pct_num": 47,
+          "ahorro_porcentaje": "48% OFF",
+          "ahorro_pct_num": 48,
           "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
           "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
-          "ahorro_porcentaje": "43% OFF",
-          "ahorro_pct_num": 43,
+          "ahorro_porcentaje": "44% OFF",
+          "ahorro_pct_num": 44,
           "salidas": []
         }
       }
@@ -11375,9 +11375,9 @@
       "found_at": "2026-12-05T00:37:17",
       "antiguedad_hs": 2.8,
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 47,
-      "precio_promedio_7d": 1409,
-      "ahorro_porcentaje": "47% OFF"
+      "descuento_pct": 48,
+      "precio_promedio_7d": 1454,
+      "ahorro_porcentaje": "48% OFF"
     }
   },
   {
@@ -11516,7 +11516,7 @@
     "salidas_reales_cazadas": {
       "iata": "PPT",
       "ciudad": "Polinesia Francesa: Tahití, Moorea & Bora Bora",
-      "actualizado_at": "2026-12-05T11:57:00.327321+00:00",
+      "actualizado_at": "2026-12-07T19:32:56.387425+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -11737,7 +11737,7 @@
       "precio_usd": "aprox. $ 2.971.500 ARS",
       "precio_ars": 2971500,
       "precio_usd_num": 1753,
-      "ahorro_porcentaje": "49% OFF",
+      "ahorro_porcentaje": "51% OFF",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CAI%20from%20EZE%20on%202026-11-30%20through%202026-12-15&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cai/2026-11-30/2026-12-15?affilid=flightbot",
       "fechas_texto": "30 Nov - 15 Dic 2026",
@@ -11746,29 +11746,29 @@
       "found_at": null,
       "antiguedad_hs": null,
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 49,
-      "precio_promedio_7d": 1478
+      "descuento_pct": 51,
+      "precio_promedio_7d": 1522
     },
     "salidas_reales_cazadas": {
       "iata": "CAI",
       "ciudad": "El Cairo & Pirámides de Giza",
-      "actualizado_at": "2026-12-05T11:57:16.381771+00:00",
+      "actualizado_at": "2026-12-07T19:33:12.406038+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
         "nombre": "Próximos 3 meses",
         "nombre_mes": "Próximos 3 meses",
         "nombre_corto": "3 Meses",
-        "ahorro_porcentaje": "49% OFF",
-        "ahorro_pct_num": 49,
+        "ahorro_porcentaje": "51% OFF",
+        "ahorro_pct_num": 51,
         "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "45% OFF",
-        "ahorro_pct_num": 45,
+        "ahorro_porcentaje": "47% OFF",
+        "ahorro_pct_num": 47,
         "salidas": []
       },
       "meses": [],
@@ -11776,8 +11776,8 @@
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "45% OFF",
-        "ahorro_pct_num": 45,
+        "ahorro_porcentaje": "47% OFF",
+        "ahorro_pct_num": 47,
         "salidas": []
       },
       "early_bird_6_meses": null,
@@ -11787,16 +11787,16 @@
           "nombre": "Próximos 3 meses",
           "nombre_mes": "Próximos 3 meses",
           "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "49% OFF",
-          "ahorro_pct_num": 49,
+          "ahorro_porcentaje": "51% OFF",
+          "ahorro_pct_num": 51,
           "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
           "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
-          "ahorro_porcentaje": "45% OFF",
-          "ahorro_pct_num": 45,
+          "ahorro_porcentaje": "47% OFF",
+          "ahorro_pct_num": 47,
           "salidas": []
         }
       }
@@ -11962,7 +11962,7 @@
     "salidas_reales_cazadas": {
       "iata": "RAK",
       "ciudad": "Marrakech & Atlas",
-      "actualizado_at": "2026-12-05T11:57:32.459398+00:00",
+      "actualizado_at": "2026-12-07T19:33:28.465351+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
@@ -12160,7 +12160,7 @@
       "precio_usd": "aprox. $ 1.803.800 ARS",
       "precio_ars": 1803800,
       "precio_usd_num": 1087,
-      "ahorro_porcentaje": "36% OFF",
+      "ahorro_porcentaje": "37% OFF",
       "google_flights_url": "https://www.google.com/travel/flights?q=Flights%20to%20CPT%20from%20EZE%20on%202027-04-08%20through%202027-04-22&hl=es",
       "kiwi_url": "https://www.kiwi.com/es/search/results/buenos-aires-argentina/cpt/2027-04-08/2027-04-22?affilid=flightbot",
       "fechas_texto": "08 Abr - 22 Abr 2027",
@@ -12169,29 +12169,29 @@
       "found_at": "2026-12-03T19:38:44",
       "antiguedad_hs": 31.7,
       "criterio": "caida_20pct_7d",
-      "descuento_pct": 36,
-      "precio_promedio_7d": 1175
+      "descuento_pct": 37,
+      "precio_promedio_7d": 1185
     },
     "salidas_reales_cazadas": {
       "iata": "CPT",
       "ciudad": "Ciudad del Cabo (Cape Town)",
-      "actualizado_at": "2026-12-05T11:57:48.482328+00:00",
+      "actualizado_at": "2026-12-07T19:33:44.521723+00:00",
       "esquema": "multi_horizonte_v2",
       "proximos_3_meses": {
         "key": "proximos_3m",
         "nombre": "Próximos 3 meses",
         "nombre_mes": "Próximos 3 meses",
         "nombre_corto": "3 Meses",
-        "ahorro_porcentaje": "36% OFF",
-        "ahorro_pct_num": 36,
+        "ahorro_porcentaje": "37% OFF",
+        "ahorro_pct_num": 37,
         "salidas": []
       },
       "para_planificar": {
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "33% OFF",
-        "ahorro_pct_num": 33,
+        "ahorro_porcentaje": "34% OFF",
+        "ahorro_pct_num": 34,
         "salidas": []
       },
       "meses": [],
@@ -12199,8 +12199,8 @@
         "key": "planificar_6m",
         "nombre": "Para planificar (+3 meses)",
         "nombre_corto": "+3 Meses",
-        "ahorro_porcentaje": "33% OFF",
-        "ahorro_pct_num": 33,
+        "ahorro_porcentaje": "34% OFF",
+        "ahorro_pct_num": 34,
         "salidas": []
       },
       "early_bird_6_meses": null,
@@ -12210,16 +12210,16 @@
           "nombre": "Próximos 3 meses",
           "nombre_mes": "Próximos 3 meses",
           "nombre_corto": "3 Meses",
-          "ahorro_porcentaje": "36% OFF",
-          "ahorro_pct_num": 36,
+          "ahorro_porcentaje": "37% OFF",
+          "ahorro_pct_num": 37,
           "salidas": []
         },
         "planificar_6m": {
           "key": "planificar_6m",
           "nombre": "Para planificar (+3 meses)",
           "nombre_corto": "+3 Meses",
-          "ahorro_porcentaje": "33% OFF",
-          "ahorro_pct_num": 33,
+          "ahorro_porcentaje": "34% OFF",
+          "ahorro_pct_num": 34,
           "salidas": []
         }
       }

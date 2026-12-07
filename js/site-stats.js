@@ -8,7 +8,7 @@
   "guias": 57,
   "resorts": 31,
   "escapadas": 24,
-  "cupones": 5,
-  "actualizado_utc": "2026-12-05T11:57:49Z"
+  "cupones": 4,
+  "actualizado_utc": "2026-12-07T19:33:44Z"
 };
 })();

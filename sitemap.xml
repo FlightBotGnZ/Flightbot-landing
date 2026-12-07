@@ -44,7 +44,7 @@
 <priority>0.9</priority>
 </url>
 
-<!-- 56 Guías Editoriales de Destinos -->
+<!-- 57 Guías Editoriales de Destinos -->
 <url>
 <loc>https://www.flightbot.com.ar/guias/amsterdam</loc>
 <lastmod>2026-11-04</lastmod>
@@ -234,6 +234,12 @@
 <url>
 <loc>https://www.flightbot.com.ar/guias/natal-praia-da-pipa</loc>
 <lastmod>2026-11-04</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.8</priority>
+</url>
+<url>
+<loc>https://www.flightbot.com.ar/guias/neuquen</loc>
+<lastmod>2026-12-07</lastmod>
 <changefreq>monthly</changefreq>
 <priority>0.8</priority>
 </url>

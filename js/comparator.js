@@ -190,7 +190,15 @@
     const destId = select ? (select.value || 'bariloche') : 'bariloche';
     const data = COMPARADOR_KB[destId] || COMPARADOR_KB.bariloche;
 
-    const autoTotalArs = data.autoCombustible + data.autoPeajes;
+    // Usar precio actualizado de nafta de Secretaría de Energía (window.FB_ROAD_KB) + Ley Patagónica
+    const esPatagonia = ['bariloche', 'madryn', 'sanmartin', 'ushuaia'].includes(destId);
+    const kbNafta = (window.FB_ROAD_KB && window.FB_ROAD_KB.combustibles && window.FB_ROAD_KB.combustibles.nafta) ? window.FB_ROAD_KB.combustibles.nafta : null;
+    const precioNafta = kbNafta && Number(kbNafta.precio_unidad) > 0 ? Number(kbNafta.precio_unidad) : null;
+    const consumoRef = kbNafta && Number(kbNafta.consumo_100) > 0 ? Number(kbNafta.consumo_100) : 8.5;
+    const autoCombDinamico = precioNafta
+      ? Math.round(((data.km * 2) / 100) * consumoRef * Math.round(precioNafta * (esPatagonia ? 0.90 : 1.0)))
+      : data.autoCombustible;
+    const autoTotalArs = autoCombDinamico + data.autoPeajes;
     const autoPorPersonaArs = Math.round(autoTotalArs / compPasajeros);
 
     // Costo de movilidad local si se viaja en avión
@@ -225,7 +233,7 @@
     const elAutoTiempo = document.getElementById('comp-auto-tiempo');
 
     if (elDist) elDist.textContent = `${data.km} km (ida)`;
-    if (elComb) elComb.textContent = formatearMoneda(data.autoCombustible);
+    if (elComb) elComb.textContent = formatearMoneda(autoCombDinamico);
     if (elPeajes) elPeajes.textContent = formatearMoneda(data.autoPeajes);
     if (elAutoTotal) elAutoTotal.textContent = formatearMoneda(autoTotalArs);
     if (elAutoPaxLabel) elAutoPaxLabel.textContent = `${compPasajeros} ${compPasajeros === 1 ? 'persona' : 'personas'}`;

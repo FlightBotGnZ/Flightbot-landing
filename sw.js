@@ -4,7 +4,7 @@
  * No cachea mutaciones ni respuestas de /api/ para preservar frescura y seguridad.
  */
 
-const CACHE_VERSION = 'flightbot-pwa-v8';
+const CACHE_VERSION = 'flightbot-pwa-v9';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -17,8 +17,17 @@ const PRECACHE_URLS = [
   '/css/styles.css',
   '/css/aurora-mint.css',
   '/js/theme.js',
+  '/js/i18n-dict.js',
+  '/js/i18n.js',
+  '/js/site-stats.js',
+  '/js/telegram-webapp.js',
+  '/js/chatbox.js',
+  '/js/guias-kb.js',
   '/manifest.json',
   '/js/wallet-crypto.js',
+  '/favicon.svg',
+  '/favicon.ico',
+  '/img/rolli-avatar-transparent.png',
   '/img/rolli-head.svg',
   '/img/rolli-avatar-dark.png'
 ];
@@ -86,7 +95,7 @@ self.addEventListener('fetch', (event) => {
           return networkResponse;
         })
         .catch(async () => {
-          const cachedExact = await caches.match(request);
+          const cachedExact = await caches.match(request, { ignoreSearch: true });
           if (cachedExact) return cachedExact;
           if (url.pathname.includes('billetera')) {
             return (await caches.match('/billetera.html')) || (await caches.match('/billetera')) || Response.error();
@@ -97,9 +106,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Assets estáticos del mismo origen (JS, CSS, imágenes locales): Stale-While-Revalidate
+  // Assets estáticos del mismo origen (JS, CSS, imágenes locales): Stale-While-Revalidate (ignorando query string ?v=...)
   event.respondWith(
-    caches.match(request).then((cachedResponse) => {
+    caches.match(request, { ignoreSearch: true }).then((cachedResponse) => {
       const networkFetch = fetch(request)
         .then((networkResponse) => {
           if (networkResponse && networkResponse.ok && networkResponse.type === 'basic') {

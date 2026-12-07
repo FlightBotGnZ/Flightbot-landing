@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 
 # Asegurar importación de módulos de FlightBot
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "FlightBot")))
@@ -102,7 +103,6 @@ SHARED_THEME_HEAD = """
   <script src="/js/theme.js" defer></script>
   <script src="/js/i18n-dict.js" defer></script>
   <script src="/js/i18n.js" defer></script>
-  <script src="/js/auth.js" defer></script>
   <script>
     // Inicialización inmediata antes del renderizado para evitar FOUC
     (function() {
@@ -251,7 +251,7 @@ SHARED_HEADER_SWITCHER = """
 SHARED_NAV_HEADER = """
   <!-- HEADER & NAVBAR DE NAVEGACIÓN UNIFICADA (AURORA MINT) -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/90 dark:bg-[#0b0c16]/85 border-b border-slate-200 dark:border-indigo-950/40 theme-transition">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:gap-3 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 lg:gap-3 relative">
 
       <!-- 1. Marca / Logotipo Rolli + FlightBot -->
       <a href="/" class="flex items-center gap-2.5 group shrink-0" title="FlightBot · Con Rolli Copiloto">
@@ -710,13 +710,13 @@ SHARED_THEME_SCRIPT = """
     }
 
     
-    function toggleMobileNav(forceClose) {
+    function toggleMobileNav(forceOpen) {
       const drawer = document.getElementById('mobile-nav-drawer');
       const iconMenu = document.getElementById('nav-icon-menu');
       const iconClose = document.getElementById('nav-icon-close');
       if (!drawer) return;
       const isHidden = drawer.classList.contains('hidden');
-      const shouldOpen = forceClose !== undefined ? !forceClose : isHidden;
+      const shouldOpen = forceOpen !== undefined ? Boolean(forceOpen) : isHidden;
       if (shouldOpen) {
         drawer.classList.remove('hidden');
         if (iconMenu) iconMenu.classList.add('hidden');
@@ -732,7 +732,7 @@ SHARED_THEME_SCRIPT = """
       const isDark = document.documentElement.classList.contains('dark');
       if (isDark) {
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('fb_theme_mode', 'dark');
+        localStorage.setItem('fb_theme_mode', 'light');
       } else {
         document.documentElement.classList.add('dark');
         localStorage.setItem('fb_theme_mode', 'dark');
@@ -3053,7 +3053,7 @@ def generar_html_guia(guia: dict) -> str:
                style="background-color: #003b95;">
               <span>🏨</span> Ver Hoteles en {zona}
             </a>
-            <a href="/vuelos?destino={guia['id']}"
+            <a href="/vuelos?dest={guia['id']}"
                class="inline-flex items-center justify-center gap-1 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border dark:border-slate-700 border-slate-200 dark:bg-slate-800 bg-slate-100 dark:text-slate-200 text-slate-700 hover:text-blue-600"
                title="Buscar vuelos a {guia['ciudad']} en el Radar Web">
               <span>✈️</span> Vuelos
@@ -3061,15 +3061,22 @@ def generar_html_guia(guia: dict) -> str:
           </div>
         </div>"""
 
-    # Enlaces a otras guías
+    # Enlaces a 8 guías relacionadas (evita inflar cada guía con 56 cards repetidas)
     otras_guias_html = ""
-    for g_id, g_item in GUIAS_DESTINOS.items():
-        if g_id != guia["id"]:
-            icono_item_html = _formatear_icono_bandera_html(g_item["icono"], g_item["pais"])
-            otras_guias_html += f"""
+    candidatas_otras = [g_item for g_id, g_item in GUIAS_DESTINOS.items() if g_id != guia["id"]]
+    mismo_pais = [g_item for g_item in candidatas_otras if g_item.get("pais") == guia.get("pais")]
+    otros_paises = [g_item for g_item in candidatas_otras if g_item.get("pais") != guia.get("pais")]
+    relacionadas = (mismo_pais[:4] + otros_paises[:8])[:8]
+    for g_item in relacionadas:
+        icono_item_html = _formatear_icono_bandera_html(g_item["icono"], g_item["pais"])
+        otras_guias_html += f"""
             <a href="/guias/{g_item['slug']}" class="p-3 rounded-xl dark:bg-slate-900 bg-white hover:bg-slate-100 dark:hover:bg-slate-800 border dark:border-slate-800 border-slate-200 dark:text-slate-300 text-slate-700 text-sm flex items-center gap-2 transition-all shadow-sm theme-transition">
               {icono_item_html}
               <span class="font-medium dark:text-white text-slate-900">{g_item['ciudad']}</span>
+            </a>"""
+    otras_guias_html += """
+            <a href="/guias" class="p-3 rounded-xl dark:bg-indigo-950/40 bg-blue-50 hover:brightness-110 border dark:border-indigo-500/30 border-blue-200 text-blue-600 dark:text-cyan-400 text-sm font-bold flex items-center justify-center gap-2 transition-all shadow-sm col-span-2 sm:col-span-3">
+              <span>📚 Ver las 57 Guías de Destinos completas →</span>
             </a>"""
 
     # Generación de sección de Idioma y Comunicación para el Turista
@@ -3167,13 +3174,30 @@ def generar_html_guia(guia: dict) -> str:
     bloque_ruta_guia = ""
     bloque_enlace_ruta_indice = ""
     if guia["id"] in ("bariloche", "mendoza", "iguazu"):
+        destino_escapada_q = urllib.parse.quote(ciudad)
         bloque_ruta_guia = f"""
         <div id="planificador-ruta" class="scroll-mt-24 mb-16">
-          {construir_bloque_planificador_rutas(destino_inicial=guia["id"], es_guia_interna=True)}
+          <div class="rounded-3xl p-6 sm:p-8 border dark:border-cyan-500/30 border-blue-200 bg-gradient-to-br dark:from-slate-900/95 dark:to-indigo-950/50 from-white to-blue-50/70 shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25">
+                <span>🚗</span> Planificador Vial &amp; Nafta Oficial
+              </div>
+              <h3 class="text-xl sm:text-2xl font-black dark:text-white text-slate-900">¿Pensás viajar a {ciudad} en auto?</h3>
+              <p class="text-sm dark:text-slate-300 text-slate-600 leading-relaxed">
+                Calculá litros y presupuesto real con precios actualizados de nafta (Secretaría de Energía), peajes, estado de rutas, paradores YPF/Shell y comparativa directa Auto vs. Avión en nuestro Modo Ruta.
+              </p>
+            </div>
+            <a href="/escapadas?destino={destino_escapada_q}"
+               class="px-5 py-3 rounded-2xl text-sm font-extrabold text-white shadow-md hover:brightness-110 transition-all inline-flex items-center gap-2 shrink-0"
+               style="background: var(--brand-gradient);">
+              <span>🗺️ Abrir Hoja de Ruta a {ciudad}</span>
+              <span>➔</span>
+            </a>
+          </div>
         </div>"""
         bloque_enlace_ruta_indice = """
         <a href="#planificador-ruta" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors dark:text-slate-300 text-slate-700">
-          <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xs font-bold">6</span>
+          <span class="w-6 h-6 rounded-lg bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xs font-bold">8</span>
           <span class="font-medium">Planificador Vial & Nafta</span>
         </a>"""
 
@@ -3183,7 +3207,7 @@ def generar_html_guia(guia: dict) -> str:
         "@type": "BlogPosting",
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": f"https://flightbot.com.ar/guias/{slug}.html"
+            "@id": f"https://www.flightbot.com.ar/guias/{slug}"
         },
         "headline": f"Guía de Viaje a {ciudad} 2026: Qué Ver, Transporte, Barrios y Ahorro",
         "description": resumen,
@@ -3258,7 +3282,7 @@ def generar_html_guia(guia: dict) -> str:
     <nav class="flex items-center gap-2 text-xs dark:text-slate-500 text-slate-500 mb-8 theme-transition" aria-label="Breadcrumb">
       <a href="/" class="dark:hover:text-slate-300 hover:text-slate-800">Inicio</a>
       <span>/</span>
-      <a href="/guias/" class="dark:hover:text-slate-300 hover:text-slate-800">Blog de Viajes</a>
+      <a href="/guias" class="dark:hover:text-slate-300 hover:text-slate-800">Blog de Viajes</a>
       <span>/</span>
       <span class="font-semibold" style="color: var(--brand-primary);">{ciudad}</span>
     </nav>
@@ -3441,10 +3465,10 @@ def generar_html_guia(guia: dict) -> str:
 
     {idioma_html}
 
-    <!-- Sección 2: El Pie para ir a otros lados (Escapadas y Conexiones) -->
+    <!-- Sección 4: El Pie para ir a otros lados (Escapadas y Conexiones) -->
     <section id="escapadas-conexiones" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold text-sm">2</div>
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold text-sm">4</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">El Pie para ir a Otros Lados: Escapadas y Hubs</h2>
       </div>
       <p class="dark:text-slate-400 text-slate-600 text-sm mb-6 leading-relaxed theme-transition">
@@ -3455,10 +3479,10 @@ def generar_html_guia(guia: dict) -> str:
       </div>
     </section>
 
-    <!-- Sección 3: Comparativa de Transporte (Tren vs Avión vs Auto) -->
+    <!-- Sección 5: Comparativa de Transporte (Tren vs Avión vs Auto) -->
     <section id="transporte-logistica" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-sm">3</div>
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-sm">5</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">Logística de Transporte: Cómo Moverse Mejor</h2>
       </div>
       <div class="overflow-x-auto rounded-2xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-white p-2 shadow-sm theme-transition">
@@ -3478,10 +3502,10 @@ def generar_html_guia(guia: dict) -> str:
       </div>
     </section>
 
-    <!-- Sección 4: Dónde Conviene Alojarse -->
+    <!-- Sección 6: Dónde Conviene Alojarse -->
     <section id="donde-alojarse" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-sm">4</div>
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-sm">6</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">Dónde Hospedarse: Barrios Recomendados</h2>
       </div>
       <p class="dark:text-slate-400 text-slate-600 text-sm mb-6 leading-relaxed theme-transition">
@@ -3517,7 +3541,7 @@ def generar_html_guia(guia: dict) -> str:
         <div>
           <h4 class="text-base font-bold dark:text-white text-slate-900 theme-transition">Sobre la Redacción Editorial de FlightBot</h4>
           <p class="text-xs dark:text-slate-400 text-slate-600 mt-1 leading-relaxed theme-transition">
-            Nuestro equipo combina monitoreo automatizado de tarifas aéreas cada 48 horas con investigación turística de campo. Actualizamos estas guías semanalmente para asegurar que los precios de traslados, conexiones de trenes y zonas de hospedaje reflejen las condiciones reales de viaje en 2026.
+            Nuestro equipo combina monitoreo automatizado de tarifas aéreas cada 3 horas con investigación turística de campo. Revisamos estas guías periódicamente para que las conexiones de transporte, barrios y tips prácticos reflejen condiciones reales de viaje.
           </p>
         </div>
       </div>
@@ -3544,10 +3568,10 @@ def generar_html_guia(guia: dict) -> str:
           ¿Planeando tu viaje a {ciudad}?
         </h3>
         <p class="dark:text-slate-300 text-slate-600 text-sm sm:text-base leading-relaxed mb-6 theme-transition">
-          FlightBot analiza tarifas a {ciudad} ({aeropuertos}) en tiempo real cada 48 horas. Consultá los mejores precios en nuestro buscador web o activá una alerta en Telegram para que Rolli te avise al instante cuando aparezca una caída récord.
+          FlightBot analiza tarifas a {ciudad} ({aeropuertos}) automáticamente cada 3 horas. Consultá los mejores precios en nuestro buscador web o activá una alerta en Telegram para que Rolli te avise al instante cuando aparezca una caída récord.
         </p>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="/vuelos?destino={guia['id']}" 
+          <a href="/vuelos?dest={guia['id']}" 
              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm transition-all shadow-md hover:brightness-110"
              style="background: var(--brand-gradient);">
             <span>✈️</span> Ver Tarifas en Buscador
@@ -3638,9 +3662,9 @@ def generar_html_guia(guia: dict) -> str:
     </div>
   </footer>
 
-  <!-- Botón Flotante Volver Arriba -->
+  <!-- Botón Flotante Volver Arriba (elevado sobre el FAB de Rolli para evitar solapamiento) -->
   <button id="fb-scroll-top-btn" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})"
-          class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
+          class="fixed bottom-24 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
           title="Volver arriba">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
@@ -3734,7 +3758,7 @@ def generar_indice_guias(guias: list) -> str:
         "@type": "Blog",
         "name": "Blog de Viajes & Guías Editoriales de FlightBot",
         "description": "Artículos de viaje, comparativas de transporte, zonas de hospedaje y monitoreo de tarifas de vuelos para los destinos más buscados.",
-        "url": "https://flightbot.com.ar/guias/index.html",
+        "url": "https://www.flightbot.com.ar/guias",
         "publisher": {
             "@type": "Organization",
             "name": "FlightBot Travel Intelligence",
@@ -3939,9 +3963,9 @@ def generar_indice_guias(guias: list) -> str:
     </div>
   </footer>
 
-  <!-- Botón Flotante Volver Arriba -->
+  <!-- Botón Flotante Volver Arriba (elevado sobre el FAB de Rolli para evitar solapamiento) -->
   <button id="fb-scroll-top-btn" onclick="window.scrollTo({{top: 0, behavior: 'smooth'}})"
-          class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
+          class="fixed bottom-24 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
           title="Volver arriba">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>

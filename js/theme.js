@@ -187,7 +187,7 @@
 
     // Re-renderizado de catálogo si está presente
     if (typeof window.renderRadarDestino === 'function' && window.currentDestinationId) {
-      window.renderRadarDestino(window.currentDestinationId);
+      window.renderRadarDestino(window.currentDestinationId, true);
     }
     if (typeof window.recalcularComparadorAutoAvion === 'function') {
       window.recalcularComparadorAutoAvion();
@@ -225,9 +225,25 @@
     if (navBtnArs) navBtnArs.className = isArs ? activeClasses : inactiveClasses;
     if (navBtnUsd) navBtnUsd.className = isUsd ? activeClasses : inactiveClasses;
 
-    if (btnNativo) btnNativo.className = isNativo ? activeClasses : inactiveClasses;
-    if (btnArs && !document.getElementById('btn-curr-default')) btnArs.className = isArs ? activeClasses : inactiveClasses;
-    if (btnUsd && !document.getElementById('btn-curr-default')) btnUsd.className = isUsd ? activeClasses : inactiveClasses;
+    const btnDefault = document.getElementById('btn-curr-default');
+    if (btnDefault) {
+      const radarActive = 'px-2.5 py-1 rounded-xl transition-all text-white shadow-xs font-bold aurora-cta-btn';
+      const radarInactive = 'px-2.5 py-1 rounded-xl transition-all dark:text-slate-400 text-slate-600 hover:text-slate-900 dark:hover:text-white font-bold';
+      btnDefault.className = isNativo ? radarActive : radarInactive;
+      btnDefault.style.backgroundColor = isNativo ? 'var(--brand-primary)' : 'transparent';
+      if (btnArs) {
+        btnArs.className = isArs ? radarActive : radarInactive;
+        btnArs.style.backgroundColor = isArs ? 'var(--brand-primary)' : 'transparent';
+      }
+      if (btnUsd) {
+        btnUsd.className = isUsd ? radarActive : radarInactive;
+        btnUsd.style.backgroundColor = isUsd ? 'var(--brand-primary)' : 'transparent';
+      }
+    } else {
+      if (btnNativo) btnNativo.className = isNativo ? activeClasses : inactiveClasses;
+      if (btnArs) btnArs.className = isArs ? activeClasses : inactiveClasses;
+      if (btnUsd) btnUsd.className = isUsd ? activeClasses : inactiveClasses;
+    }
 
     if (mBtnNativo) mBtnNativo.className = isNativo ? activeClasses : inactiveClasses;
     if (mBtnArs) mBtnArs.className = isArs ? activeClasses : inactiveClasses;
@@ -307,10 +323,14 @@
         if (ars !== null) return `US$ ${Math.round(ars / TIPO_CAMBIO_USD_ARS).toLocaleString('en-US')}${suffix}`;
       }
     } else if (currentMonedaGlobal === 'ARS') {
-      if (ars !== null) return `$ ${ars.toLocaleString('es-AR')}${suffix}`;
+      // En cabotaje la moneda base es ARS; en internacional convertir desde USD/EUR con DolarAPI en vivo
+      if (isCabotaje && ars !== null) return `$ ${ars.toLocaleString('es-AR')}${suffix}`;
       if (usd !== null) return `$ ${Math.round(usd * TIPO_CAMBIO_USD_ARS).toLocaleString('es-AR')}${suffix}`;
       if (eur !== null) return `$ ${Math.round(eur * TIPO_CAMBIO_EUR_ARS).toLocaleString('es-AR')}${suffix}`;
+      if (ars !== null) return `$ ${ars.toLocaleString('es-AR')}${suffix}`;
     } else if (currentMonedaGlobal === 'USD') {
+      // En cabotaje convertir desde ARS con DolarAPI en vivo; en internacional usar USD/EUR nativo
+      if (isCabotaje && ars !== null) return `US$ ${Math.round(ars / TIPO_CAMBIO_USD_ARS).toLocaleString('en-US')}${suffix}`;
       if (usd !== null) return `US$ ${usd.toLocaleString('en-US')}${suffix}`;
       if (eur !== null) return `US$ ${Math.round(eur * TIPO_CAMBIO_EUR_USD).toLocaleString('en-US')}${suffix}`;
       if (ars !== null) return `US$ ${Math.round(ars / TIPO_CAMBIO_USD_ARS).toLocaleString('en-US')}${suffix}`;
@@ -326,12 +346,13 @@
     });
   };
 
-  window.toggleMobileNav = function (forceClose) {
+  // Control de menú móvil: sin argumento alterna; boolean indica estado abierto (false = cerrar)
+  window.toggleMobileNav = function (forceOpen) {
     const drawer = document.getElementById('mobile-nav-drawer');
     const iconMenu = document.getElementById('nav-icon-menu');
     const iconClose = document.getElementById('nav-icon-close');
     if (!drawer) return;
-    const shouldOpen = forceClose === undefined ? drawer.classList.contains('hidden') : !forceClose;
+    const shouldOpen = forceOpen === undefined ? drawer.classList.contains('hidden') : Boolean(forceOpen);
     if (shouldOpen) {
       drawer.classList.remove('hidden');
       if (iconMenu) iconMenu.classList.add('hidden');
@@ -369,7 +390,7 @@
       }
     }));
     if (typeof window.renderRadarDestino === 'function' && window.currentDestinationId) {
-      window.renderRadarDestino(window.currentDestinationId);
+      window.renderRadarDestino(window.currentDestinationId, true);
     }
     if (typeof window.recalcularComparadorAutoAvion === 'function') {
       window.recalcularComparadorAutoAvion();
@@ -381,7 +402,7 @@
 
   async function actualizarDivisasEnVivo() {
     if (cargarDivisasDesdeCache()) {
-      sincronizarTextosCotizacionFooter();
+      emitirCambioDivisas();
       return;
     }
     if (typeof fetch !== 'function' || window.location.protocol === 'file:') return;

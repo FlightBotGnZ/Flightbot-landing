@@ -2,12 +2,12 @@
   "name": "FlightBot · Billetera y Radar de Vuelos",
   "short_name": "FlightBot",
   "description": "Radar 24/7 de vuelos, planificador de rutas y billetera de documentos de viaje 100% offline.",
-  "start_url": "/billetera",
+  "start_url": "/billetera#boveda",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#020617",
-  "theme_color": "#e11d48",
+  "background_color": "#0b0c16",
+  "theme_color": "#0b0c16",
   "lang": "es-AR",
   "categories": ["travel", "utilities", "productivity"],
   "icons": [
@@ -29,7 +29,7 @@
       "name": "Billetera Offline",
       "short_name": "Billetera",
       "description": "Ver pasajes, PNRs y pólizas sin conexión",
-      "url": "/billetera"
+      "url": "/billetera#boveda"
     },
     {
       "name": "Radar de Vuelos",

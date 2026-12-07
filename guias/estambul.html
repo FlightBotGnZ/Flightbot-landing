@@ -36,7 +36,6 @@
   <script src="/js/theme.js" defer></script>
   <script src="/js/i18n-dict.js" defer></script>
   <script src="/js/i18n.js" defer></script>
-  <script src="/js/auth.js" defer></script>
   <script>
     // Inicialización inmediata antes del renderizado para evitar FOUC
     (function() {
@@ -302,7 +301,7 @@
     <nav class="flex items-center gap-2 text-xs dark:text-slate-500 text-slate-500 mb-8 theme-transition" aria-label="Breadcrumb">
       <a href="/" class="dark:hover:text-slate-300 hover:text-slate-800">Inicio</a>
       <span>/</span>
-      <a href="/guias/" class="dark:hover:text-slate-300 hover:text-slate-800">Blog de Viajes</a>
+      <a href="/guias" class="dark:hover:text-slate-300 hover:text-slate-800">Blog de Viajes</a>
       <span>/</span>
       <span class="font-semibold" style="color: var(--brand-primary);">Estambul</span>
     </nav>
@@ -627,7 +626,7 @@
     <!-- Sección 2: El Pie para ir a otros lados (Escapadas y Conexiones) -->
     <section id="escapadas-conexiones" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold text-sm">2</div>
+        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center font-bold text-sm">4</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">El Pie para ir a Otros Lados: Escapadas y Hubs</h2>
       </div>
       <p class="dark:text-slate-400 text-slate-600 text-sm mb-6 leading-relaxed theme-transition">
@@ -663,7 +662,7 @@
     <!-- Sección 3: Comparativa de Transporte (Tren vs Avión vs Auto) -->
     <section id="transporte-logistica" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-sm">3</div>
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-500 flex items-center justify-center font-bold text-sm">5</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">Logística de Transporte: Cómo Moverse Mejor</h2>
       </div>
       <div class="overflow-x-auto rounded-2xl border dark:border-slate-800 border-slate-200 dark:bg-slate-900/60 bg-white p-2 shadow-sm theme-transition">
@@ -713,7 +712,7 @@
     <!-- Sección 4: Dónde Conviene Alojarse -->
     <section id="donde-alojarse" class="mb-16 scroll-mt-24">
       <div class="flex items-center gap-3 mb-6">
-        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-sm">4</div>
+        <div class="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center font-bold text-sm">6</div>
         <h2 class="text-2xl sm:text-3xl font-extrabold dark:text-white text-slate-900 theme-transition">Dónde Hospedarse: Barrios Recomendados</h2>
       </div>
       <p class="dark:text-slate-400 text-slate-600 text-sm mb-6 leading-relaxed theme-transition">
@@ -738,7 +737,7 @@
                style="background-color: #003b95;">
               <span>🏨</span> Ver Hoteles en Sultanahmet
             </a>
-            <a href="/vuelos?destino=estambul"
+            <a href="/vuelos?dest=estambul"
                class="inline-flex items-center justify-center gap-1 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border dark:border-slate-700 border-slate-200 dark:bg-slate-800 bg-slate-100 dark:text-slate-200 text-slate-700 hover:text-blue-600"
                title="Buscar vuelos a Estambul en el Radar Web">
               <span>✈️</span> Vuelos
@@ -762,7 +761,7 @@
                style="background-color: #003b95;">
               <span>🏨</span> Ver Hoteles en Beyoğlu / Karaköy / Galata
             </a>
-            <a href="/vuelos?destino=estambul"
+            <a href="/vuelos?dest=estambul"
                class="inline-flex items-center justify-center gap-1 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border dark:border-slate-700 border-slate-200 dark:bg-slate-800 bg-slate-100 dark:text-slate-200 text-slate-700 hover:text-blue-600"
                title="Buscar vuelos a Estambul en el Radar Web">
               <span>✈️</span> Vuelos
@@ -786,7 +785,7 @@
                style="background-color: #003b95;">
               <span>🏨</span> Ver Hoteles en Kadıköy (Lado Asiático)
             </a>
-            <a href="/vuelos?destino=estambul"
+            <a href="/vuelos?dest=estambul"
                class="inline-flex items-center justify-center gap-1 text-xs font-bold py-2.5 px-3 rounded-xl transition-all border dark:border-slate-700 border-slate-200 dark:bg-slate-800 bg-slate-100 dark:text-slate-200 text-slate-700 hover:text-blue-600"
                title="Buscar vuelos a Estambul en el Radar Web">
               <span>✈️</span> Vuelos
@@ -870,7 +869,7 @@
         <div>
           <h4 class="text-base font-bold dark:text-white text-slate-900 theme-transition">Sobre la Redacción Editorial de FlightBot</h4>
           <p class="text-xs dark:text-slate-400 text-slate-600 mt-1 leading-relaxed theme-transition">
-            Nuestro equipo combina monitoreo automatizado de tarifas aéreas cada 48 horas con investigación turística de campo. Actualizamos estas guías semanalmente para asegurar que los precios de traslados, conexiones de trenes y zonas de hospedaje reflejen las condiciones reales de viaje en 2026.
+            Nuestro equipo combina monitoreo automatizado de tarifas aéreas cada 3 horas con investigación turística de campo. Actualizamos estas guías semanalmente para asegurar que los precios de traslados, conexiones de trenes y zonas de hospedaje reflejen las condiciones reales de viaje en 2026.
           </p>
         </div>
       </div>
@@ -897,10 +896,10 @@
           ¿Planeando tu viaje a Estambul?
         </h3>
         <p class="dark:text-slate-300 text-slate-600 text-sm sm:text-base leading-relaxed mb-6 theme-transition">
-          FlightBot analiza tarifas a Estambul (IST (Estambul Nuevo) / SAW (Sabiha Gökçen)) en tiempo real cada 48 horas. Consultá los mejores precios en nuestro buscador web o activá una alerta en Telegram para que Rolli te avise al instante cuando aparezca una caída récord.
+          FlightBot analiza tarifas a Estambul (IST (Estambul Nuevo) / SAW (Sabiha Gökçen)) automáticamente cada 3 horas. Consultá los mejores precios en nuestro buscador web o activá una alerta en Telegram para que Rolli te avise al instante cuando aparezca una caída récord.
         </p>
         <div class="flex flex-wrap items-center gap-3">
-          <a href="/vuelos?destino=estambul" 
+          <a href="/vuelos?dest=estambul" 
              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl text-white font-bold text-sm transition-all shadow-md hover:brightness-110"
              style="background: var(--brand-gradient);">
             <span>✈️</span> Ver Tarifas en Buscador
@@ -1217,7 +1216,7 @@
 
   <!-- Botón Flotante Volver Arriba -->
   <button id="fb-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-          class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
+          class="fixed bottom-24 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
           title="Volver arriba">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
@@ -1269,7 +1268,7 @@
       const isDark = document.documentElement.classList.contains('dark');
       if (isDark) {
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('fb_theme_mode', 'dark');
+        localStorage.setItem('fb_theme_mode', 'light');
       } else {
         document.documentElement.classList.add('dark');
         localStorage.setItem('fb_theme_mode', 'dark');

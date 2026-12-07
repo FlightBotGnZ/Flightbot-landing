@@ -111,23 +111,14 @@
     }
   </style>
 
-  <script>
-    (function() {
-      const savedTheme = localStorage.getItem('fb_theme_mode') || 'light';
-      const savedColor = 'aurora-mint';
-      if (savedTheme === 'dark') {
-        document.documentElement.classList.add('dark');
-      } else {
-        document.documentElement.classList.remove('dark');
-      }
-      document.documentElement.setAttribute('data-color', savedColor);
-    })();
-  </script>
+  <link rel="manifest" href="/manifest.json">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <!-- Vercel Web Analytics (mismo dominio, compatible con CSP script-src 'self') -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script src="/js/site-stats.js" defer></script>
   <script src="/js/theme.js" defer></script>
+  <script src="/js/telegram-webapp.js" defer></script>
   <script src="/js/i18n-dict.js" defer></script>
   <script src="/js/i18n.js" defer></script>
   <script>(function(){try{if(!localStorage.getItem('fb_theme_aurora_v2')){localStorage.setItem('fb_theme_mode','dark');localStorage.setItem('fb_theme_color','aurora-mint');localStorage.setItem('fb_theme_aurora_v2','1');}var m=localStorage.getItem('fb_theme_mode')||'dark';if(m==='dark'){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}document.documentElement.setAttribute('data-color','aurora-mint');}catch(_){}})();</script>
@@ -579,7 +570,7 @@
       </div>
 
       <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div>&copy; 2026 FlightBot. Diseñado para viajeros astutos.</div>
+        <div>&copy; <span class="current-year">2026</span> FlightBot. Diseñado para viajeros astutos.</div>
         <div class="flex flex-wrap items-center gap-4">
           <a href="/faq" class="hover-cyan-aurora transition-colors">Preguntas Frecuentes</a>
           <a href="/escapadas" class="hover-cyan-aurora transition-colors">Modo Ruta</a>
@@ -686,8 +677,11 @@
     function renderCupones() {
       const container = document.getElementById('cupones-grid');
       if (!container) return;
-      const data = ((window.CUPONES_DATA && window.CUPONES_DATA.length) ? window.CUPONES_DATA : CUPONES_DEFAULT)
-        .filter(c => c && c.activo !== false && c.codigo);
+      const hoyIsoCup = new Date().toISOString().slice(0, 10);
+      const fuenteCupones = (window.CUPONES_DATA && window.CUPONES_DATA.length) ? window.CUPONES_DATA : CUPONES_DEFAULT;
+      const data = (typeof window.getCuponesVigentes === 'function')
+        ? window.getCuponesVigentes()
+        : fuenteCupones.filter(c => c && c.activo !== false && c.codigo && (!c.expira_en || String(c.expira_en) >= hoyIsoCup));
 
       if (!data.length) {
         container.innerHTML = '<div class="col-span-full text-center py-6 text-xs text-slate-500 dark:text-slate-400">No hay cupones promocionales activos detectados en este momento.</div>';
@@ -751,9 +745,25 @@
     let currentMoneda = (localStorage.getItem('fb_user_currency') === 'ARS' || localStorage.getItem('fb_user_currency') === 'USD') ? localStorage.getItem('fb_user_currency') : 'DEFAULT';
     let cardPestanasActivas = {}; // { [destId]: 'proximos_3m' | 'planificar_6m' }
     let cardSlideActivos = {}; // { [`${destId}:${tabKey}`]: number }
+    function actualizarBotonesMonedaRelampago(m) {
+      ['btn-mon-def', 'btn-mon-ars', 'btn-mon-usd'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.style.backgroundColor = '';
+          el.className = 'px-2.5 py-1 rounded-xl dark:text-slate-400 text-slate-600 hover:text-white font-bold';
+        }
+      });
+      const activeBtn = document.getElementById(m === 'DEFAULT' ? 'btn-mon-def' : (m === 'ARS' ? 'btn-mon-ars' : 'btn-mon-usd'));
+      if (activeBtn) {
+        activeBtn.style.backgroundColor = 'var(--brand-primary)';
+        activeBtn.className = 'px-2.5 py-1 rounded-xl text-white shadow-xs font-bold';
+      }
+    }
+
     window.addEventListener('flightbot:currencyChange', function(e) {
       const c = (e && e.detail && e.detail.currency) || 'NATIVO';
       currentMoneda = (c === 'ARS' || c === 'USD') ? c : 'DEFAULT';
+      actualizarBotonesMonedaRelampago(currentMoneda);
       renderVuelos();
     });
 
@@ -818,13 +828,39 @@
         const diasCalc = Number.isNaN(idaDate.getTime())
           ? (s.dias_restantes || 5)
           : Math.max(1, Math.round((idaDate - hoy) / (24 * 60 * 60 * 1000)));
+        const formatearRangoIso = (fIda, fVuelta) => {
+          if (!fIda || !/^\d{4}-\d{2}-\d{2}$/.test(String(fIda))) return '';
+          const [, m1, d1] = String(fIda).split('-');
+          const mes1 = NOMBRES_CORTOS[Math.max(0, parseInt(m1, 10) - 1)] || m1;
+          if (!fVuelta || !/^\d{4}-\d{2}-\d{2}$/.test(String(fVuelta))) return `${d1} ${mes1}`;
+          const [y2, m2, d2] = String(fVuelta).split('-');
+          const mes2 = NOMBRES_CORTOS[Math.max(0, parseInt(m2, 10) - 1)] || m2;
+          return `${d1} ${mes1} - ${d2} ${mes2} ${y2}`;
+        };
+        const fechasConsistentes = formatearRangoIso(s.fecha_ida, s.fecha_vuelta) || traducirMesesTexto(s.fechas_texto);
         return {
           ...s,
           opcion: s.opcion || (idxFallback + 1),
           etiqueta_opcion: s.etiqueta_opcion || (idxFallback === 0 ? '🔥 Mejor Tarifa' : `⚡ Opción ${idxFallback + 1}`),
-          fechas_texto: traducirMesesTexto(s.fechas_texto),
+          fechas_texto: fechasConsistentes,
           dias_restantes: diasCalc
         };
+      };
+
+      // Calcula antigüedad REAL en horas desde found_at (auto-expiración de tarjetas vencidas >72h)
+      const calcularEdadRealHs = (s) => {
+        if (s && s.found_at) {
+          const raw = String(s.found_at).trim();
+          const iso = /(?:Z|[+-]\d{2}:\d{2})$/.test(raw) ? raw : `${raw}Z`;
+          const ms = Date.parse(iso);
+          if (Number.isFinite(ms)) {
+            return Math.max(0, (Date.now() - ms) / 3600000);
+          }
+        }
+        if (s && s.antiguedad_hs !== null && s.antiguedad_hs !== undefined && Number.isFinite(Number(s.antiguedad_hs))) {
+          return Math.max(0, Number(s.antiguedad_hs));
+        }
+        return null;
       };
 
       const rel = (dest && dest.oportunidad_relampago) || {};
@@ -832,12 +868,11 @@
       const ahorroEbNum = Math.max(15, Math.round(baseAhorroNum * 0.92));
 
       const tierFrescuraCard = (s) => {
-        const hs = s && s.antiguedad_hs;
-        if (hs === null || hs === undefined || !Number.isFinite(Number(hs))) return 1;
-        const n = Number(hs);
-        if (n <= 18) return 0;
-        if (n <= 24) return 1;
-        if (n <= 48) return 2;
+        const hs = calcularEdadRealHs(s);
+        if (hs === null) return 3;
+        if (hs <= 18) return 0;
+        if (hs <= 24) return 1;
+        if (hs <= 48) return 2;
         return 3;
       };
 
@@ -850,15 +885,18 @@
         return pa - pb;
       });
 
-      // Recolectar pool de ofertas reales vigentes (prioridad: /api/vuelos > cazador v2 > cazador legacy > oportunidad_relampago)
+      // Recolectar pool de ofertas reales vigentes (descarta automáticamente vencidas >72h, fechas pasadas y Flybondi)
       const poolMap = new Map();
       const agregarAlPool = (s) => {
         if (!s || !s.fecha_ida || s.fecha_ida < fechaMinimaIso) return;
         if (s.es_real_aviasales === false) return;
-        if (s.antiguedad_hs !== null && s.antiguedad_hs !== undefined && Number(s.antiguedad_hs) > 72) return;
+        const aeroStr = String(s.aerolinea_gate || s.aerolinea || '').toLowerCase();
+        if (aeroStr.includes('flybondi')) return;
+        const edadRealHs = calcularEdadRealHs(s);
+        if (edadRealHs === null || edadRealHs > 72) return;
         const key = `${s.fecha_ida}_${s.fecha_vuelta || ''}`;
         if (!poolMap.has(key)) {
-          poolMap.set(key, normalizarSalidaVigente(s, poolMap.size));
+          poolMap.set(key, normalizarSalidaVigente({ ...s, antiguedad_hs: Math.round(edadRealHs * 10) / 10 }, poolMap.size));
         }
       };
 
@@ -1027,19 +1065,13 @@
     };
 
     function cambiarMoneda(m) {
-      currentMoneda = m;
-      ['btn-mon-def', 'btn-mon-ars', 'btn-mon-usd'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.style.backgroundColor = '';
-          el.className = 'px-2.5 py-1 rounded-xl dark:text-slate-400 text-slate-600 hover:text-white font-bold';
-        }
-      });
-      const activeBtn = document.getElementById(m === 'DEFAULT' ? 'btn-mon-def' : (m === 'ARS' ? 'btn-mon-ars' : 'btn-mon-usd'));
-      if (activeBtn) {
-        activeBtn.style.backgroundColor = 'var(--brand-primary)';
-        activeBtn.className = 'px-2.5 py-1 rounded-xl text-white shadow-xs font-bold';
+      const targetGlobal = (m === 'ARS' || m === 'USD') ? m : 'NATIVO';
+      if (typeof window.cambiarMonedaGlobal === 'function') {
+        window.cambiarMonedaGlobal(targetGlobal);
+        return;
       }
+      currentMoneda = (m === 'ARS' || m === 'USD') ? m : 'DEFAULT';
+      actualizarBotonesMonedaRelampago(currentMoneda);
       renderVuelos();
     }
 
@@ -1135,7 +1167,12 @@
       const container = document.getElementById('vuelos-relampago-grid');
       if (!container || !window.RADAR_DATA) return;
 
-      const todosActivos = window.RADAR_DATA.filter(d => Boolean(d.oportunidad_relampago && d.oportunidad_relampago.activa));
+      // Solo considerar vigentes los destinos que tengan al menos 1 salida real no vencida (<= 72h y fecha futura)
+      const todosActivos = window.RADAR_DATA.filter(d => {
+        if (!d || !d.oportunidad_relampago || !d.oportunidad_relampago.activa) return false;
+        const horiz = calcularHorizontesDestino(d);
+        return horiz && horiz.tabs && horiz.tabs.some(t => Array.isArray(t.salidas) && t.salidas.length > 0);
+      });
 
       // Actualizar contadores reales del Hero y filtros regionales
       try {
@@ -1185,13 +1222,13 @@
           const precioUsdRef = Number((salRef && salRef.precio_usd) || (rel && rel.precio_usd_num) || 0);
           const reg = obtenerRegionDestino(d);
           if (currentPresupuesto === 'cabotaje_120k') {
-            return d.es_cabotaje && ((precioArsRef > 0 && precioArsRef <= 135000) || (precioUsdRef > 0 && precioUsdRef <= 100));
+            return d.es_cabotaje && precioArsRef > 0 && precioArsRef <= 120000;
           } else if (currentPresupuesto === 'brasil_350') {
-            return reg === 'brasil' && precioUsdRef > 0 && precioUsdRef <= 380;
+            return reg === 'brasil' && precioUsdRef > 0 && precioUsdRef <= 350;
           } else if (currentPresupuesto === 'caribe_650' || currentPresupuesto === 'caribe_600') {
             return (reg === 'caribe' || reg === 'america') && precioUsdRef > 0 && precioUsdRef <= 650;
           } else if (currentPresupuesto === 'europa_950') {
-            return reg === 'europa_mundo' && precioUsdRef > 0 && precioUsdRef <= 1050;
+            return reg === 'europa_mundo' && precioUsdRef > 0 && precioUsdRef <= 950;
           }
           return true;
         });
@@ -1289,19 +1326,21 @@
         const cuposRestantes = diasRef <= 10 ? 2 : (diasRef <= 25 || ahorroPctNum >= 30 ? 3 : 4);
         const pctReservado = Math.min(96, Math.max(72, Math.round(68 + (ahorroPctNum * 0.6) + Math.max(0, 20 - diasRef) * 0.4)));
 
-        // 3. Cupón Aplicable 1-Clic (solo si existe un cupón activo real en CUPONES_DATA)
-        const cuponesActivos = (window.CUPONES_DATA || []).filter(c => c && c.activo !== false && c.codigo);
+        // 3. Cupón Aplicable 1-Clic (solo cupones vigentes y no vencidos)
+        const cuponesActivos = (typeof window.getCuponesVigentes === 'function')
+          ? window.getCuponesVigentes()
+          : (window.CUPONES_DATA || []).filter(c => c && c.activo !== false && c.codigo);
         const buscarCupon = (id) => cuponesActivos.find(c => c.id === id);
         let cuponMatch = null;
         const regDest = obtenerRegionDestino(dest);
         if (dest.es_cabotaje) {
-          cuponMatch = buscarCupon('jetsmart');
+          cuponMatch = buscarCupon('jetsmart') || buscarCupon('aerolineas');
         } else if (regDest === 'caribe') {
-          cuponMatch = buscarCupon('arajet');
+          cuponMatch = buscarCupon('despegar') || buscarCupon('booking');
         } else if (regDest === 'brasil') {
-          cuponMatch = buscarCupon('despegar');
+          cuponMatch = buscarCupon('despegar') || buscarCupon('booking');
         } else {
-          cuponMatch = buscarCupon('booking');
+          cuponMatch = buscarCupon('booking') || buscarCupon('despegar');
         }
         const cuponInfo = cuponMatch ? { portal: cuponMatch.portal, codigo: cuponMatch.codigo, beneficio: cuponMatch.badge } : null;
 
@@ -1310,9 +1349,17 @@
         if (salidaActiva) {
           const salida = salidaActiva;
           const ordenActual = slideIdx + 1;
-          let precioSalidaStr = `$ ${Number(salida.precio_ars).toLocaleString('es-AR')} ARS`;
+          const fxLive = (typeof window.getTiposCambioVivos === 'function' ? window.getTiposCambioVivos() : null) || { usdArs: 1350 };
+          const usdArsLive = Number(fxLive.usdArs) > 100 ? Number(fxLive.usdArs) : 1350;
+          const arsDinamico = dest.es_cabotaje
+            ? Number(salida.precio_ars || 0)
+            : Math.round(Number(salida.precio_usd || 0) * usdArsLive);
+          const usdDinamico = dest.es_cabotaje
+            ? Math.round(Number(salida.precio_ars || 0) / usdArsLive)
+            : Number(salida.precio_usd || 0);
+          let precioSalidaStr = `$ ${arsDinamico.toLocaleString('es-AR')} ARS`;
           if (currentMoneda === 'USD' || (!dest.es_cabotaje && currentMoneda === 'DEFAULT')) {
-            precioSalidaStr = `US$ ${salida.precio_usd}`;
+            precioSalidaStr = `US$ ${usdDinamico.toLocaleString('en-US')}`;
           }
 
           const esPlanificar = tabActiva === 'planificar_6m';
@@ -1326,13 +1373,14 @@
           const fechaIda = salida.fecha_ida;
           const fechaVuelta = salida.fecha_vuelta;
 
-          // Enlaces robustos sin fallas anti-error de Google Flights / Kiwi / Despegar / Booking
+          // Construir Google Flights siempre desde fechaIda/fechaVuelta para evitar contradicciones con URLs viejas
+          const primaryIata = String(iata || '').split(/[\/,\s]+/)[0].trim().toUpperCase();
           const origGf = dest.es_cabotaje ? 'BUE' : 'EZE';
           const currGf = (currentMoneda === 'USD' || (!dest.es_cabotaje && currentMoneda === 'DEFAULT')) ? 'USD' : 'ARS';
-          const urlGf = salida.google_flights_url || `https://www.google.com/travel/flights?q=Flights%20to%20${iata}%20from%20${origGf}%20on%20${fechaIda}%20through%20${fechaVuelta}&hl=es&curr=${currGf}`;
+          const urlGf = `https://www.google.com/travel/flights?q=Flights%20to%20${primaryIata}%20from%20${origGf}%20on%20${fechaIda}%20through%20${fechaVuelta}&hl=es&curr=${currGf}`;
           const kiwiAffilId = 'travelpayoutsdeeplink_flightbot-landing.vercel.app_fd35e8e828cf46f19c2af3768-791785';
-          const urlKiwi = `https://www.kiwi.com/deep?from=BUE&to=${iata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${kiwiAffilId}`;
-          const urlDespegar = `https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/${encodeURIComponent(String(iata || '').toUpperCase())}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
+          const urlKiwi = `https://www.kiwi.com/deep?from=BUE&to=${primaryIata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${kiwiAffilId}`;
+          const urlDespegar = `https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/${encodeURIComponent(primaryIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
           const hotelRef = (dest.hoteles && dest.hoteles[0]) ? dest.hoteles[0] : { nombre: '' };
           const urlBooking = generarBookingHotelUrl(hotelRef, dest, fechaIda, fechaVuelta);
 
@@ -1552,6 +1600,7 @@
 
     // Inicialización al cargar la página
     document.addEventListener('DOMContentLoaded', async () => {
+      actualizarBotonesMonedaRelampago(currentMoneda);
       renderCupones();
       renderVuelos();
       actualizarEstadoSincronizacionRelampago('Catálogo local', '');

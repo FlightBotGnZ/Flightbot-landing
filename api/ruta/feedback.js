@@ -1,9 +1,10 @@
 /**
  * FlightBot - API Endpoint Serverless en Vercel: /api/ruta/feedback
  * Termómetro de asfalto comunitario y reseñas de conductores en tiempo real.
+ * Soporta persistencia distribuida vía Upstash Redis / Vercel KV (con fallback seguro en memoria).
  */
 
-const { extractClientIp, pruneRateLimitMap } = require('../_security');
+const { extractClientIp, isSafeRemoteHttpsUrl, pruneRateLimitMap } = require('../_security');
 
 const ALLOWED_ORIGINS = new Set([
   'https://flightbot.com.ar',
@@ -15,6 +16,9 @@ const ALLOWED_ORIGINS = new Set([
 
 const RATE_LIMIT_RUTA_FEEDBACK = new Map();
 const VALID_CALIFICACIONES = new Set(['billar', 'buena', 'precaucion', 'destruida']);
+
+// Almacenamiento en memoria por destino (fallback cuando no hay Upstash Redis / Vercel KV configurado)
+const MEM_STORE_BY_DEST = new Map();
 
 function verificarRateLimitRuta(ip) {
   const ahora = Date.now();
@@ -30,47 +34,179 @@ function verificarRateLimitRuta(ip) {
   return registro.length <= maxEnvios;
 }
 
-// Memoria volátil de comentarios recientes aportados por usuarios
-const COMENTARIOS_DINAMICOS = [
-  {
-    ruta_clave: 'buenos aires a bariloche',
-    icono: '⚠️',
-    autor: 'Conductor Verificado',
-    fecha_relativa: 'hace 3 horas',
-    comentario: 'RN 152 con baches profundos entre El Carancho y Puelches. Conviene desviar por RN 35 y RN 154.'
-  },
-  {
-    ruta_clave: 'buenos aires a san bernardo',
-    icono: '🎱',
-    autor: 'Viajero Rutero',
-    fecha_relativa: 'ayer',
-    comentario: 'Autovía 2 recién reasfaltada hasta Dolores. Tránsito fluido y banquinas cortadas.'
-  },
-  {
-    ruta_clave: 'buenos aires a tandil',
-    icono: '🟢',
-    autor: 'Turista Familiar',
-    fecha_relativa: 'hace 2 días',
-    comentario: 'RN 3 y RP 226 en excelente estado. Estación YPF Full disponible 24 hs.'
-  }
-];
-
 function normalizar(str) {
   return String(str || '')
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9\s-]/g, '')
     .trim();
 }
 
-function escaparHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+function limpiarTextoPlano(str, maxLen) {
+  // Limpiar caracteres de control sin escapar entidades HTML (el cliente renderiza con .textContent)
+  return String(str || '')
+    .replace(/[\u0000-\u001F\u007F<>]/g, '')
+    .trim()
+    .slice(0, maxLen);
+}
+
+function getKvConfig() {
+  const url = (process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL || '').trim();
+  const token = (process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN || '').trim();
+  if (!url || !token || !isSafeRemoteHttpsUrl(url)) return null;
+  return { url: url.replace(/\/+$/, ''), token };
+}
+
+async function kvGetJson(key) {
+  const cfg = getKvConfig();
+  if (!cfg) return null;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2000);
+    const res = await fetch(`${cfg.url}/get/${encodeURIComponent(key)}`, {
+      headers: { Authorization: `Bearer ${cfg.token}` },
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json();
+    if (!data || !data.result) return null;
+    return typeof data.result === 'string' ? JSON.parse(data.result) : data.result;
+  } catch (_e) {
+    return null;
+  }
+}
+
+async function kvSetJson(key, value) {
+  const cfg = getKvConfig();
+  if (!cfg) return false;
+  try {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 2000);
+    const payload = JSON.stringify(value);
+    const res = await fetch(`${cfg.url}/set/${encodeURIComponent(key)}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${cfg.token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload),
+      signal: ctrl.signal
+    });
+    clearTimeout(timer);
+    return res.ok;
+  } catch (_e) {
+    return false;
+  }
+}
+
+function crearEstadoInicialRuta(destNorm) {
+  // Referencia base transparente cuando aún no hay votos reales guardados en el corredor
+  if (destNorm.includes('bariloche') || destNorm.includes('neuquen') || destNorm.includes('pampa')) {
+    return {
+      votos: { billar: 0, buena: 0, precaucion: 0, destruida: 0 },
+      comentarios: [
+        {
+          icono: '⚠️',
+          autor: 'Referencia Vial FlightBot',
+          fecha_relativa: 'guía vial',
+          comentario: 'RN 152 con baches profundos entre Gral. Acha y Casa de Piedra. Desvío recomendado por RN 143 y RP 20 (Ruta del Desierto).'
+        }
+      ]
+    };
+  }
+  return {
+    votos: { billar: 0, buena: 0, precaucion: 0, destruida: 0 },
+    comentarios: []
+  };
+}
+
+async function cargarEstadoRuta(destNorm) {
+  const key = `fb:ruta:feedback:${destNorm || 'general'}`;
+  const fromKv = await kvGetJson(key);
+  if (fromKv && fromKv.votos) return fromKv;
+  if (MEM_STORE_BY_DEST.has(key)) return MEM_STORE_BY_DEST.get(key);
+  const init = crearEstadoInicialRuta(destNorm);
+  MEM_STORE_BY_DEST.set(key, init);
+  return init;
+}
+
+async function guardarEstadoRuta(destNorm, state) {
+  const key = `fb:ruta:feedback:${destNorm || 'general'}`;
+  MEM_STORE_BY_DEST.set(key, state);
+  await kvSetJson(key, state);
+}
+
+function construirResumenTermometro(destRaw, destNorm, state) {
+  const v = state.votos || { billar: 0, buena: 0, precaucion: 0, destruida: 0 };
+  const totalVotos = (v.billar || 0) + (v.buena || 0) + (v.precaucion || 0) + (v.destruida || 0);
+
+  let pct = { billar: 0, buena: 0, precaucion: 0, destruida: 0 };
+  let icono = '🛣️';
+  let etiqueta = 'Sin reportes recientes aún';
+  let descripcion = 'Sé el primero en reportar el estado del asfalto en esta ruta para ayudar a otros viajeros.';
+  let colorHex = '#38bdf8';
+
+  if (totalVotos > 0) {
+    pct = {
+      billar: Math.round(((v.billar || 0) / totalVotos) * 100),
+      buena: Math.round(((v.buena || 0) / totalVotos) * 100),
+      precaucion: Math.round(((v.precaucion || 0) / totalVotos) * 100),
+      destruida: Math.round(((v.destruida || 0) / totalVotos) * 100)
+    };
+    const scoreBueno = pct.billar + pct.buena;
+    if (pct.destruida >= 35) {
+      icono = '🔴';
+      etiqueta = 'Comunidad: Calzada Deteriorada';
+      descripcion = 'Varios conductores reportaron tramos rotos o pozos profundos. Circular de día y con precaución.';
+      colorHex = '#f43f5e';
+    } else if (pct.precaucion + pct.destruida >= 40) {
+      icono = '⚠️';
+      etiqueta = 'Comunidad: Transitar con Precaución';
+      descripcion = 'Reportes comunitarios indican obras, banquinas descalzadas o sectores con baches.';
+      colorHex = '#f59e0b';
+    } else if (pct.billar >= 50) {
+      icono = '🎱';
+      etiqueta = 'Comunidad: ¡Un Billar!';
+      descripcion = 'La mayoría de los conductores reporta asfalto en óptimas condiciones.';
+      colorHex = '#10b981';
+    } else if (scoreBueno >= 60) {
+      icono = '🟢';
+      etiqueta = 'Comunidad: Buena Calzada';
+      descripcion = 'Ruta transitable y en buen estado según los últimos reportes.';
+      colorHex = '#10b981';
+    }
+  } else if (destNorm.includes('bariloche') || destNorm.includes('neuquen') || destNorm.includes('pampa')) {
+    icono = '⚠️';
+    etiqueta = 'Referencia Vial: Precaución RN 152 / RN 151';
+    descripcion = 'Aún sin votos comunitarios hoy. Recomendamos desvío por RP 20 y circular de día en RN 151.';
+    colorHex = '#f59e0b';
+  }
+
+  const comentarios = Array.isArray(state.comentarios) && state.comentarios.length > 0
+    ? state.comentarios
+    : [
+        {
+          icono: '💬',
+          autor: 'Comunidad FlightBot',
+          fecha_relativa: 'activo',
+          comentario: `Todavía no hay reportes recientes para ${limpiarTextoPlano(destRaw || 'esta ruta', 60)}. ¡Sumá tu experiencia en el volante!`
+        }
+      ];
+
+  return {
+    ok: true,
+    total_votos: totalVotos,
+    porcentajes: pct,
+    semaforo_comunitario: {
+      icono,
+      etiqueta,
+      descripcion,
+      color_hex: colorHex
+    },
+    comentarios
+  };
 }
 
 module.exports = async function handler(req, res) {
@@ -89,60 +225,21 @@ module.exports = async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // 1. OBTENER RESEÑAS Y TERMÓMETRO (GET)
+  // 1. OBTENER RESEÑAS Y TERMÓMETRO REAL (GET)
   if (req.method === 'GET') {
-    res.setHeader('Cache-Control', 's-maxage=120, stale-while-revalidate=300');
-    const orig = normalizar(req.query.origen || 'Buenos Aires');
-    const dest = normalizar(req.query.destino || 'Bariloche');
-    const rutaKey = `${orig} a ${dest}`;
-
-    const comentariosRuta = COMENTARIOS_DINAMICOS.filter(c =>
-      c.ruta_clave.includes(dest) || dest.includes(c.ruta_clave.split(' a ')[1] || '')
-    );
-
-    let icono = '🎱';
-    let etiqueta = 'Comunidad: ¡Un Billar!';
-    let descripcion = 'La gran mayoría de los conductores reporta asfalto óptimo para viajar.';
-    let colorHex = '#10b981';
-    let pct = { billar: 60, buena: 25, precaucion: 10, destruida: 5 };
-
-    if (dest.includes('bariloche') || dest.includes('neuquen') || dest.includes('pampa')) {
-      icono = '⚠️';
-      etiqueta = 'Comunidad: Precaución en RN 152 / RN 151';
-      descripcion = 'Reportes de pozos en tramos de La Pampa y norte de Río Negro. Manejar de día.';
-      colorHex = '#f59e0b';
-      pct = { billar: 20, buena: 30, precaucion: 40, destruida: 10 };
-    }
-
-    return res.status(200).json({
-      ok: true,
-      total_votos: 34,
-      porcentajes: pct,
-      semaforo_comunitario: {
-        icono: icono,
-        etiqueta: etiqueta,
-        descripcion: descripcion,
-        color_hex: colorHex
-      },
-      comentarios: comentariosRuta.length > 0 ? comentariosRuta : [
-        {
-          icono: icono,
-          autor: 'Comunidad FlightBot',
-          fecha_relativa: 'hace poco',
-          comentario: `Ruta hacia ${req.query.destino || 'destino'} monitoreada por conductores de la comunidad.`
-        }
-      ]
-    });
+    res.setHeader('Cache-Control', 'no-store');
+    const destRaw = String((req.query && req.query.destino) || 'Bariloche').slice(0, 60);
+    const destNorm = normalizar(destRaw);
+    const state = await cargarEstadoRuta(destNorm);
+    return res.status(200).json(construirResumenTermometro(destRaw, destNorm, state));
   }
 
-  // 2. ENVIAR RESEÑA O VOTO (POST)
+  // 2. REGISTRAR VOTO O RESEÑA REAL (POST)
   if (req.method === 'POST') {
     const clientIp = extractClientIp(req);
     if (!verificarRateLimitRuta(clientIp)) {
-      return res.status(429).json({
-        ok: false,
-        mensaje: 'Demasiados reportes recientes desde tu IP. Por favor aguardá unos minutos.'
-      });
+      const msg = 'Demasiados reportes recientes desde tu IP. Por favor aguardá unos minutos.';
+      return res.status(429).json({ ok: false, error: msg, mensaje: msg });
     }
 
     let body = req.body;
@@ -155,45 +252,45 @@ module.exports = async function handler(req, res) {
     }
     body = body || {};
 
-    const orig = normalizar(body.origen || 'Buenos Aires').slice(0, 60);
-    const dest = normalizar(body.destino || 'Destino').slice(0, 60);
+    const destRaw = limpiarTextoPlano(body.destino || 'Destino', 60);
+    const destNorm = normalizar(destRaw);
     const calif = normalizar(body.calificacion || 'buena');
     if (!VALID_CALIFICACIONES.has(calif)) {
-      return res.status(400).json({
-        ok: false,
-        mensaje: 'Calificación de ruta inválida.'
-      });
+      const msg = 'Calificación de ruta inválida.';
+      return res.status(400).json({ ok: false, error: msg, mensaje: msg });
     }
-    const comentario = String(body.comentario || '').trim().slice(0, 300);
-    const autor = String(body.autor || 'Conductor').trim().slice(0, 50);
 
-    const iconoMap = {
-      billar: '🎱',
-      buena: '🟢',
-      precaucion: '🟡',
-      destruida: '🔴'
-    };
+    const comentario = limpiarTextoPlano(body.comentario || '', 300);
+    const autor = limpiarTextoPlano(body.autor || 'Conductor', 50) || 'Conductor';
+    const iconoMap = { billar: '🎱', buena: '🟢', precaucion: '🟡', destruida: '🔴' };
+
+    const state = await cargarEstadoRuta(destNorm);
+    state.votos = state.votos || { billar: 0, buena: 0, precaucion: 0, destruida: 0 };
+    state.votos[calif] = (Number(state.votos[calif]) || 0) + 1;
 
     if (comentario) {
-      COMENTARIOS_DINAMICOS.unshift({
-        ruta_clave: `${orig} a ${dest}`,
+      state.comentarios = Array.isArray(state.comentarios) ? state.comentarios : [];
+      state.comentarios.unshift({
         icono: iconoMap[calif] || '🚗',
-        autor: escaparHtml(autor),
+        autor,
         fecha_relativa: 'recién',
-        comentario: escaparHtml(comentario)
+        comentario
       });
-      if (COMENTARIOS_DINAMICOS.length > 50) {
-        COMENTARIOS_DINAMICOS.pop();
+      if (state.comentarios.length > 30) {
+        state.comentarios = state.comentarios.slice(0, 30);
       }
     }
 
+    await guardarEstadoRuta(destNorm, state);
+    const resumenActualizado = construirResumenTermometro(destRaw, destNorm, state);
+
     return res.status(200).json({
-      ok: true,
+      ...resumenActualizado,
       mensaje: '¡Voto registrado con éxito en el termómetro comunitario!'
     });
   }
 
-  return res.status(405).json({ error: 'Method Not Allowed' });
+  return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
 };
 
 module.exports.default = module.exports;

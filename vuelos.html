@@ -1255,10 +1255,11 @@
 
             <!-- Filtro Rápido de Cadenas -->
             <div class="flex items-center gap-2 flex-wrap" id="resorts-cadenas-filter">
-              <button type="button" onclick="window.filtrarResortsCadena('todos')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow-xs">Todos (<span data-fb-stat="resorts">31</span>)</button>
-              <button type="button" onclick="window.filtrarResortsCadena('Bahia Principe')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Bahia Principe</button>
-              <button type="button" onclick="window.filtrarResortsCadena('Grand Palladium')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Palladium</button>
-              <button type="button" onclick="window.filtrarResortsCadena('Dreams / Secrets')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Dreams / Hyatt</button>
+              <button type="button" data-cadena="todos" onclick="window.filtrarResortsCadena('todos')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow-xs">Todos (<span data-fb-stat="resorts">31</span>)</button>
+              <button type="button" data-cadena="Bahia Principe" onclick="window.filtrarResortsCadena('Bahia Principe')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Bahia Principe</button>
+              <button type="button" data-cadena="Palladium" onclick="window.filtrarResortsCadena('Palladium')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Palladium</button>
+              <button type="button" data-cadena="Dreams / Secrets" onclick="window.filtrarResortsCadena('Dreams / Secrets')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">Dreams / Hyatt</button>
+              <button type="button" data-cadena="otras" onclick="window.filtrarResortsCadena('otras')" class="px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors">RIU · Barceló · Otras</button>
             </div>
           </div>
 
@@ -1546,6 +1547,7 @@
         }
       });
       let currentDestinationId = 'bariloche';
+      window.currentDestinationId = currentDestinationId;
       let isTransitioning = false;
       let currentRegionFilter = 'todos';
 
@@ -1589,9 +1591,9 @@
         const cdnUrl = `https://flagcdn.com/w80/${code}.png`;
         const localUrl = `img/flags/${code}.png`;
         if (tamano === 'sm') {
-          return `<img src="${localUrl}" onerror="this.onerror=null; this.src='${cdnUrl}'" alt="${dest.pais}" class="w-7 h-5 object-cover rounded shadow-sm border border-slate-200/60 dark:border-slate-700/80 flex-shrink-0 group-hover:scale-110 transition-transform" loading="lazy" / decoding="async">`;
+          return `<img src="${localUrl}" onerror="this.onerror=null; this.src='${cdnUrl}'" alt="${dest.pais}" class="w-7 h-5 object-cover rounded shadow-sm border border-slate-200/60 dark:border-slate-700/80 flex-shrink-0 group-hover:scale-110 transition-transform" loading="lazy" decoding="async">`;
         }
-        return `<img src="${localUrl}" onerror="this.onerror=null; this.src='${cdnUrl}'" alt="${dest.pais}" class="w-12 h-8 sm:w-14 sm:h-9 object-cover rounded-md shadow-md border border-slate-200/60 dark:border-slate-700/80 flex-shrink-0" loading="lazy" / decoding="async">`;
+        return `<img src="${localUrl}" onerror="this.onerror=null; this.src='${cdnUrl}'" alt="${dest.pais}" class="w-12 h-8 sm:w-14 sm:h-9 object-cover rounded-md shadow-md border border-slate-200/60 dark:border-slate-700/80 flex-shrink-0" loading="lazy" decoding="async">`;
       }
 
 
@@ -1624,26 +1626,36 @@
       }
     }
 
+    function _refrescarVistasPorMonedaOFx() {
+      if (typeof renderSidebar === 'function') renderSidebar();
+      if (typeof window.renderRadarDestino === 'function' && currentDestinationId) {
+        window.renderRadarDestino(currentDestinationId, true);
+      }
+      if (typeof window.renderizarResortsCards === 'function') {
+        window.renderizarResortsCards();
+      }
+      if (window._lastFeedData && typeof window._rerenderFeedResultados === 'function') {
+        window._rerenderFeedResultados();
+      }
+    }
+
     window.addEventListener('flightbot:fxUpdate', function(ev) {
       const d = ev && ev.detail ? ev.detail : null;
       if (d && d.usdArs) {
         actualizarTiposCambioEnPantalla(d.usdArs, d.eurUsd, false);
-        if (typeof window.renderRadarDestino === 'function' && window.currentDestinationId) {
-          window.renderRadarDestino(window.currentDestinationId);
-        }
+        _refrescarVistasPorMonedaOFx();
       }
     });
 
-    // Inicialización del modo de moneda: DEFAULT (Cabotaje ARS, Europa EUR, Resto USD) al iniciar
-    if (!localStorage.getItem('fb_user_currency_v6')) {
-      localStorage.setItem('fb_user_currency', 'DEFAULT');
-      localStorage.setItem('fb_user_currency_v6', '1');
-    }
-    let currentMonedaGlobal = localStorage.getItem('fb_user_currency') || 'DEFAULT';
-    if (currentMonedaGlobal !== 'DEFAULT' && currentMonedaGlobal !== 'ARS' && currentMonedaGlobal !== 'USD') {
-      currentMonedaGlobal = 'DEFAULT';
-      localStorage.setItem('fb_user_currency', 'DEFAULT');
-    }
+    window.addEventListener('flightbot:currencyChange', function(ev) {
+      const c = (ev && ev.detail && ev.detail.currency) || 'NATIVO';
+      currentMonedaGlobal = (c === 'ARS' || c === 'USD') ? c : 'DEFAULT';
+      _refrescarVistasPorMonedaOFx();
+    });
+
+    // Inicialización del modo de moneda sincronizada con theme.js (NATIVO / ARS / USD)
+    const _savedCurrInit = localStorage.getItem('fb_user_currency') || 'NATIVO';
+    let currentMonedaGlobal = (_savedCurrInit === 'ARS' || _savedCurrInit === 'USD') ? _savedCurrInit : 'DEFAULT';
     let currentSearchQuery = '';
 
     // Formateador dinámico y robusto respetando la tri-moneda (DEFAULT / ARS / USD)
@@ -2495,7 +2507,11 @@
       // Generar las Tarjetas de Vuelos y Hospedajes en Ancho Completo (Piso Inferior w-full)
       function generarTarjetasFullWidthHtml(dest) {
         const ciudadLimpia = (dest.ciudad || '').split('&')[0].split('(')[0].trim();
-        const flightGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${dest.iata}%20from%20BUE&hl=es`;
+        // Respetar el origen seleccionado en el Radar y normalizar destinos multi-IATA (ej. "JFK / EWR" -> "JFK")
+        const originIata = (typeof currentRadarOrigin === 'string' && /^[A-Z]{3}$/.test(currentRadarOrigin)) ? currentRadarOrigin : 'BUE';
+        const originLabel = (typeof RADAR_ORIGIN_LABELS === 'object' && RADAR_ORIGIN_LABELS[originIata]) ? RADAR_ORIGIN_LABELS[originIata] : 'Buenos Aires';
+        const primaryDestIata = String(dest.iata || '').split(/[\/,\s]+/)[0].trim().toUpperCase();
+        const flightGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${primaryDestIata}%20from%20${originIata}&hl=es`;
         const bookingCityUrl = `https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(limpiarNombreCiudad(dest.ciudad))}&lang=es`;
         const tgCmd = (dest.comando_tg || '').replace('/', '');
         const tgAlertUrl = `https://t.me/GnZFlightBot?start=${encodeURIComponent(tgCmd)}`;
@@ -2523,10 +2539,10 @@
           // Filtro por aerolínea específico para que Google Flights y Kiwi muestren la compañía de la tarjeta
           const aeroLimpia = (v.aerolinea || '').split('/')[0].split('(')[0].trim();
           const aeroFiltroGf = aeroLimpia ? `%20with%20${encodeURIComponent(aeroLimpia)}` : '';
-          const flightCardGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${dest.iata}%20from%20BUE%20on%20${fechaIda}%20through%20${fechaVuelta}${aeroFiltroGf}&hl=es`;
+          const flightCardGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${primaryDestIata}%20from%20${originIata}%20on%20${fechaIda}%20through%20${fechaVuelta}${aeroFiltroGf}&hl=es`;
           const kiwiAeroParam = aeroLimpia ? `&airlines=${encodeURIComponent(aeroLimpia)}` : '';
-          const kiwiUrl = `https://www.kiwi.com/deep?from=BUE&to=${dest.iata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}${kiwiAeroParam}&lang=es&affilid=${kiwiAffilId}`;
-          const despegarUrl = `https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/${encodeURIComponent((dest.iata || '').toUpperCase())}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
+          const kiwiUrl = `https://www.kiwi.com/deep?from=${originIata}&to=${primaryDestIata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}${kiwiAeroParam}&lang=es&affilid=${kiwiAffilId}`;
+          const despegarUrl = `https://www.despegar.com.ar/shop/flights/results/roundtrip/${originIata}/${encodeURIComponent(primaryDestIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
           const bookingHotelUrl = `https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(ciudadLimpia)}&checkin=${fechaIda}&checkout=${fechaVuelta}`;
 
           const precioFormateado = window.formatearPrecioMoneda ? window.formatearPrecioMoneda(v.precio, dest) : v.precio;
@@ -2583,7 +2599,7 @@
                 <a href="${flightCardGfUrl}" target="_blank" rel="noopener noreferrer sponsored"
                    class="w-full py-2.5 px-4 rounded-xl text-xs font-bold text-white transition-all hover:brightness-110 flex items-center justify-center gap-1.5 shadow-md"
                    style="background: var(--brand-gradient);"
-                   title="Buscar mejores tarifas en Google Flights (Buenos Aires ➔ ${dest.iata})">
+                   title="Buscar mejores tarifas en Google Flights (${originLabel} ➔ ${primaryDestIata})">
                   <span>✈️ Ver en Google Flights</span>
                 </a>
                 <div class="grid grid-cols-2 gap-2 text-center text-[11px] font-semibold">
@@ -2630,7 +2646,7 @@
             <div>
               <div class="relative h-48 overflow-hidden bg-slate-800">
                 <img src="${h.foto}" alt="${h.nombre}"
-                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" / decoding="async">
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async">
                 <div class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md text-[11px] font-bold text-white px-2.5 py-1 rounded-full border border-white/20 shadow-sm">
                   ${h.badge}
                 </div>
@@ -2819,6 +2835,7 @@
 
         const dest = RADAR_DATA.find(d => d.id === destId) || RADAR_DATA[0];
         currentDestinationId = dest.id;
+        window.currentDestinationId = dest.id;
         updateSidebarSelection(dest.id);
         actualizarPildoraDestinoActivo(dest);
 
@@ -2865,7 +2882,8 @@
 
             // Función para compartir ofertas de vuelo
       window.compartirOferta = function(ciudad, puesto, aerolinea, precio, fechas, iata) {
-        const texto = `✈️ ¡Mirá esta oferta que encontré en FlightBot!\n📍 ${ciudad} (${iata})\n${puesto} ${aerolinea}\n📅 ${fechas}\n💵 ${precio}\n\nDescubrila acá: ${window.location.origin}/vuelos?dest=${encodeURIComponent(currentDestinationId || iata || '')}`;
+        const precioFmt = window.formatearPrecioMoneda ? window.formatearPrecioMoneda(precio) : precio;
+        const texto = `✈️ ¡Mirá esta oferta que encontré en FlightBot!\n📍 ${ciudad} (${iata})\n${puesto} ${aerolinea}\n📅 ${fechas}\n💵 ${precioFmt}\n\nDescubrila acá: ${window.location.origin}/vuelos?dest=${encodeURIComponent(currentDestinationId || iata || '')}`;
         if (navigator.share) {
           navigator.share({
             title: `Oferta a ${ciudad} - FlightBot`,
@@ -3045,12 +3063,6 @@
             : (rawData && Array.isArray(rawData.destinos) ? rawData.destinos : (rawData && Array.isArray(rawData.data) ? rawData.data : null));
 
           if (destinosRemotos && destinosRemotos.length > 0) {
-            if (!hdrUsdArs) {
-              const refIntl = destinosRemotos.find(d => !d.es_cabotaje && d.categoria_region !== 'europa_mundo' && d.vuelos && d.vuelos[0] && d.vuelos[0].precio_usd > 0 && d.vuelos[0].precio_ars > 0);
-              if (refIntl) {
-                actualizarTiposCambioEnPantalla(refIntl.vuelos[0].precio_ars / refIntl.vuelos[0].precio_usd, TIPO_CAMBIO_EUR_USD);
-              }
-            }
             window.RADAR_DATA = destinosRemotos;
             renderSidebar();
             actualizarContadoresRadar();
@@ -3525,14 +3537,6 @@
             setTimeout(() => icon.classList.remove('rotate-180'), 300);
           }
           window.checkRadarMatch(destInput.value);
-        }
-      };
-
-      window.seleccionarDestinoRapido = function(iata, nombre) {
-        const destInput = document.getElementById('fb-search-dest');
-        if (destInput) {
-          destInput.value = `${nombre} (${iata})`;
-          window.checkRadarMatch(iata);
         }
       };
 
@@ -4110,6 +4114,15 @@
           `;
         }
 
+        // Guardar último feed para re-renderizar al cambiar moneda o cotización FX
+        window._lastFeedData = feedData;
+        window._rerenderFeedResultados = function() {
+          if (window._lastFeedData) renderizarFeedResultados(window._lastFeedData);
+        };
+        const fxLiveFeed = (typeof window.getTiposCambioVivos === 'function' ? window.getTiposCambioVivos() : null) || { usdArs: 1350 };
+        const usdArsFeed = Number(fxLiveFeed.usdArs) > 100 ? Number(fxLiveFeed.usdArs) : 1350;
+        const monedaFeed = (typeof window.getMonedaGlobal === 'function' ? window.getMonedaGlobal() : 'NATIVO');
+
         // 1. Renderizar Top 3 Salidas Reales del Radar (solo si existen datos reales verificados)
         const top3Grid = document.getElementById('fb-top3-cards-grid');
         if (top3Grid) {
@@ -4127,12 +4140,19 @@
           } else {
             top3Grid.innerHTML = feedData.top3.map(card => {
               const nochesTxt = card.noches > 0 ? `${card.noches} noches` : 'Ida y vuelta';
-              const priceMain = feedData.esCabotaje
-                ? `$ ${Number(card.precio_ars_total || 0).toLocaleString('es-AR')} ARS`
-                : `US$ ${Number(card.precio_usd_total || 0).toLocaleString('es-AR')}`;
-              const priceSub = feedData.esCabotaje
-                ? `(US$ ${Number(card.precio_usd_total || 0).toLocaleString('es-AR')} aprox.)`
-                : `($ ${Number(card.precio_ars_total || 0).toLocaleString('es-AR')} ARS aprox.)`;
+              const arsLive = feedData.esCabotaje
+                ? Number(card.precio_ars_total || 0)
+                : Math.round(Number(card.precio_usd_total || 0) * usdArsFeed);
+              const usdLive = feedData.esCabotaje
+                ? Math.round(Number(card.precio_ars_total || 0) / usdArsFeed)
+                : Number(card.precio_usd_total || 0);
+              const showArsFirst = monedaFeed === 'ARS' || (monedaFeed === 'NATIVO' && feedData.esCabotaje);
+              const priceMain = showArsFirst
+                ? `$ ${arsLive.toLocaleString('es-AR')} ARS`
+                : `US$ ${usdLive.toLocaleString('es-AR')}`;
+              const priceSub = showArsFirst
+                ? `(US$ ${usdLive.toLocaleString('es-AR')} aprox.)`
+                : `($ ${arsLive.toLocaleString('es-AR')} ARS aprox.)`;
               const alertTarget = Math.max(50, Math.round(Number(card.precio_usd || 500) * 0.95));
 
               return `
@@ -4228,12 +4248,19 @@
                 const escalaBadge = alt.es_directo
                   ? '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-500/10 text-emerald-500 dark:text-emerald-400 border border-emerald-500/20">Directo</span>'
                   : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-sky-500/10 text-sky-500 dark:text-sky-400 border border-sky-500/20">${escaparHtmlVuelos(alt.escalas)}</span>`;
-                const priceMain = feedData.esCabotaje
-                  ? `$ ${Number(alt.precio_ars_total || 0).toLocaleString('es-AR')} ARS`
-                  : `US$ ${Number(alt.precio_usd_total || 0).toLocaleString('es-AR')}`;
-                const priceSub = feedData.esCabotaje
-                  ? `(US$ ${Number(alt.precio_usd_total || 0).toLocaleString('es-AR')})`
-                  : `($ ${Number(alt.precio_ars_total || 0).toLocaleString('es-AR')})`;
+                const arsLiveAlt = feedData.esCabotaje
+                  ? Number(alt.precio_ars_total || 0)
+                  : Math.round(Number(alt.precio_usd_total || 0) * usdArsFeed);
+                const usdLiveAlt = feedData.esCabotaje
+                  ? Math.round(Number(alt.precio_ars_total || 0) / usdArsFeed)
+                  : Number(alt.precio_usd_total || 0);
+                const showArsAlt = monedaFeed === 'ARS' || (monedaFeed === 'NATIVO' && feedData.esCabotaje);
+                const priceMain = showArsAlt
+                  ? `$ ${arsLiveAlt.toLocaleString('es-AR')} ARS`
+                  : `US$ ${usdLiveAlt.toLocaleString('es-AR')}`;
+                const priceSub = showArsAlt
+                  ? `(US$ ${usdLiveAlt.toLocaleString('es-AR')})`
+                  : `($ ${arsLiveAlt.toLocaleString('es-AR')})`;
 
                 return `
                   <tr class="hover:dark:bg-slate-800/40 hover:bg-slate-50/80 transition-colors">
@@ -4348,9 +4375,9 @@
       document.addEventListener('DOMContentLoaded', function() {
         initSearchDates();
         
-        // Manejar parámetro ?dest= en la URL
+        // Manejar parámetro ?dest= o ?destino= (enlaces desde Guías) en la URL
         const params = new URLSearchParams(window.location.search);
-        const destParam = params.get('dest');
+        const destParam = params.get('dest') || params.get('destino');
         if (destParam) {
           setTimeout(() => {
             if (window.renderRadarDestino) window.renderRadarDestino(destParam, true);
@@ -4366,8 +4393,14 @@
 
   <script>
     window.getCuponesActivosCount = function() {
+      if (typeof window.getCuponesVigentes === "function") {
+        return window.getCuponesVigentes().length;
+      }
+      const hoyIso = new Date().toISOString().slice(0, 10);
       return Array.isArray(window.CUPONES_DATA)
-        ? window.CUPONES_DATA.filter(function(c) { return c && c.activo !== false && c.codigo; }).length
+        ? window.CUPONES_DATA.filter(function(c) {
+            return c && c.activo !== false && c.codigo && (!c.expira_en || String(c.expira_en) >= hoyIso);
+          }).length
         : 0;
     };
 
@@ -4402,7 +4435,12 @@
 
     window.renderizarCuponesDinamicos = function() {
       if (!window.CUPONES_DATA || !Array.isArray(window.CUPONES_DATA)) return;
-      var activos = window.CUPONES_DATA.filter(function(c) { return c && c.activo !== false && c.codigo; });
+      const hoyIso = new Date().toISOString().slice(0, 10);
+      var activos = (typeof window.getCuponesVigentes === "function")
+        ? window.getCuponesVigentes()
+        : window.CUPONES_DATA.filter(function(c) {
+            return c && c.activo !== false && c.codigo && (!c.expira_en || String(c.expira_en) >= hoyIso);
+          });
       var dropdown = document.getElementById("cupones-vuelos-dropdown");
       var label = document.getElementById("label-toggle-cupones-vuelos");
       if (label && (!dropdown || dropdown.classList.contains("hidden"))) {
@@ -4411,6 +4449,7 @@
       var grid = document.getElementById("fb-cupones-grid");
       if (!grid) return;
       grid.innerHTML = activos.map(function(c) {
+        var badgeClasses = [c.bgBadge || "bg-blue-500/10", c.colorText || "text-blue-600 dark:text-blue-400"].join(" ");
         return `
           <div class="p-3.5 rounded-2xl dark:bg-[#0b0c16]/70 bg-slate-50 border ${c.colorBorder} flex flex-col justify-between gap-3 shadow-xs">
             <div class="flex items-start justify-between gap-2">
@@ -4421,7 +4460,7 @@
                   <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">${c.titulo}</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${c.colorBadge}">${c.badge}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-black uppercase ${badgeClasses}">${c.badge}</span>
             </div>
             <p class="text-[11px] dark:text-slate-400 text-slate-500 leading-snug">${c.descripcion}</p>
             <div class="pt-2 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2">
@@ -4490,7 +4529,8 @@
       currentResortsFilter = cadena;
       const filterBtns = document.querySelectorAll('#resorts-cadenas-filter button');
       filterBtns.forEach(btn => {
-        if ((cadena === 'todos' && btn.textContent.includes('Todos')) || btn.textContent.includes(cadena)) {
+        const key = btn.getAttribute('data-cadena') || '';
+        if (key === cadena || (cadena === 'todos' && btn.textContent.includes('Todos'))) {
           btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 text-white shadow-xs';
         } else {
           btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 text-slate-700 dark:text-slate-300 hover:bg-cyan-500 hover:text-white transition-colors';
@@ -4586,8 +4626,13 @@
       let items = currentResortsFilter === 'todos'
         ? [...window.RESORTS_DATA]
         : window.RESORTS_DATA.filter(r => {
-            if (currentResortsFilter === 'Dreams / Secrets') return r.cadena.includes('Dreams') || r.cadena.includes('Secrets');
-            return r.cadena.includes(currentResortsFilter);
+            const cad = String(r.cadena || '');
+            if (currentResortsFilter === 'Dreams / Secrets') return cad.includes('Dreams') || cad.includes('Secrets');
+            if (currentResortsFilter === 'Palladium' || currentResortsFilter === 'Grand Palladium') return cad.includes('Palladium');
+            if (currentResortsFilter === 'otras') {
+              return !cad.includes('Bahia Principe') && !cad.includes('Palladium') && !cad.includes('Dreams') && !cad.includes('Secrets');
+            }
+            return cad.includes(currentResortsFilter);
           });
 
       if (currentResortsZona !== 'todas') {
@@ -4680,15 +4725,15 @@
                 <div class="p-3.5 rounded-2xl dark:bg-[#0b0c16]/70 bg-slate-50 border dark:border-slate-800 border-slate-200/80 space-y-2">
                   <div class="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
                     <span>💎 Tarifa Miembro + Cupón${tempHighlightLabel}:</span>
-                    <span class="font-mono text-base font-black text-blue-600 dark:text-blue-400">US$ ${precioNocheActual} <span class="text-[10px] font-normal text-slate-400">/noche</span></span>
+                    <span class="font-mono text-base font-black text-blue-600 dark:text-blue-400">${window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(precioNocheActual)) : ('US$ ' + precioNocheActual)} <span class="text-[10px] font-normal text-slate-400">/noche</span></span>
                   </div>
                   <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 pt-1.5 border-t dark:border-slate-800 border-slate-200">
                     <span>Tarifa Lista Público:</span>
-                    <span class="font-mono line-through text-slate-400">US$ ${r.precio_lista_noche_usd}</span>
+                    <span class="font-mono line-through text-slate-400">${window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(r.precio_lista_noche_usd)) : ('US$ ' + r.precio_lista_noche_usd)}</span>
                   </div>
                   <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
                     <span>Total 8 noches (2 adultos):</span>
-                    <span class="font-mono font-bold">US$ ${total8Noches.toLocaleString('es-AR')} (-${r.descuento_pct}%)</span>
+                    <span class="font-mono font-bold">${window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(total8Noches)) : ('US$ ' + total8Noches.toLocaleString('es-AR'))}${r.descuento_pct > 0 ? ' (-' + r.descuento_pct + '%)' : ''}</span>
                   </div>
                 </div>
 
@@ -4701,15 +4746,15 @@
                   <div class="grid grid-cols-3 gap-1.5 text-center text-[10px] font-mono">
                     <div class="p-1.5 rounded-xl ${currentResortsTemporada === 'alta' ? 'ring-2 ring-amber-500 bg-amber-500/10' : 'dark:bg-slate-800/80 bg-slate-100'} border dark:border-slate-700/80 border-slate-200 cursor-pointer" onclick="window.filtrarResortsTemporada('alta')">
                       <div class="text-slate-400 text-[9px] uppercase">☀️ Alta</div>
-                      <div class="font-bold dark:text-white text-slate-800">${r.termometro_estacional.alta ? 'US$ ' + r.termometro_estacional.alta : '—'}</div>
+                      <div class="font-bold dark:text-white text-slate-800">${r.termometro_estacional.alta ? (window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(r.termometro_estacional.alta)) : ('US$ ' + r.termometro_estacional.alta)) : '—'}</div>
                     </div>
                     <div class="p-1.5 rounded-xl ${currentResortsTemporada === 'media' ? 'ring-2 ring-emerald-500 bg-emerald-500/10' : 'dark:bg-slate-800/80 bg-slate-100'} border dark:border-slate-700/80 border-slate-200 cursor-pointer" onclick="window.filtrarResortsTemporada('media')">
                       <div class="text-slate-400 text-[9px] uppercase">🌤️ Media</div>
-                      <div class="font-bold text-emerald-500">${r.termometro_estacional.media ? 'US$ ' + r.termometro_estacional.media : '—'}</div>
+                      <div class="font-bold text-emerald-500">${r.termometro_estacional.media ? (window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(r.termometro_estacional.media)) : ('US$ ' + r.termometro_estacional.media)) : '—'}</div>
                     </div>
                     <div class="p-1.5 rounded-xl ${currentResortsTemporada === 'baja' ? 'ring-2 ring-cyan-500 bg-cyan-500/10' : 'dark:bg-slate-800/80 bg-slate-100'} border dark:border-slate-700/80 border-slate-200 cursor-pointer" onclick="window.filtrarResortsTemporada('baja')">
                       <div class="text-slate-400 text-[9px] uppercase">🌴 Baja</div>
-                      <div class="font-bold text-cyan-400">${r.termometro_estacional.baja ? 'US$ ' + r.termometro_estacional.baja : '—'}</div>
+                      <div class="font-bold text-cyan-400">${r.termometro_estacional.baja ? (window.formatearPrecioMoneda ? window.formatearPrecioMoneda('US$ ' + Math.round(r.termometro_estacional.baja)) : ('US$ ' + r.termometro_estacional.baja)) : '—'}</div>
                     </div>
                   </div>
                 </div>
@@ -4718,7 +4763,7 @@
                 <div class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center justify-between pt-1 border-t dark:border-slate-800 border-slate-100">
                   <span class="flex items-center gap-1">🏖️ ${r.logistica.distancia_playa}</span>
                   <span class="flex items-center gap-1">${r.logistica.trencito ? '🛺 Trencito interno' : '🚶 Acceso directo'}</span>
-                  <span>👶 Apto cochecito</span>
+                  <span>${/(adults[_\s-]?only|solo adultos|\+18|riu republica|trs turquesa|secrets)/i.test(String(r.id || '') + ' ' + String(r.nombre || '') + ' ' + String(r.categoria || '')) ? '🔞 Solo Adultos (+18)' : (r.logistica && r.logistica.apto_bebe === false ? '👨‍👩‍👧 Familiar' : '👶 Apto cochecito')}</span>
                 </div>
 
                 <!-- Cupón interactivo -->
@@ -4750,7 +4795,7 @@
                    class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold hover:border-cyan-500 transition-all flex items-center justify-center gap-1">
                   <span>🎟️ Web Oficial</span>
                 </a>
-                <a href="https://t.me/GnZFlightBot?start=resort_${r.id}" target="_blank" rel="noopener noreferrer"
+                <a href="https://t.me/GnZFlightBot?start=resort_${String(r.id || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 55)}" target="_blank" rel="noopener noreferrer"
                    class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold hover:border-blue-500 transition-all flex items-center justify-center gap-1">
                   <span>🔔 Rolli 24/7</span>
                 </a>
@@ -4788,6 +4833,11 @@
         if (rArr) {
           elBadgeResorts.textContent = String(rArr.length);
         }
+      }
+      var yCurr = new Date().getFullYear();
+      document.querySelectorAll(".current-year").forEach(function(el) { el.textContent = String(yCurr); });
+      if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("/sw.js").catch(function() {});
       }
     });
   </script>

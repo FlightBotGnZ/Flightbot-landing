@@ -135,10 +135,11 @@ module.exports = async function handler(req, res) {
   const telegramUserId = String(verified.user.id);
 
   // 1. Si hay backend VM conectado por HTTPS seguro (Cloudflare Tunnel), persistir la alerta directo en SQLite
-  const backendUrl = (process.env.BACKEND_API_URL || '').trim();
-  if (isSafeRemoteHttpsUrl(backendUrl)) {
+  const rawBackendUrl = (process.env.BACKEND_API_URL || '').trim();
+  const baseBackendUrl = rawBackendUrl.replace(/\/api\/vuelos\/?$/i, '').replace(/\/+$/, '');
+  if (isSafeRemoteHttpsUrl(baseBackendUrl)) {
     try {
-      const target = `${backendUrl.replace(/\/+$/, '')}/api/miniapp/alerta`;
+      const target = `${baseBackendUrl}/api/miniapp/alerta`;
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 3500);
       const remoteRes = await fetch(target, {

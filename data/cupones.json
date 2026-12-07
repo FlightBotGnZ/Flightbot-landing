@@ -86,7 +86,8 @@
     "gradienteBtn": "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
     "btnTexto": "Aplicar en Bahia Principe",
     "url": "https://www.bahia-principe.com/es/",
-    "activo": true,
+    "activo": false,
+    "expira_en": "2026-11-30",
     "actualizado_en": "2026-11-16"
   }
 ]

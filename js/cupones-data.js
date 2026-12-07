@@ -1,6 +1,6 @@
 // Catálogo Dinámico de Cupones Activos y Promociones Flash
 // Generado automáticamente por scripts/cazador_cupones.py
-// Última actualización: 2026-11-16
+// Última actualización: 2026-12-07
 
 window.CUPONES_DATA = [
   {
@@ -90,10 +90,24 @@ window.CUPONES_DATA = [
     "gradienteBtn": "linear-gradient(135deg, #d97706 0%, #b45309 100%)",
     "btnTexto": "Aplicar en Bahia Principe",
     "url": "https://www.bahia-principe.com/es/",
-    "activo": true,
+    "activo": false,
+    "expira_en": "2026-11-30",
     "actualizado_en": "2026-11-16"
   }
 ];
+
+// Filtro automático de cupones vigentes (descarta inactivos y vencidos según expira_en YYYY-MM-DD)
+window.getCuponesVigentes = function() {
+  if (!Array.isArray(window.CUPONES_DATA)) return [];
+  const hoyIso = new Date().toISOString().slice(0, 10);
+  return window.CUPONES_DATA.filter(function(c) {
+    if (!c || c.activo === false || !c.codigo) return false;
+    if (c.expira_en && /^\d{4}-\d{2}-\d{2}$/.test(String(c.expira_en)) && String(c.expira_en) < hoyIso) {
+      return false;
+    }
+    return true;
+  });
+};
 
 // Configuración Modular de Afiliados y Redirección Limpia
 window.FB_AFFILIATE_CONFIG = {

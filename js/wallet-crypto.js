@@ -159,15 +159,17 @@
   // Registra el Service Worker de FlightBot y notifica estado online/offline en tiempo real
   async function registerPwaServiceWorker(onStatusChange) {
     const notify = typeof onStatusChange === 'function' ? onStatusChange : () => {};
+    let swReadyState = false;
 
     const emitNetworkState = (swReady) => {
+      swReadyState = Boolean(swReady);
       const isOnline = typeof navigator !== 'undefined' ? navigator.onLine : true;
-      notify({ isOnline, swReady: Boolean(swReady) });
+      notify({ isOnline, swReady: swReadyState });
     };
 
     if (typeof window !== 'undefined') {
-      window.addEventListener('online', () => emitNetworkState(true));
-      window.addEventListener('offline', () => emitNetworkState(true));
+      window.addEventListener('online', () => emitNetworkState(swReadyState));
+      window.addEventListener('offline', () => emitNetworkState(swReadyState));
     }
 
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator) {

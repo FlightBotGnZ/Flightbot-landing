@@ -31,7 +31,6 @@
   <script src="/js/theme.js" defer></script>
   <script src="/js/i18n-dict.js" defer></script>
   <script src="/js/i18n.js" defer></script>
-  <script src="/js/auth.js" defer></script>
   <script>
     // Inicialización inmediata antes del renderizado para evitar FOUC
     (function() {
@@ -377,7 +376,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=rio" title="Buscar vuelos a Río de Janeiro en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=rio" title="Buscar vuelos a Río de Janeiro en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -422,7 +421,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=roma" title="Buscar vuelos a Roma en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=roma" title="Buscar vuelos a Roma en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -467,7 +466,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=madrid" title="Buscar vuelos a Madrid en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=madrid" title="Buscar vuelos a Madrid en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -512,7 +511,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=miami" title="Buscar vuelos a Miami en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=miami" title="Buscar vuelos a Miami en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -557,7 +556,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=cancun" title="Buscar vuelos a Cancún en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=cancun" title="Buscar vuelos a Cancún en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -602,7 +601,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=puntacana" title="Buscar vuelos a Punta Cana en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=puntacana" title="Buscar vuelos a Punta Cana en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -647,7 +646,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=aruba" title="Buscar vuelos a Aruba en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=aruba" title="Buscar vuelos a Aruba en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -692,7 +691,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=bariloche" title="Buscar vuelos a Bariloche en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=bariloche" title="Buscar vuelos a Bariloche en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -737,7 +736,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=mendoza" title="Buscar vuelos a Mendoza en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=mendoza" title="Buscar vuelos a Mendoza en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -782,7 +781,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=iguazu" title="Buscar vuelos a Puerto Iguazú en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=iguazu" title="Buscar vuelos a Puerto Iguazú en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -827,7 +826,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=reikiavik" title="Buscar vuelos a Reikiavik en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=reikiavik" title="Buscar vuelos a Reikiavik en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -872,7 +871,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=oslo" title="Buscar vuelos a Oslo en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=oslo" title="Buscar vuelos a Oslo en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -917,7 +916,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=calafate" title="Buscar vuelos a El Calafate & El Chaltén en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=calafate" title="Buscar vuelos a El Calafate & El Chaltén en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -962,7 +961,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=ushuaia" title="Buscar vuelos a Ushuaia & Tierra del Fuego en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=ushuaia" title="Buscar vuelos a Ushuaia & Tierra del Fuego en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1007,7 +1006,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=salta" title="Buscar vuelos a Salta & Valles Calchaquíes en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=salta" title="Buscar vuelos a Salta & Valles Calchaquíes en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1052,7 +1051,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=jujuy" title="Buscar vuelos a Jujuy & Quebrada de Humahuaca en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=jujuy" title="Buscar vuelos a Jujuy & Quebrada de Humahuaca en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1097,7 +1096,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=cordoba" title="Buscar vuelos a Córdoba & Sierras en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=cordoba" title="Buscar vuelos a Córdoba & Sierras en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1142,7 +1141,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=sanmartin" title="Buscar vuelos a San Martín de los Andes & Chapelco en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=sanmartin" title="Buscar vuelos a San Martín de los Andes & Chapelco en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1187,7 +1186,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=madryn" title="Buscar vuelos a Puerto Madryn & Península Valdés en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=madryn" title="Buscar vuelos a Puerto Madryn & Península Valdés en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1232,7 +1231,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=florianopolis" title="Buscar vuelos a Florianópolis & Ilha da Magia en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=florianopolis" title="Buscar vuelos a Florianópolis & Ilha da Magia en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1277,7 +1276,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=salvador" title="Buscar vuelos a Salvador de Bahía & Costa dos Coqueiros en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=salvador" title="Buscar vuelos a Salvador de Bahía & Costa dos Coqueiros en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1322,7 +1321,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=recife" title="Buscar vuelos a Recife & Porto de Galinhas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=recife" title="Buscar vuelos a Recife & Porto de Galinhas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1367,7 +1366,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=maceio" title="Buscar vuelos a Maceió & Maragogi (Caribe Brasileño) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=maceio" title="Buscar vuelos a Maceió & Maragogi (Caribe Brasileño) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1412,7 +1411,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=natal" title="Buscar vuelos a Natal & Praia da Pipa en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=natal" title="Buscar vuelos a Natal & Praia da Pipa en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1457,7 +1456,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=orlando" title="Buscar vuelos a Orlando (Disney & Universal) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=orlando" title="Buscar vuelos a Orlando (Disney & Universal) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1502,7 +1501,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=sanandres" title="Buscar vuelos a San Andrés & Mar de 7 Colores en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=sanandres" title="Buscar vuelos a San Andrés & Mar de 7 Colores en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1547,7 +1546,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=santiago" title="Buscar vuelos a Santiago de Chile & Cordillera en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=santiago" title="Buscar vuelos a Santiago de Chile & Cordillera en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1592,7 +1591,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=barcelona" title="Buscar vuelos a Barcelona & Costa Brava en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=barcelona" title="Buscar vuelos a Barcelona & Costa Brava en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1637,7 +1636,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=paris" title="Buscar vuelos a París & Île-de-France en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=paris" title="Buscar vuelos a París & Île-de-France en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1682,7 +1681,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=londres" title="Buscar vuelos a Londres en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=londres" title="Buscar vuelos a Londres en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1727,7 +1726,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=berlin" title="Buscar vuelos a Berlín & Cultura Vanguardista en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=berlin" title="Buscar vuelos a Berlín & Cultura Vanguardista en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1772,7 +1771,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=frankfurt" title="Buscar vuelos a Frankfurt (Hub Alemania) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=frankfurt" title="Buscar vuelos a Frankfurt (Hub Alemania) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1817,7 +1816,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=atenas" title="Buscar vuelos a Atenas & Islas Griegas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=atenas" title="Buscar vuelos a Atenas & Islas Griegas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1862,7 +1861,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=tokio" title="Buscar vuelos a Tokio (Narita / Haneda) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=tokio" title="Buscar vuelos a Tokio (Narita / Haneda) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1907,7 +1906,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=elcairo" title="Buscar vuelos a El Cairo & Pirámides de Giza en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=elcairo" title="Buscar vuelos a El Cairo & Pirámides de Giza en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1952,7 +1951,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=marrakech" title="Buscar vuelos a Marrakech & Atlas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=marrakech" title="Buscar vuelos a Marrakech & Atlas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -1997,7 +1996,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=ciudaddelcabo" title="Buscar vuelos a Ciudad del Cabo (Cape Town) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=ciudaddelcabo" title="Buscar vuelos a Ciudad del Cabo (Cape Town) en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2042,7 +2041,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=newyork" title="Buscar vuelos a Nueva York en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=newyork" title="Buscar vuelos a Nueva York en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2087,7 +2086,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=pekin" title="Buscar vuelos a Pekín en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=pekin" title="Buscar vuelos a Pekín en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2132,7 +2131,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=estambul" title="Buscar vuelos a Estambul en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=estambul" title="Buscar vuelos a Estambul en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2177,7 +2176,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=dubai" title="Buscar vuelos a Dubái en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=dubai" title="Buscar vuelos a Dubái en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2222,7 +2221,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=cusco" title="Buscar vuelos a Cusco & Machu Picchu en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=cusco" title="Buscar vuelos a Cusco & Machu Picchu en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2267,7 +2266,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=bangkok" title="Buscar vuelos a Bangkok en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=bangkok" title="Buscar vuelos a Bangkok en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2312,7 +2311,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=maldivas" title="Buscar vuelos a Islas Maldivas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=maldivas" title="Buscar vuelos a Islas Maldivas en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2357,7 +2356,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=cuba" title="Buscar vuelos a La Habana en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=cuba" title="Buscar vuelos a La Habana en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2402,7 +2401,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=panama" title="Buscar vuelos a Ciudad de Panamá en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=panama" title="Buscar vuelos a Ciudad de Panamá en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2447,7 +2446,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=polinesia" title="Buscar vuelos a Tahití & Bora Bora en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=polinesia" title="Buscar vuelos a Tahití & Bora Bora en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2492,7 +2491,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=sydney" title="Buscar vuelos a Sídney & Melbourne en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=sydney" title="Buscar vuelos a Sídney & Melbourne en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2537,7 +2536,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=nuevazelanda" title="Buscar vuelos a Auckland & Queenstown en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=nuevazelanda" title="Buscar vuelos a Auckland & Queenstown en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2582,7 +2581,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=mexico" title="Buscar vuelos a Ciudad de México en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=mexico" title="Buscar vuelos a Ciudad de México en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2627,7 +2626,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=lisboa" title="Buscar vuelos a Lisboa & Oporto en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=lisboa" title="Buscar vuelos a Lisboa & Oporto en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2672,7 +2671,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=seul" title="Buscar vuelos a Seúl en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=seul" title="Buscar vuelos a Seúl en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2717,7 +2716,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=amsterdam" title="Buscar vuelos a Ámsterdam en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=amsterdam" title="Buscar vuelos a Ámsterdam en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2762,7 +2761,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=curazao" title="Buscar vuelos a Curazao en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=curazao" title="Buscar vuelos a Curazao en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2807,7 +2806,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=costarica" title="Buscar vuelos a Costa Rica en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=costarica" title="Buscar vuelos a Costa Rica en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2852,7 +2851,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=cartagena" title="Buscar vuelos a Cartagena de Indias en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=cartagena" title="Buscar vuelos a Cartagena de Indias en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -2897,7 +2896,7 @@
             </div>
             <div class="pt-4 border-t dark:border-slate-800 border-slate-200 flex items-center justify-between gap-2 theme-transition">
               <div class="flex items-center gap-1.5">
-                <a href="/vuelos?destino=neuquen" title="Buscar vuelos a Neuquén & Alto Valle en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
+                <a href="/vuelos?dest=neuquen" title="Buscar vuelos a Neuquén & Alto Valle en el Radar" class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-blue-500/30 text-blue-600 hover:bg-blue-600 hover:text-white transition-all">
                   <span>✈️</span> Ver Vuelos
                 </a>
               </div>
@@ -3003,7 +3002,7 @@
 
   <!-- Botón Flotante Volver Arriba -->
   <button id="fb-scroll-top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-          class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
+          class="fixed bottom-24 right-6 z-40 p-3 rounded-full bg-slate-900/90 dark:bg-slate-800/90 text-white shadow-xl border border-slate-700/80 hover:bg-blue-600 dark:hover:bg-blue-600 transition-all opacity-0 pointer-events-none translate-y-4 duration-300"
           title="Volver arriba">
     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
@@ -3055,7 +3054,7 @@
       const isDark = document.documentElement.classList.contains('dark');
       if (isDark) {
         document.documentElement.classList.remove('dark');
-        localStorage.setItem('fb_theme_mode', 'dark');
+        localStorage.setItem('fb_theme_mode', 'light');
       } else {
         document.documentElement.classList.add('dark');
         localStorage.setItem('fb_theme_mode', 'dark');
@@ -3520,7 +3519,7 @@
       // Actualizar estilos visuales de los botones de filtro
       const botones = document.querySelectorAll('.guia-filtro-btn');
       botones.forEach(btn => {
-        btn.style.backgroundColor = '';
+        btn.style.background = ''; btn.style.backgroundColor = '';
         btn.classList.remove('text-white', 'shadow-sm');
         btn.classList.add('dark:bg-slate-900', 'bg-slate-100', 'dark:text-slate-300', 'text-slate-700', 'border', 'dark:border-slate-800', 'border-slate-200');
       });
@@ -3528,7 +3527,7 @@
       if (btnElement) {
         btnElement.classList.remove('dark:bg-slate-900', 'bg-slate-100', 'dark:text-slate-300', 'text-slate-700', 'border', 'dark:border-slate-800', 'border-slate-200');
         btnElement.classList.add('text-white', 'shadow-sm');
-        btnElement.style.backgroundColor = 'var(--brand-primary)';
+        btnElement.style.background = 'var(--brand-gradient)';
       }
 
       aplicarFiltrosGuias();

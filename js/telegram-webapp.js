@@ -37,10 +37,10 @@
     // Alinear colores de barra superior e inferior de Telegram con el diseño de FlightBot
     try {
       if (typeof tg.setHeaderColor === 'function') {
-        tg.setHeaderColor(isDark ? '#020617' : '#ffffff');
+        tg.setHeaderColor(isDark ? '#0b0c16' : '#ffffff');
       }
       if (typeof tg.setBackgroundColor === 'function') {
-        tg.setBackgroundColor(isDark ? '#020617' : '#f8fafc');
+        tg.setBackgroundColor(isDark ? '#0b0c16' : '#f8fafc');
       }
     } catch (_e) {}
   }
@@ -87,7 +87,7 @@
     const dest = String(destinationIata || '').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3);
     const orig = String(originIata || 'BUE').trim().toUpperCase().replace(/[^A-Z]/g, '').slice(0, 3) || 'BUE';
     const price = Math.round(Number(maxPriceUsd) || 0);
-    if (!dest || dest.length !== 3 || price < 10) return false;
+    if (!dest || dest.length !== 3 || price < 20 || price > 20000) return false;
 
     const tg = getTelegramWebApp();
     // 1. Dentro de Telegram Mini App: usar endpoint HTTPS autenticado con initData (funciona desde MenuButton e InlineKeyboard)

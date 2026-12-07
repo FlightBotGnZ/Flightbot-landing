@@ -153,12 +153,16 @@
     const deal = ROLLI_DEALS[currentDealIdx];
     const nextDeal = ROLLI_DEALS[(currentDealIdx + 1) % ROLLI_DEALS.length];
 
-    // 1. Burbuja de diálogo de Rolli en Hero
+    // 1. Burbuja de diálogo de Rolli en Hero (con moneda activa en vivo)
     const speechEl = document.getElementById('rolli-speech-text');
     if (speechEl) {
+      const precioSpeechFmt = (typeof window.formatearPrecioMoneda === 'function')
+        ? window.formatearPrecioMoneda(deal.precioOriginal, deal.id)
+        : deal.precioOriginal;
+      const speechVivo = `Tarifa destacada para ${deal.ciudad}: ${precioSpeechFmt} ida y vuelta (${deal.fechas}).`;
       speechEl.style.opacity = '0';
       setTimeout(() => {
-        speechEl.textContent = `"${deal.speech}"`;
+        speechEl.textContent = `"${speechVivo}"`;
         speechEl.style.opacity = '1';
       }, 150);
     }
@@ -175,7 +179,7 @@
     // 2. Tarjeta activa de Rolli
     const flagEl = document.getElementById('rolli-deal-flag');
     if (flagEl) {
-      flagEl.innerHTML = `<img src="img/flags/${deal.flagCode}.png" onerror="this.onerror=null; this.src='https://flagcdn.com/w80/${deal.flagCode}.png'" alt="${deal.pais}" class="w-6 h-4 object-cover rounded shadow-xs inline-block">`;
+      flagEl.innerHTML = `<img src="/img/flags/${deal.flagCode}.png" onerror="this.onerror=null; this.src='https://flagcdn.com/w80/${deal.flagCode}.png'" alt="${deal.pais}" class="w-6 h-4 object-cover rounded shadow-xs inline-block">`;
     }
     const cityEl = document.getElementById('rolli-deal-city');
     if (cityEl) cityEl.textContent = deal.ciudad;
@@ -354,7 +358,9 @@
         renderOferta(currentDealIdx + 1);
       }
     }, 6000);
-    setInterval(tickCountdown, 1000);
+    if (document.getElementById('rolli-countdown-timer')) {
+      setInterval(tickCountdown, 1000);
+    }
   }
 
   function sincronizarDealsConRadar(radarList) {
@@ -408,6 +414,19 @@
       const pctMatch = String(rel.ahorro_porcentaje || '').match(/\d+/);
       if (pctMatch) deal.ahorroPct = `-${pctMatch[0]}%`;
 
+      // Calcular antigüedad real de detección desde found_at (sin tiempos ficticios)
+      const foundRaw = (salida && salida.found_at) || (rel && rel.found_at) || null;
+      if (foundRaw) {
+        const isoUtc = /(?:Z|[+-]\d{2}:\d{2})$/.test(String(foundRaw).trim()) ? String(foundRaw).trim() : `${String(foundRaw).trim()}Z`;
+        const parsedMs = Date.parse(isoUtc);
+        if (Number.isFinite(parsedMs)) {
+          const hs = Math.max(0, (Date.now() - parsedMs) / 3600000);
+          if (hs < 1) deal.tiempoDeteccion = 'hace <1 h';
+          else if (hs < 24) deal.tiempoDeteccion = `hace ${Math.round(hs)} hs`;
+          else deal.tiempoDeteccion = `hace ${Math.max(1, Math.round(hs / 24))} d`;
+        }
+      }
+
       const dias = salida && Number(salida.dias_restantes) ? Number(salida.dias_restantes) : 14;
       deal.cupos = dias <= 10 ? 2 : (dias <= 25 ? 3 : 4);
       deal.precioOriginal = precioStr;
@@ -431,8 +450,12 @@
     renderFlashDealsGrid();
     startRotation();
 
-    // Re-render al cambiar la moneda
+    // Re-render al cambiar la moneda o al actualizarse DolarAPI en vivo
     window.addEventListener('flightbot:currencyChange', function () {
+      renderOferta(currentDealIdx);
+      renderFlashDealsGrid();
+    });
+    window.addEventListener('flightbot:fxUpdate', function () {
       renderOferta(currentDealIdx);
       renderFlashDealsGrid();
     });

@@ -132,7 +132,7 @@
       document.documentElement.setAttribute('data-color', savedColor);
     })();
   </script>
-  <script src="js/guias-data.js" defer></script>
+  <script src="js/guias-kb.js?v=20261122" defer></script>
   <script src="js/chatbox.js" defer></script>
   <!-- Vercel Web Analytics (mismo dominio, compatible con CSP script-src 'self') -->
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1784,7 +1784,7 @@
                   <span class="text-[11px] font-semibold text-blue-600 flex items-center gap-1">
                     <span>⚡</span> Beneficio Verificado
                   </span>
-                  <a href="${p.cta_link}" target="_blank" rel="noopener noreferrer"
+                  <a href="${p.cta_link}" ${String(p.cta_link || '').startsWith('#') ? '' : 'target="_blank" rel="noopener noreferrer"'}
                      class="text-xs font-extrabold transition-all hover:underline flex items-center gap-1"
                      style="color: var(--brand-primary);">
                     ${p.cta_texto} &rarr;
@@ -1854,7 +1854,6 @@
 
       // Inicialización en DOMContentLoaded
       document.addEventListener("DOMContentLoaded", function() {
-      if (window.renderizarCuponesDinamicos) { window.renderizarCuponesDinamicos(); }
         renderWalletChips();
         window.renderPromosCatalog();
       });
@@ -1877,7 +1876,7 @@
           <span class="hidden md:inline text-amber-800/80 dark:text-amber-300/80">Si estás en un cibercafé o computadora de hotel, restablecé la bóveda antes de retirarte.</span>
         </div>
       </div>
-      <button type="button" onclick="if(confirm('¿Confirmás eliminar todos los documentos y pasajes guardados en este equipo?')) window.borrarDatosBilletera();"
+      <button type="button" onclick="window.borrarDatosBilletera();"
               class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-blue-600 hover:text-white text-amber-800 dark:text-amber-200 border border-amber-500/40 transition-all flex items-center justify-center gap-1.5 flex-shrink-0 cursor-pointer">
         <span>🗑️</span> Purgar Bóveda al Salir
       </button>
@@ -1913,6 +1912,11 @@
                 class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold dark:bg-slate-900 bg-white hover:dark:bg-slate-800 hover:bg-slate-100 border border-purple-500/40 dark:text-purple-300 text-purple-700 transition-all shadow-xs flex items-center gap-2">
           <span>🔒</span> Proteger con PIN
         </button>
+        <button type="button" onclick="window.exportarBackupBilletera()"
+                class="px-3.5 py-2.5 rounded-xl text-xs font-bold dark:bg-slate-900 bg-white hover:dark:bg-slate-800 hover:bg-slate-100 border dark:border-slate-700 border-slate-300 dark:text-slate-200 text-slate-700 transition-all shadow-xs flex items-center gap-1.5"
+                title="Descargar copia local de tus documentos en formato JSON">
+          <span>💾</span> Exportar Backup
+        </button>
         <button type="button" onclick="window.borrarDatosBilletera()"
                 class="px-3.5 py-2.5 rounded-xl text-xs font-bold dark:bg-rose-950/40 bg-rose-50 hover:bg-rose-500/20 border border-rose-500/30 text-rose-500 transition-all shadow-xs flex items-center gap-1.5"
                 title="Purgar inmediatamente todos los documentos y claves locales">
@@ -1937,8 +1941,8 @@
         </div>
         <div class="min-w-0">
           <div class="text-[10px] font-bold uppercase tracking-wider dark:text-slate-400 text-slate-500 truncate">Próximo Vuelo</div>
-          <div class="text-xl sm:text-2xl font-black font-mono" style="color: var(--brand-primary);" id="metric-dias">En 22 días</div>
-          <div class="text-xs dark:text-slate-400 text-slate-600 font-medium truncate">EZE ➔ CDG (Air France)</div>
+          <div class="text-xl sm:text-2xl font-black font-mono" style="color: var(--brand-primary);" id="metric-dias">Sin vuelos</div>
+          <div id="metric-vuelo-sub" class="text-xs dark:text-slate-400 text-slate-600 font-medium truncate">Cargá tu primer pasaje</div>
         </div>
       </div>
       <div class="p-4 sm:p-5 rounded-2xl dark:bg-slate-900/80 bg-white border dark:border-slate-800 border-slate-200/90 shadow-xs hover:border-emerald-500/40 transition-all flex items-center gap-3.5">
@@ -1947,9 +1951,9 @@
         </div>
         <div class="min-w-0">
           <div class="text-[10px] font-bold uppercase tracking-wider dark:text-slate-400 text-slate-500 truncate">Documentos Guardados</div>
-          <div class="text-xl sm:text-2xl font-black dark:text-white text-slate-900" id="metric-total">4 archivos</div>
+          <div class="text-xl sm:text-2xl font-black dark:text-white text-slate-900" id="metric-total">0 archivos</div>
           <div class="text-xs text-emerald-500 font-semibold flex items-center gap-1 truncate">
-            <span>✓</span> Verificados con OCR IA
+            <span>✓</span> Bóveda Local-First
           </div>
         </div>
       </div>
@@ -1959,8 +1963,8 @@
         </div>
         <div class="min-w-0">
           <div class="text-[10px] font-bold uppercase tracking-wider dark:text-slate-400 text-slate-500 truncate">Alojamientos</div>
-          <div class="text-xl sm:text-2xl font-black dark:text-white text-slate-900" id="metric-hoteles">1 reserva</div>
-          <div class="text-xs dark:text-slate-400 text-slate-600 font-medium truncate">CitizenM París (7 noches)</div>
+          <div class="text-xl sm:text-2xl font-black dark:text-white text-slate-900" id="metric-hoteles">0 reservas</div>
+          <div id="metric-hotel-sub" class="text-xs dark:text-slate-400 text-slate-600 font-medium truncate">Sin reservas cargadas</div>
         </div>
       </div>
       <div class="p-4 sm:p-5 rounded-2xl dark:bg-slate-900/80 bg-white border dark:border-slate-800 border-slate-200/90 shadow-xs hover:border-purple-500/40 transition-all flex items-center gap-3.5">
@@ -2471,6 +2475,10 @@
 
     async function persistirDocumentos() {
       const cryptoMod = window.WalletCrypto;
+      // Guardia Zero-Trust: jamás persistir en texto plano si existe una bóveda cifrada bloqueada
+      if (cryptoMod && cryptoMod.hasEncryptedVault() && !activeVaultPin) {
+        throw new Error('La bóveda está bloqueada con PIN. Desbloqueala antes de guardar cambios.');
+      }
       if (cryptoMod && activeVaultPin) {
         const encryptedPayload = await cryptoMod.encryptVault(walletDocs, activeVaultPin);
         localStorage.setItem(cryptoMod.VAULT_STORAGE_KEY, encryptedPayload);
@@ -2746,16 +2754,22 @@
                 <p class="text-xs dark:text-slate-400 text-slate-600 leading-relaxed">${d.resumen}</p>
               </div>
 
-              <div class="pt-3 border-t dark:border-slate-800 border-slate-100 flex items-center justify-between gap-2">
+              <div class="pt-3 border-t dark:border-slate-800 border-slate-100 flex items-center justify-between gap-2 flex-wrap">
                 <button type="button" onclick="window.mostrarModalBoardingPass('${d.id}')"
                         class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs hover:brightness-110 transition-all flex items-center gap-1.5"
                         style="background: var(--brand-gradient);">
                   <span>🎫</span> Ver Boarding Pass / QR
                 </button>
-                <a href="https://www.google.com/travel/flights?q=Flights%20to%20${d.dest_iata}%20from%20${d.origen_iata}&hl=es" target="_blank"
-                   class="px-3 py-2 rounded-xl text-xs font-semibold dark:bg-slate-800 bg-slate-100 hover:text-blue-600 transition-all border dark:border-slate-700 border-slate-200">
-                  Google Flights ↗
-                </a>
+                <div class="flex items-center gap-1.5">
+                  ${d.dest_iata && d.dest_iata !== 'DEST' ? `<a href="https://www.google.com/travel/flights?q=Flights%20to%20${encodeURIComponent(d.dest_iata)}%20from%20${encodeURIComponent(d.origen_iata || 'BUE')}&hl=es" target="_blank" rel="noopener noreferrer"
+                     class="px-3 py-2 rounded-xl text-xs font-semibold dark:bg-slate-800 bg-slate-100 hover:text-blue-600 transition-all border dark:border-slate-700 border-slate-200">
+                    Google Flights ↗
+                  </a>` : ''}
+                  <button type="button" onclick="window.eliminarDocumento('${d.id}')" title="Eliminar este documento"
+                          class="px-2.5 py-2 rounded-xl text-xs font-bold dark:bg-rose-950/40 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer">
+                    🗑️
+                  </button>
+                </div>
               </div>
             </div>
           `;
@@ -2792,12 +2806,18 @@
               </div>
 
               <div class="pt-3 border-t dark:border-slate-800 border-slate-100 flex items-center justify-between gap-2">
-                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.hotel_nombre + ' ' + d.direccion)}" target="_blank"
+                <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.hotel_nombre + ' ' + d.direccion)}" target="_blank" rel="noopener noreferrer"
                    class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs hover:brightness-110 transition-all flex items-center gap-1.5"
                    style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
                   <span>📍</span> Abrir en Maps
                 </a>
-                <span class="text-[11px] text-slate-400 font-medium">Check-in 15:00 hs</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-slate-400 font-medium">Check-in 15:00 hs</span>
+                  <button type="button" onclick="window.eliminarDocumento('${d.id}')" title="Eliminar este documento"
+                          class="px-2.5 py-1.5 rounded-xl text-xs font-bold dark:bg-rose-950/40 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer">
+                    🗑️
+                  </button>
+                </div>
               </div>
             </div>
           `;
@@ -2828,11 +2848,11 @@
                 <div class="grid grid-cols-2 gap-2 p-3 rounded-2xl dark:bg-[#0b0c16]/80 bg-slate-50 border dark:border-slate-800/80 border-slate-200 text-xs">
                   <div>
                     <span class="text-[10px] uppercase text-slate-400 block font-bold">Teléfono 24/7</span>
-                    <a href="tel:${d.telefono_emergencia}" class="text-emerald-500 font-bold font-mono hover:underline">${d.telefono_emergencia}</a>
+                    ${d.telefono_emergencia ? `<a href="tel:${d.telefono_emergencia}" class="text-emerald-500 font-bold font-mono hover:underline">${d.telefono_emergencia}</a>` : `<span class="text-slate-400 font-mono">Consultar póliza</span>`}
                   </div>
                   <div>
                     <span class="text-[10px] uppercase text-slate-400 block font-bold">WhatsApp Directo</span>
-                    <span class="font-mono text-slate-400 font-semibold">${d.whatsapp}</span>
+                    <span class="font-mono text-slate-400 font-semibold">${d.whatsapp || 'Consultar póliza'}</span>
                   </div>
                 </div>
 
@@ -2840,12 +2860,18 @@
               </div>
 
               <div class="pt-3 border-t dark:border-slate-800 border-slate-100 flex items-center justify-between gap-2">
-                <a href="tel:${d.telefono_emergencia}"
+                ${d.telefono_emergencia ? `<a href="tel:${d.telefono_emergencia}"
                    class="px-4 py-2 rounded-xl text-xs font-bold text-white shadow-xs hover:brightness-110 transition-all flex items-center gap-1.5"
                    style="background: linear-gradient(135deg, #059669 0%, #047857 100%);">
                   <span>📞</span> Llamar Emergencia
-                </a>
-                <span class="text-[11px] text-emerald-500 font-bold">Sin deducible</span>
+                </a>` : `<span class="text-xs text-slate-400 font-semibold">Póliza registrada</span>`}
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-emerald-500 font-bold">Sin deducible</span>
+                  <button type="button" onclick="window.eliminarDocumento('${d.id}')" title="Eliminar este documento"
+                          class="px-2.5 py-1.5 rounded-xl text-xs font-bold dark:bg-rose-950/40 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white border border-rose-500/30 transition-all cursor-pointer">
+                    🗑️
+                  </button>
+                </div>
               </div>
             </div>
           `;
@@ -2855,24 +2881,92 @@
     }
 
     function actualizarMetricas() {
+      const isLocked = Boolean(window.WalletCrypto && window.WalletCrypto.hasEncryptedVault() && !activeVaultPin);
       const metricTotal = document.getElementById('metric-total');
       const metricHoteles = document.getElementById('metric-hoteles');
-      const countVuelos = walletDocs.filter(d => d.tipo === 'vuelo').length;
-      const countHoteles = walletDocs.filter(d => d.tipo === 'hotel').length;
-      const countAsis = walletDocs.filter(d => d.tipo === 'asistencia').length;
-      if (metricTotal) metricTotal.textContent = `${walletDocs.length} archivo${walletDocs.length === 1 ? '' : 's'}`;
-      if (metricHoteles) {
-        metricHoteles.textContent = `${countHoteles} reserva${countHoteles === 1 ? '' : 's'}`;
+      const metricDias = document.getElementById('metric-dias');
+      const metricVueloSub = document.getElementById('metric-vuelo-sub');
+      const metricHotelSub = document.getElementById('metric-hotel-sub');
+
+      const docsVisibles = isLocked ? [] : walletDocs;
+      const vuelos = docsVisibles.filter(d => d.tipo === 'vuelo');
+      const hoteles = docsVisibles.filter(d => d.tipo === 'hotel');
+      const countVuelos = vuelos.length;
+      const countHoteles = hoteles.length;
+      const countAsis = docsVisibles.filter(d => d.tipo === 'asistencia').length;
+
+      if (metricTotal) metricTotal.textContent = isLocked ? 'Bloqueada' : `${docsVisibles.length} archivo${docsVisibles.length === 1 ? '' : 's'}`;
+      if (metricHoteles) metricHoteles.textContent = isLocked ? '—' : `${countHoteles} reserva${countHoteles === 1 ? '' : 's'}`;
+      if (metricHotelSub) {
+        metricHotelSub.textContent = isLocked
+          ? 'Ingresá tu PIN para ver'
+          : (hoteles[0] ? String(hoteles[0].hotel_nombre || hoteles[0].titulo || 'Reserva confirmada') : 'Sin reservas cargadas');
       }
+      if (metricDias && metricVueloSub) {
+        if (isLocked) {
+          metricDias.textContent = 'Cifrado';
+          metricVueloSub.textContent = 'Ingresá tu PIN para ver';
+        } else if (vuelos.length === 0) {
+          metricDias.textContent = 'Sin vuelos';
+          metricVueloSub.textContent = 'Cargá tu primer pasaje';
+        } else {
+          const prox = vuelos[0];
+          const iso = String(prox.fecha_retorno_iso || prox.fecha || '').match(/\d{4}-\d{2}-\d{2}/);
+          let diasLabel = String(prox.fecha_display || 'Confirmado');
+          if (iso) {
+            const diffDays = Math.ceil((new Date(iso[0] + 'T00:00:00').getTime() - Date.now()) / 86400000);
+            diasLabel = diffDays > 0 ? `En ${diffDays} días` : (diffDays === 0 ? '¡Hoy!' : 'Realizado');
+          }
+          metricDias.textContent = diasLabel;
+          const rutaTxt = (prox.origen_iata && prox.dest_iata && prox.dest_iata !== 'DEST')
+            ? `${prox.origen_iata} ➔ ${prox.dest_iata} (${prox.aerolinea || prox.titulo || ''})`
+            : String(prox.titulo || prox.aerolinea || 'Pasaje confirmado');
+          metricVueloSub.textContent = rutaTxt;
+        }
+      }
+
       const btnTodos = document.getElementById('tab-todos');
       const btnVuelo = document.getElementById('tab-vuelo');
       const btnHotel = document.getElementById('tab-hotel');
       const btnAsis = document.getElementById('tab-asistencia');
-      if (btnTodos) btnTodos.textContent = `Todos (${walletDocs.length})`;
+      if (btnTodos) btnTodos.textContent = `Todos (${docsVisibles.length})`;
       if (btnVuelo) btnVuelo.textContent = `✈️ Vuelos (${countVuelos})`;
       if (btnHotel) btnHotel.textContent = `🏨 Hoteles (${countHoteles})`;
       if (btnAsis) btnAsis.textContent = `🩺 Asistencia Médica (${countAsis})`;
     }
+
+    window.eliminarDocumento = function(docId) {
+      if (window.WalletCrypto && window.WalletCrypto.hasEncryptedVault() && !activeVaultPin) {
+        window.abrirModalPin('unlock');
+        return;
+      }
+      if (!confirm('¿Eliminar este documento de tu bóveda local?')) return;
+      walletDocs = walletDocs.filter(d => String(d.id) !== String(docId));
+      persistirDocumentos().catch((err) => console.error('[FlightBot Billetera]', err));
+      renderizarDocumentos(document.getElementById('wallet-search')?.value || '');
+      actualizarMetricas();
+    };
+
+    window.exportarBackupBilletera = function() {
+      if (window.WalletCrypto && window.WalletCrypto.hasEncryptedVault() && !activeVaultPin) {
+        window.abrirModalPin('unlock');
+        return;
+      }
+      const payload = {
+        app: 'FlightBot Billetera',
+        exported_at: new Date().toISOString(),
+        documentos: walletDocs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `flightbot-billetera-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
 
     window.filtrarCategoria = function(cat) {
       currentCategoria = cat;
@@ -2930,6 +3024,10 @@
     };
 
     window.abrirModalSubida = function() {
+      if (window.WalletCrypto && window.WalletCrypto.hasEncryptedVault() && !activeVaultPin) {
+        window.abrirModalPin('unlock');
+        return;
+      }
       const m = document.getElementById('modal-subida');
       m.classList.remove('hidden');
       m.classList.add('flex');
@@ -2955,12 +3053,18 @@
 
     window.guardarDocumentoManual = function(e) {
       e.preventDefault();
-      const escapeHtmlBilletera = (s) => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+      // Bloquear guardado si la bóveda cifrada aún no fue desbloqueada
+      if (window.WalletCrypto && window.WalletCrypto.hasEncryptedVault() && !activeVaultPin) {
+        window.cerrarModalSubida();
+        window.abrirModalPin('unlock');
+        return;
+      }
+      // Guardar datos limpios acotados en longitud; el escape HTML se realiza al renderizar (evita doble escape)
       const tipo = ['vuelo', 'hotel', 'asistencia'].includes(document.getElementById('doc-tipo').value) ? document.getElementById('doc-tipo').value : 'vuelo';
-      const titulo = escapeHtmlBilletera(document.getElementById('doc-titulo').value.slice(0, 120));
-      const pnr = escapeHtmlBilletera(document.getElementById('doc-pnr').value.toUpperCase().replace(/[^A-Z0-9\-_]/g, '').slice(0, 24));
-      const fecha = escapeHtmlBilletera(document.getElementById('doc-fecha').value.slice(0, 40));
-      const detalles = escapeHtmlBilletera(document.getElementById('doc-detalles').value.slice(0, 300));
+      const titulo = String(document.getElementById('doc-titulo').value || '').trim().slice(0, 120);
+      const pnr = String(document.getElementById('doc-pnr').value || '').toUpperCase().replace(/[^A-Z0-9\-_]/g, '').slice(0, 24);
+      const fecha = String(document.getElementById('doc-fecha').value || '').trim().slice(0, 40);
+      const detalles = String(document.getElementById('doc-detalles').value || '').trim().slice(0, 300);
 
       const isoMatch = fecha.match(/\d{4}-\d{2}-\d{2}/);
       const nuevo = {
@@ -2982,8 +3086,8 @@
       };
 
       walletDocs.unshift(nuevo);
-      persistirDocumentos().catch(() => {
-        localStorage.setItem('fb_wallet_docs', JSON.stringify(walletDocs));
+      persistirDocumentos().catch((err) => {
+        console.error('[FlightBot Billetera] Error al persistir documentos:', err);
       });
       window.cerrarModalSubida();
       renderizarDocumentos();
@@ -2992,13 +3096,20 @@
     };
 
     window.borrarDatosBilletera = function() {
-      if (confirm('¿Deseas purgar todos los documentos y claves locales de esta billetera y restablecer los datos de ejemplo?')) {
+      if (confirm('¿Confirmás purgar definitivamente todos los documentos, pasajes, claves locales y tarjetas guardadas en este dispositivo?')) {
         activeVaultPin = null;
+        walletDocs = [];
         localStorage.removeItem('fb_wallet_docs');
+        localStorage.removeItem('fb_user_wallet_cards');
         if (window.WalletCrypto) {
           localStorage.removeItem(window.WalletCrypto.VAULT_STORAGE_KEY);
         }
-        cargarDocumentos();
+        renderizarDocumentos();
+        actualizarMetricas();
+        actualizarEstadoSeguridadUI();
+        if (typeof window.renderizarMisTarjetasGuardadas === 'function') {
+          window.renderizarMisTarjetasGuardadas();
+        }
       }
     };
 
@@ -3196,7 +3307,7 @@
                 <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 border border-emerald-500/30">Privado &amp; Offline</span>
               </div>
               <p class="text-[11px] dark:text-slate-400 text-slate-500 mb-2">
-                Tus tarjetas de embarque, PNRs de vuelo, vouchers y pólizas se guardan de forma cifrada en el almacenamiento local de tu navegador (<code class="text-blue-600 font-mono">fb_wallet_docs</code>). Nunca viajan a servidores sin tu acción explícita.
+                Tus tarjetas de embarque, PNRs de vuelo, vouchers y pólizas se almacenan localmente en tu navegador (<code class="text-blue-600 font-mono">fb_wallet_docs</code>) y podés activar cifrado real <strong>AES-256-GCM + PBKDF2</strong> protegido por PIN (<code class="text-blue-600 font-mono">fb_wallet_vault_v1</code>). Nunca viajan a servidores externos sin tu acción explícita.
               </p>
               <div class="text-[10px] text-slate-400 font-mono">Ubicación: Exclusivamente en tu navegador</div>
             </div>

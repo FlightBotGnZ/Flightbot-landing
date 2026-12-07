@@ -160,20 +160,28 @@ function computeRealDiscountPct(dest, mejorPrecio, esCabotaje) {
 
 function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, exchangeRateArs, hoy, requestedOrigin = 'BUE') {
   const ahoraIso = new Date().toISOString();
-  const iata = String(dest.iata || '').toUpperCase();
+  const iata = String(dest.iata || '').split(/[\/,\s]+/)[0].trim().toUpperCase();
   const safeReqOrigin = sanitizeOriginIata(requestedOrigin);
   const originIata = safeReqOrigin === 'BUE' ? (esCabotaje ? 'AEP' : 'EZE') : safeReqOrigin;
   const kiwiOriginSlug = KIWI_ORIGIN_SLUGS[safeReqOrigin] || safeReqOrigin.toLowerCase();
   const formatArsLocal = (n) => '$ ' + Math.round(n).toLocaleString('es-AR') + ' ARS';
 
-  const salidasVivas = ofertasValidas.slice(0, 6).map((oferta, idx) => {
+  // Excluir Flybondi también en salidas relámpago (directiva obligatoria)
+  const ofertasSinFlybondi = (ofertasValidas || []).filter((o) => {
+    const g = String(o && o.gate || '').toLowerCase();
+    const a = String(o && o.airline || '').trim().toUpperCase();
+    return !g.includes('flybondi') && !a.includes('FLYBONDI') && a !== 'FO';
+  });
+
+  const salidasVivas = ofertasSinFlybondi.slice(0, 6).map((oferta, idx) => {
     const depDate = new Date(oferta.depart_date + 'T00:00:00');
     const retDate = new Date(oferta.return_date + 'T00:00:00');
     const noches = Math.max(1, Math.round((retDate - depDate) / 86400000));
     const diasRestantes = Math.max(0, Math.round((depDate - hoy) / 86400000));
     const valorReal = Math.round(Number(oferta.value));
-    const precioArs = esCabotaje ? valorReal : Math.round(valorReal * exchangeRateArs);
-    const precioUsd = esCabotaje ? Math.round(valorReal / exchangeRateArs) : valorReal;
+    const ofertaEsArs = (oferta._currency === 'ARS') || (!oferta._currency && esCabotaje);
+    const precioArs = ofertaEsArs ? valorReal : Math.round(valorReal * exchangeRateArs);
+    const precioUsd = ofertaEsArs ? Math.round(valorReal / exchangeRateArs) : valorReal;
 
     const [, m1, d1] = String(oferta.depart_date).split('-');
     const [y2, m2, d2] = String(oferta.return_date).split('-');
@@ -521,8 +529,10 @@ module.exports = async function handler(req, res) {
   // 3. Enriquecimiento en tiempo real con Travelpayouts / Aviasales Data API v2 (sin secretos hardcodeados)
   const tpToken = (process.env.TRAVELPAYOUTS_API_KEY || '').trim();
   if (!tpToken) {
+    const fallbackFx = await fetchLiveExchangeRate();
+    res.setHeader('X-FlightBot-Usd-Ars', String(fallbackFx));
     res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=7200');
-    return res.status(200).json(catalogo);
+    return res.status(200).json(catalogo.map(d => ({ ...d, categoria_region: normalizarCategoriaRegion(d) })));
   }
 
   try {
@@ -548,12 +558,12 @@ module.exports = async function handler(req, res) {
     const itemsGig = resGig.status === 'fulfilled' ? resGig.value : [];
     const itemsFco = resFco.status === 'fulfilled' ? resFco.value : [];
 
-    // Combinar elementos en mapas ordenados por precio
+    // Combinar elementos en mapas ordenados por precio, etiquetando explícitamente su moneda de origen
     const mapArs = {};
     for (const it of itemsArs) {
       if (it && it.destination) {
         if (!mapArs[it.destination]) mapArs[it.destination] = [];
-        mapArs[it.destination].push(it);
+        mapArs[it.destination].push({ ...it, _currency: 'ARS' });
       }
     }
 
@@ -561,26 +571,41 @@ module.exports = async function handler(req, res) {
     for (const it of [...itemsUsd, ...itemsGig, ...itemsFco]) {
       if (it && it.destination) {
         if (!mapUsd[it.destination]) mapUsd[it.destination] = [];
-        mapUsd[it.destination].push(it);
+        mapUsd[it.destination].push({ ...it, _currency: 'USD' });
       }
     }
 
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
 
-    // Mapear cada destino del catálogo con las mejores ofertas vivas
+    // Mapear cada destino del catálogo con las mejores ofertas vivas (incluyendo destinos multi-IATA como "JFK / EWR")
     const catalogoDinamico = catalogo.map(dest => {
-      const iata = (dest.iata || '').toUpperCase();
+      const iataList = String(dest.iata || '')
+        .toUpperCase()
+        .split(/[\/,\s]+/)
+        .map(s => s.trim())
+        .filter(s => /^[A-Z]{3}$/.test(s));
       const esCabotaje = dest.es_cabotaje === true || dest.categoria_region === 'cabotaje';
 
-      // Seleccionar ofertas de origen según categoría de cabotaje o internacional
-      const ofertasRaw = esCabotaje
-        ? (mapArs[iata] || mapUsd[iata] || [])
-        : (mapUsd[iata] || mapArs[iata] || []);
+      const recolectarDesdeMapa = (mapa) => {
+        const resLista = [];
+        for (const code of iataList) {
+          if (Array.isArray(mapa[code])) resLista.push(...mapa[code]);
+        }
+        return resLista;
+      };
 
-      // Filtrar sólo vuelos con fecha de salida futura y retorno válido
+      // Seleccionar ofertas de origen según categoría de cabotaje o internacional preservando moneda real
+      const primaryPool = esCabotaje ? recolectarDesdeMapa(mapArs) : recolectarDesdeMapa(mapUsd);
+      const secondaryPool = esCabotaje ? recolectarDesdeMapa(mapUsd) : recolectarDesdeMapa(mapArs);
+      const ofertasRaw = primaryPool.length > 0 ? primaryPool : secondaryPool;
+
+      // Filtrar vuelos con fecha futura, retorno válido y excluir Flybondi (directiva concurso preventivo)
       const ofertasValidas = ofertasRaw.filter(o => {
         if (!o.depart_date || !o.return_date || !o.value) return false;
+        const gateLow = String(o.gate || '').toLowerCase();
+        const airUp = String(o.airline || '').trim().toUpperCase();
+        if (gateLow.includes('flybondi') || airUp.includes('FLYBONDI') || airUp === 'FO') return false;
         const depDate = new Date(o.depart_date + 'T00:00:00');
         return depDate >= hoy;
       });
@@ -627,17 +652,22 @@ module.exports = async function handler(req, res) {
         let precioNumArs = 0;
         let precioNumUsd = 0;
 
-        // Usar estrictamente la tarifa real devuelta por la fuente externa (sin multiplicadores sintéticos)
+        // Usar estrictamente la tarifa real devuelta por la fuente externa respetando la moneda de origen
         const valorReal = Math.round(Number(oferta.value));
+        const ofertaEsArs = (oferta._currency === 'ARS') || (!oferta._currency && esCabotaje);
 
-        if (esCabotaje) {
+        if (ofertaEsArs) {
           precioNumArs = valorReal;
           precioNumUsd = Math.round(valorReal / exchangeRateArs);
-          precioFormateado = `${formatearArs(valorReal)} (US$ ${precioNumUsd} aprox)`;
         } else {
           precioNumUsd = valorReal;
           precioNumArs = Math.round(valorReal * exchangeRateArs);
-          precioFormateado = `US$ ${valorReal} (aprox. ${formatearArs(precioNumArs)})`;
+        }
+
+        if (esCabotaje) {
+          precioFormateado = `${formatearArs(precioNumArs)} (US$ ${precioNumUsd} aprox)`;
+        } else {
+          precioFormateado = `US$ ${precioNumUsd} (aprox. ${formatearArs(precioNumArs)})`;
         }
 
         return {

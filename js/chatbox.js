@@ -274,9 +274,15 @@
     escaped = escaped.replace(/&lt;\/?a[^&gt;]*&gt;/gi, '');
 
     return escaped
-      .replace(/&lt;b&gt;([\s\S]*?)&lt;\/b&gt;/gi, '<strong>$1</strong>')
-      .replace(/&lt;i&gt;([\s\S]*?)&lt;\/i&gt;/gi, '<em>$1</em>')
+      .replace(/&lt;(?:b|strong)&gt;([\s\S]*?)&lt;\/(?:b|strong)&gt;/gi, '<strong>$1</strong>')
+      .replace(/&lt;(?:i|em)&gt;([\s\S]*?)&lt;\/(?:i|em)&gt;/gi, '<em>$1</em>')
       .replace(/&lt;code&gt;([\s\S]*?)&lt;\/code&gt;/gi, '<code class="px-1.5 py-0.5 rounded dark:bg-slate-700 bg-slate-200 font-mono text-xs">$1</code>')
+      .replace(/&lt;ul&gt;/gi, '<ul class="list-disc pl-4 my-1 space-y-0.5">')
+      .replace(/&lt;\/ul&gt;/gi, '</ul>')
+      .replace(/&lt;ol&gt;/gi, '<ol class="list-decimal pl-4 my-1 space-y-0.5">')
+      .replace(/&lt;\/ol&gt;/gi, '</ol>')
+      .replace(/&lt;li&gt;/gi, '<li>')
+      .replace(/&lt;\/li&gt;/gi, '</li>')
       .replace(/&lt;br\s*\/?&gt;/gi, '<br>')
       .replace(/\n/g, '<br>');
   }
@@ -653,34 +659,53 @@
     }
 
     if (guia) {
+      // Normalizar defensivamente esquema corto (guias-kb.js) y largo (guias-data.js)
+      const toLineList = (arr) => (Array.isArray(arr) ? arr : []).map(item => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') {
+          const k = item.nombre || item.medio || item.barrio || item.titulo || '';
+          const v = item.descripcion || item.desc || item.costo || item.precio || item.detalle || '';
+          return k && v ? `<b>${k}:</b> ${v}` : (k || v);
+        }
+        return '';
+      }).filter(Boolean);
+
+      const zonasList = toLineList(guia.zonas || guia.zonas_alojamiento);
+      const comidasList = toLineList(guia.comidas || guia.gastronomia_tipica);
+      const transporteList = toLineList(guia.transporte || guia.transporte_comparativa);
+      const puntosList = toLineList(guia.puntos || guia.puntos_turisticos);
+      const tipTexto = guia.tip || guia.tip_ahorro || 'Consultá las alertas de FlightBot para detectar bajas de tarifa.';
+      const cmdVuelo = guia.cmd_vuelo || guia.ciudad || '';
+      const iconoGuia = guia.icono || '✈️';
+
       if (/(barrio|zona|donde alojar|dónde alojar|hospedaje|hotel)/.test(t)) {
         return {
           respuesta: `🏨 <b>Zonas recomendadas para hospedarse en ${guia.ciudad}:</b><br><br>` +
-            guia.zonas.map(z => `• ${z}`).join('<br>') +
-            `<br><br>💡 <b>Tip de Rolli:</b> ${guia.tip}`,
-          quick_replies: [`✈️ Vuelo ${guia.cmd_vuelo}`, `🍽️ Qué comer en ${guia.ciudad}`, `🚆 Transporte en ${guia.ciudad}`]
+            (zonasList.length ? zonasList.map(z => `• ${z}`).join('<br>') : 'Consultá la sección de barrios recomendados en la guía oficial.') +
+            `<br><br>💡 <b>Tip de Rolli:</b> ${tipTexto}`,
+          quick_replies: [`✈️ Vuelo ${cmdVuelo}`, `🍽️ Qué comer en ${guia.ciudad}`, `🚆 Transporte en ${guia.ciudad}`]
         };
       }
       if (/(comer|comida|plato|gastronom|restaurante)/.test(t)) {
         return {
           respuesta: `🍽️ <b>Platos icónicos de ${guia.ciudad}:</b><br><br>` +
-            guia.comidas.map(c => `• ${c}`).join('<br>'),
-          quick_replies: [`🏨 Zonas en ${guia.ciudad}`, `✈️ Vuelo ${guia.cmd_vuelo}`]
+            (comidasList.length ? comidasList.map(c => `• ${c}`).join('<br>') : 'Consultá la sección gastronómica en la guía oficial.'),
+          quick_replies: [`🏨 Zonas en ${guia.ciudad}`, `✈️ Vuelo ${cmdVuelo}`]
         };
       }
       if (/(tren|metro|transporte|uber|taxi|moverse)/.test(t)) {
         return {
           respuesta: `🚆 <b>Cómo moverse en ${guia.ciudad}:</b><br><br>` +
-            guia.transporte.map(tr => `• ${tr}`).join('<br>') +
-            `<br><br>💡 <b>Tip de Rolli:</b> ${guia.tip}`,
+            (transporteList.length ? transporteList.map(tr => `• ${tr}`).join('<br>') : 'Consultá la sección de transporte en la guía oficial.') +
+            `<br><br>💡 <b>Tip de Rolli:</b> ${tipTexto}`,
           quick_replies: [`🏨 Dónde alojarse en ${guia.ciudad}`, `✈️ Ver vuelos`]
         };
       }
 
       return {
-        respuesta: `${guia.icono} <b>Guía Exprés de ${guia.ciudad} (${guia.pais}):</b><br><br>${guia.resumen}<br><br><b>Puntos Imperdibles:</b><br>` +
-          guia.puntos.map(p => `• ${p}`).join('<br>') +
-          `<br><br>💡 <b>Tip de Ahorro:</b> ${guia.tip}`,
+        respuesta: `${iconoGuia} <b>Guía Exprés de ${guia.ciudad} (${guia.pais || ''}):</b><br><br>${guia.resumen || ''}<br><br><b>Puntos Imperdibles:</b><br>` +
+          (puntosList.length ? puntosList.map(p => `• ${p}`).join('<br>') : 'Explorá la guía completa en FlightBot.') +
+          `<br><br>💡 <b>Tip de Ahorro:</b> ${tipTexto}`,
         quick_replies: [`🏨 Zonas de ${guia.ciudad}`, `🍽️ Comidas típicas`, `🚆 Transporte`]
       };
     }

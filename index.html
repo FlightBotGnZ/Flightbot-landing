@@ -44,7 +44,6 @@
   <script src="js/radar-summary.js" defer></script>
   <script src="js/guias-kb.js" defer></script>
   <script src="js/flash-deals.js?v=20261125" defer></script>
-  <script src="js/comparator.js" defer></script>
   <script src="js/rolli-speech.js?v=20261122" defer></script>
   <script src="js/radar.js" defer></script>
   <script src="js/chatbox.js" defer></script>
@@ -686,13 +685,13 @@
                   <span class="text-slate-400 font-mono text-[11px]">1.580 km</span>
                 </div>
                 <div class="space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  <div class="flex justify-between"><span>Nafta ida y vuelta:</span><span class="font-bold text-slate-800 dark:text-slate-200">$ 523.770</span></div>
-                  <div class="flex justify-between"><span>Peajes nacionales:</span><span class="font-bold text-slate-800 dark:text-slate-200">$ 19.000</span></div>
+                  <div class="flex justify-between"><span>Nafta ida y vuelta:</span><span id="home-comp-nafta" class="font-bold text-slate-800 dark:text-slate-200">$ 541.498</span></div>
+                  <div class="flex justify-between"><span>Peajes nacionales:</span><span id="home-comp-peajes" class="font-bold text-slate-800 dark:text-slate-200">$ 19.000</span></div>
                   <div class="flex justify-between"><span>Tiempo en ruta:</span><span class="font-bold text-slate-800 dark:text-slate-200">18h 35m</span></div>
                 </div>
                 <div class="pt-2 border-t border-slate-200 dark:border-indigo-950/40 flex justify-between items-center text-xs">
                   <span class="font-bold text-slate-500">Total (2 personas):</span>
-                  <span class="font-black font-mono text-slate-700 dark:text-slate-300">$ 542.770</span>
+                  <span id="home-comp-auto-total" class="font-black font-mono text-slate-700 dark:text-slate-300">$ 560.498</span>
                 </div>
               </div>
 
@@ -700,16 +699,16 @@
               <div class="p-4 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-200/80 dark:border-indigo-800/40 space-y-2">
                 <div class="flex items-center justify-between text-xs font-bold text-cyan-300-aurora">
                   <span class="flex items-center gap-1.5">✈️ En Avión Comercial</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold mint-badge">Recomendado</span>
+                  <span id="home-comp-avion-badge" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold mint-badge">Recomendado</span>
                 </div>
                 <div class="space-y-1 text-[11px] text-slate-500 dark:text-slate-400">
-                  <div class="flex justify-between"><span>2 Pasajes directos i/v:</span><span class="font-bold text-slate-800 dark:text-slate-200">$ 178.000</span></div>
-                  <div class="flex justify-between"><span>Traslados / Uber:</span><span class="font-bold text-slate-800 dark:text-slate-200">$ 85.000</span></div>
+                  <div class="flex justify-between"><span>2 Pasajes directos i/v:</span><span id="home-comp-pasajes" class="font-bold text-slate-800 dark:text-slate-200">$ 300.000</span></div>
+                  <div class="flex justify-between"><span>Traslados / Uber:</span><span id="home-comp-uber" class="font-bold text-slate-800 dark:text-slate-200">$ 85.000</span></div>
                   <div class="flex justify-between"><span>Tiempo total estimado:</span><span class="font-bold text-slate-800 dark:text-slate-200">4h 15m</span></div>
                 </div>
                 <div class="pt-2 border-t border-indigo-200 dark:border-indigo-800/40 flex justify-between items-center text-xs">
                   <span class="font-bold text-slate-500 dark:text-slate-400">Total (2 personas):</span>
-                  <span class="font-black font-mono text-cyan-300-aurora">$ 263.000</span>
+                  <span id="home-comp-avion-total" class="font-black font-mono text-cyan-300-aurora">$ 385.000</span>
                 </div>
               </div>
             </div>
@@ -718,9 +717,9 @@
             <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-between gap-3 text-xs text-slate-700 dark:text-slate-200">
               <span class="flex items-center gap-2 font-medium">
                 <span class="text-base">💡</span>
-                <span>
+                <span id="home-comp-dictamen">
                   <strong class="text-slate-900 dark:text-white">Dictamen de Rolli:</strong>
-                  Para 2 personas <strong class="text-emerald-400 text-emerald-400-aurora font-bold">Ahorrás $ 279.770</strong> y evitás 14 horas de manejo.
+                  Calculando comparativa en vivo con tarifas actuales...
                 </span>
               </span>
             </div>
@@ -876,19 +875,19 @@
               Auditoría en vivo de <span data-fb-stat="resorts" class="font-bold text-slate-800 dark:text-slate-200">31</span> mega-resorts con cupones directos, termómetro estacional y semáforo de sargazo.
             </p>
 
-            <!-- Mini Auditoría Visual -->
+            <!-- Mini Auditoría Visual (hidratada dinámicamente desde site-stats.js) -->
             <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0b0c16]/85 border border-slate-200 dark:border-indigo-950/40 space-y-2">
               <div class="flex items-center justify-between text-xs gap-2">
-                <span class="font-bold text-slate-900 dark:text-white truncate">🏰 Bahia Principe Luxury</span>
-                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full mint-badge shrink-0">0% Sargazo</span>
+                <span id="home-resort-nombre" class="font-bold text-slate-900 dark:text-white truncate">🏰 Resort All-Inclusive</span>
+                <span id="home-resort-sargazo" class="text-[10px] font-bold px-2 py-0.5 rounded-full mint-badge shrink-0">Sargazo Bajo</span>
               </div>
               <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>Tarifa Socio <b class="text-slate-800 dark:text-slate-200">World of Hyatt</b>:</span>
-                <span class="font-mono font-black text-cyan-300-aurora">US$ 218 /n</span>
+                <span id="home-resort-cadena">Tarifa Directa Auditada:</span>
+                <span id="home-resort-precio" class="font-mono font-black text-cyan-300-aurora">Ver tarifa</span>
               </div>
               <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1.5 border-t border-slate-200 dark:border-indigo-950/40">
-                <span>Público OTA: <s>$288</s></span>
-                <span class="font-bold text-emerald-400-aurora">Ahorrás US$ 70/n</span>
+                <span id="home-resort-lista">Público OTA: —</span>
+                <span id="home-resort-ahorro" class="font-bold text-emerald-400-aurora">Auditoría 24/7</span>
               </div>
             </div>
           </div>
@@ -1150,16 +1149,25 @@
         if (!mensaje) return;
         try {
           if (window.location.protocol !== 'file:') {
-            await fetch('/api/feedback', {
+            const res = await fetch('/api/feedback', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ tipo: fbkTipo, nombre: nombre, mensaje: mensaje, estrellas: fbkStars })
             });
+            if (!res.ok) {
+              let errMsg = 'No pudimos enviar tu mensaje ahora. Intentá nuevamente en unos minutos.';
+              try {
+                const j = await res.json();
+                if (j && (j.error || j.mensaje)) errMsg = j.error || j.mensaje;
+              } catch (_) {}
+              alert(errMsg);
+              return;
+            }
           }
           alert('¡Gracias por tu mensaje! Rolli y el equipo lo recibieron.');
           if (mensajeEl) mensajeEl.value = '';
         } catch (_) {
-          alert('¡Gracias por tus comentarios!');
+          alert('No pudimos conectar con el servidor para enviar tu mensaje. Verificá tu conexión.');
         }
       };
 
@@ -1211,18 +1219,46 @@
           });
         }
 
+        // Hidratar Bento Card "¿Auto o Avión?" (Bariloche) con nafta oficial + Ley Patagónica + tarifa aérea viva
+        const fmtHomePrice = function (arsVal, destObj) {
+          const raw = '$ ' + Math.round(arsVal).toLocaleString('es-AR');
+          return (typeof window.formatearPrecioMoneda === 'function')
+            ? window.formatearPrecioMoneda(raw, destObj || { es_cabotaje: true })
+            : raw;
+        };
+        const statsObj = window.FLIGHTBOT_STATS || {};
+        const naftaOficial = Number(statsObj.nafta_ars) || 2240;
+        const peajesBrc = Number(statsObj.bariloche_peajes_ars) || 19000;
+        const naftaBrcTotal = Math.round(((1580 * 2) / 100) * 8.5 * Math.round(naftaOficial * 0.90));
+        const autoBrcTotal = naftaBrcTotal + peajesBrc;
+        const uberBrc = 85000;
+
+        // Hidratar Bento Card "Resorts All-Inclusive" desde site-stats.js
+        const resFeat = statsObj.destacado_resort;
+        if (resFeat && resFeat.nombre && resFeat.precio_noche_usd > 0) {
+          const rNom = document.getElementById('home-resort-nombre');
+          const rSar = document.getElementById('home-resort-sargazo');
+          const rCad = document.getElementById('home-resort-cadena');
+          const rPre = document.getElementById('home-resort-precio');
+          const rLis = document.getElementById('home-resort-lista');
+          const rAho = document.getElementById('home-resort-ahorro');
+          if (rNom) rNom.textContent = '🏰 ' + resFeat.nombre;
+          if (rSar) rSar.textContent = 'Sargazo ' + (resFeat.sargazo_nivel || 'Bajo');
+          if (rCad && resFeat.cadena) rCad.textContent = 'Tarifa ' + resFeat.cadena + ':';
+          const fmtUsd = (u) => (typeof window.formatearPrecioMoneda === 'function') ? window.formatearPrecioMoneda('US$ ' + Math.round(u)) : ('US$ ' + Math.round(u));
+          if (rPre) rPre.textContent = fmtUsd(resFeat.precio_noche_usd) + ' /n';
+          if (rLis) rLis.innerHTML = 'Público OTA: <s>' + fmtUsd(resFeat.precio_lista_noche_usd) + '</s>';
+          if (rAho) rAho.textContent = resFeat.ahorro_usd > 0 ? ('Ahorrás ' + fmtUsd(resFeat.ahorro_usd) + '/n') : 'Tarifa directa verificada';
+        }
+
         const hoy = new Date();
         hoy.setHours(0, 0, 0, 0);
         const minIso = new Date(hoy.getTime() + 3 * 86400000).toISOString().split('T')[0];
         let sBrc = Array.isArray(brc.salidas_reales)
           ? brc.salidas_reales.find(function (s) { return s && s.fecha_ida >= minIso; })
           : null;
-        if (!sBrc && brc.salidas_reales_cazadas && Array.isArray(brc.salidas_reales_cazadas.meses)) {
-          for (let i = 0; i < brc.salidas_reales_cazadas.meses.length; i++) {
-            const m = brc.salidas_reales_cazadas.meses[i];
-            const hit = (m.salidas || []).find(function (s) { return s && s.fecha_ida >= minIso; });
-            if (hit) { sBrc = hit; break; }
-          }
+        if (!sBrc && brc.salidas_reales_cazadas && brc.salidas_reales_cazadas.proximos_3_meses && Array.isArray(brc.salidas_reales_cazadas.proximos_3_meses.salidas)) {
+          sBrc = brc.salidas_reales_cazadas.proximos_3_meses.salidas.find(function (s) { return s && s.fecha_ida >= minIso; }) || null;
         }
         const v0 = Array.isArray(brc.vuelos) && brc.vuelos[0] ? brc.vuelos[0] : null;
         const pArs = (sBrc && Number(sBrc.precio_ars)) || (v0 && Number(v0.precio_ars)) || 0;
@@ -1230,6 +1266,32 @@
         const noches = (sBrc && sBrc.noches) || (v0 && v0.noches) || 5;
         const aero = (v0 && v0.aerolinea) || 'JetSMART';
         const pct = String((brc.oportunidad_relampago && brc.oportunidad_relampago.ahorro_porcentaje) || '').match(/\d+/);
+
+        if (pArs > 0) {
+          const pasajes2Ars = pArs * 2;
+          const avionBrcTotal = pasajes2Ars + uberBrc;
+          const diffBrc = Math.abs(autoBrcTotal - avionBrcTotal);
+          const elNafta = document.getElementById('home-comp-nafta');
+          const elPeajes = document.getElementById('home-comp-peajes');
+          const elAutoTot = document.getElementById('home-comp-auto-total');
+          const elPasajes = document.getElementById('home-comp-pasajes');
+          const elUber = document.getElementById('home-comp-uber');
+          const elAvionTot = document.getElementById('home-comp-avion-total');
+          const elDictamen = document.getElementById('home-comp-dictamen');
+          if (elNafta) elNafta.textContent = fmtHomePrice(naftaBrcTotal, brc);
+          if (elPeajes) elPeajes.textContent = fmtHomePrice(peajesBrc, brc);
+          if (elAutoTot) elAutoTot.textContent = fmtHomePrice(autoBrcTotal, brc);
+          if (elPasajes) elPasajes.textContent = fmtHomePrice(pasajes2Ars, brc);
+          if (elUber) elUber.textContent = fmtHomePrice(uberBrc, brc);
+          if (elAvionTot) elAvionTot.textContent = fmtHomePrice(avionBrcTotal, brc);
+          if (elDictamen) {
+            if (avionBrcTotal <= autoBrcTotal) {
+              elDictamen.innerHTML = '<strong class="text-slate-900 dark:text-white">Dictamen de Rolli:</strong> Para 2 personas <strong class="text-emerald-400 text-emerald-400-aurora font-bold">ahorrás ' + fmtHomePrice(diffBrc, brc) + ' en avión</strong> y evitás 14 horas de manejo.';
+            } else {
+              elDictamen.innerHTML = '<strong class="text-slate-900 dark:text-white">Dictamen de Rolli:</strong> En auto ahorrás <strong class="text-emerald-400 text-emerald-400-aurora font-bold">' + fmtHomePrice(diffBrc, brc) + '</strong> para 2 personas, pero sumás 14 horas de ruta.';
+            }
+          }
+        }
 
         const tgPrecio = document.getElementById('home-tg-brc-precio');
         if (tgPrecio && pArs > 0) {
@@ -1239,8 +1301,8 @@
             : rawStr;
         }
         const tgAhorro = document.getElementById('home-tg-brc-ahorro');
-        if (tgAhorro && pct) {
-          tgAhorro.textContent = '(-' + pct[0] + '% histórico)';
+        if (tgAhorro) {
+          tgAhorro.textContent = pct ? ('(-' + pct[0] + '% histórico)') : '(tarifa verificada)';
         }
         const tgDet = document.getElementById('home-tg-brc-detalle');
         if (tgDet && fTxt) {

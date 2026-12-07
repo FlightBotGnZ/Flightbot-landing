@@ -370,7 +370,7 @@ function obtenerCorredorVial(destinoTexto) {
     return CORREDORES_VIALES_KB.tandil;
   } else if (d.includes('ventana') || d.includes('tornquist')) {
     return CORREDORES_VIALES_KB.ventana;
-  } else if (d.includes('colon') || d.includes('palmar') || d.includes('gualeguaychu')) {
+  } else if (d.includes('colon') || d.includes('palmar')) {
     return CORREDORES_VIALES_KB.colon;
   } else if (d.includes('calamuchita') || d.includes('belgrano') || d.includes('cumbrecita') || d.includes('santa rosa')) {
     return CORREDORES_VIALES_KB.calamuchita;
@@ -442,9 +442,14 @@ window.actualizarContadoresEscapadas = function() {
   if (countBadge) {
     countBadge.textContent = total;
   }
+  const naftaRef = (window.FB_ROAD_KB && window.FB_ROAD_KB.combustibles && window.FB_ROAD_KB.combustibles.nafta && Number(window.FB_ROAD_KB.combustibles.nafta.precio_unidad)) || 2240;
+  const heroNaftaEl = document.getElementById('escapadas-hero-nafta-label');
+  if (heroNaftaEl) {
+    heroNaftaEl.textContent = `nafta actualizada ($${naftaRef.toLocaleString('es-AR')}/L)`;
+  }
   const subtitleEl = document.getElementById('escapadas-header-subtitle');
   if (subtitleEl && !countBadge) {
-    subtitleEl.innerHTML = `Explorá las <b>${total} guías</b> organizadas en 4 anillos con base en Buenos Aires. Calculá presupuesto real con <b>nafta Shell ($2.200)</b>, peajes exactos, tramos rotos y <b>ahorro por Ley Patagónica</b>.`;
+    subtitleEl.innerHTML = `Explorá las <b>${total} guías</b> organizadas en 4 anillos con base en Buenos Aires. Calculá presupuesto real con <b>nafta actualizada ($${naftaRef.toLocaleString('es-AR')}/L)</b>, peajes exactos, tramos rotos y <b>ahorro por Ley Patagónica</b>.`;
   }
 
   const titulosBase = {
@@ -497,30 +502,36 @@ window.filtrarEscapadas = function(cat) {
   });
 };
 
-// Carga rápida en el buscador de ruta
+// Carga rápida en el buscador de ruta (respeta el motor principal de escapadas.html si está presente)
 window.cargarRutaEnBuscador = function(destino) {
-  const input = document.getElementById('road-destino-input') || document.getElementById('fb-road-dest');
+  const input = document.getElementById('fb-road-dest') || document.getElementById('road-destino-input');
   if (input) {
     input.value = destino;
-    window.calcularRutaWeb();
-    const sec = document.getElementById('planificador-ruta') || document.getElementById('rutas-auto');
-    if (sec) sec.scrollIntoView({ behavior: 'smooth' });
   }
+  if (typeof window.setQuickDest === 'function') {
+    window.setQuickDest(destino);
+  } else if (typeof window.updateFlightBotRoadPlanner === 'function') {
+    window.updateFlightBotRoadPlanner();
+  } else if (typeof window.calcularRutaWeb === 'function') {
+    window.calcularRutaWeb();
+  }
+  const sec = document.getElementById('rutas-auto') || document.getElementById('planificador-ruta');
+  if (sec) sec.scrollIntoView({ behavior: 'smooth' });
 };
 
 // Función universal de cálculo dinámico
 window.calcularRutaWeb = function() {
-  const origenInp = document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
-  const destInp = document.getElementById('road-destino-input') || document.getElementById('fb-road-dest');
-  const fuelSel = document.getElementById('road-fuel-select') || document.getElementById('fb-road-fuel');
-  const vehSel = document.getElementById('road-veh-select') || document.getElementById('fb-road-veh');
-  const paxSel = document.getElementById('road-pax-select') || document.getElementById('fb-road-pax');
+  const origenInp = document.getElementById('fb-road-origin') || document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
+  const destInp = document.getElementById('fb-road-dest') || document.getElementById('road-destino-input');
+  const fuelSel = document.getElementById('fb-road-fuel') || document.getElementById('road-fuel-select');
+  const vehSel = document.getElementById('fb-road-veh') || document.getElementById('road-veh-select');
+  const paxSel = document.getElementById('fb-road-pax') || document.getElementById('road-pax-select');
 
   const origen = (origenInp ? origenInp.value : 'Buenos Aires') || 'Buenos Aires';
   const destino = (destInp ? destInp.value : 'San Bernardo') || 'San Bernardo';
   const fuel = (fuelSel ? fuelSel.value : 'nafta') || 'nafta';
   const veh = (vehSel ? vehSel.value : 'sedan') || 'sedan';
-  const pax = parseInt((paxSel ? paxSel.value : '4') || '4');
+  const pax = parseInt((paxSel ? paxSel.value : '4') || '4', 10);
 
   const cData = obtenerCorredorVial(destino);
 
@@ -529,28 +540,34 @@ window.calcularRutaWeb = function() {
   const traza = cData.traza;
   const esPata = cData.esPata;
 
-  // Precios de combustible Shell y factores de vehículo
+  // Fuente única de verdad para combustibles: window.FB_ROAD_KB (actualizado por sync_combustibles.py)
+  const kbComb = (window.FB_ROAD_KB && window.FB_ROAD_KB.combustibles) ? window.FB_ROAD_KB.combustibles : {};
   const factorVeh = { compacto: 0.85, sedan: 1.0, suv: 1.18, pickup: 1.38 }[veh] || 1.0;
-  let precioUnidad = 2200; // Nafta Súper Ref. Shell
-  let consumo100 = 8.5 * factorVeh;
-  let nombreComb = 'Nafta Súper';
+  const naftaPrecio = Number(kbComb.nafta && kbComb.nafta.precio_unidad) || 2240;
+  let precioUnidad = naftaPrecio;
+  let consumo100 = (Number(kbComb.nafta && kbComb.nafta.consumo_100) || 8.5) * factorVeh;
+  let nombreComb = (kbComb.nafta && kbComb.nafta.nombre) || 'Nafta Súper';
 
   if (fuel === 'premium') {
-    precioUnidad = 2520; // Shell V-Power
+    precioUnidad = Math.round(naftaPrecio * 1.15);
     consumo100 = 8.2 * factorVeh;
-    nombreComb = 'V-Power Nafta';
+    nombreComb = 'Nafta Premium';
   } else if (fuel === 'diesel') {
-    precioUnidad = 2380; // Shell Evolux
-    consumo100 = 7.2 * factorVeh;
-    nombreComb = 'Diésel';
+    precioUnidad = Number(kbComb.diesel && kbComb.diesel.precio_unidad) || 2700;
+    consumo100 = (Number(kbComb.diesel && kbComb.diesel.consumo_100) || 7.2) * factorVeh;
+    nombreComb = (kbComb.diesel && kbComb.diesel.nombre) || 'Diésel';
   } else if (fuel === 'gnc') {
-    precioUnidad = 920;
-    consumo100 = 9.5 * factorVeh;
-    nombreComb = 'GNC';
+    precioUnidad = Number(kbComb.gnc && kbComb.gnc.precio_unidad) || 800;
+    consumo100 = (Number(kbComb.gnc && kbComb.gnc.consumo_100) || 9.5) * factorVeh;
+    nombreComb = (kbComb.gnc && kbComb.gnc.nombre) || 'GNC';
+  } else if (fuel === 'electrico') {
+    precioUnidad = Number(kbComb.electrico && kbComb.electrico.precio_unidad) || 420;
+    consumo100 = (Number(kbComb.electrico && kbComb.electrico.consumo_100) || 18.0) * factorVeh;
+    nombreComb = (kbComb.electrico && kbComb.electrico.nombre) || 'Eléctrico';
   }
 
-  if (esPata && fuel !== 'gnc') {
-    precioUnidad = Math.round(precioUnidad * 0.90); // Tarifa patagónica ponderada
+  if (esPata && fuel !== 'gnc' && fuel !== 'electrico') {
+    precioUnidad = Math.round(precioUnidad * 0.90); // Tarifa patagónica ponderada (Ley Patagónica)
   }
 
   const litrosIV = Math.round(((km * 2) / 100) * consumo100);
@@ -625,9 +642,11 @@ window.calcularRutaWeb = function() {
     pataBox.classList.toggle('hidden', !esPata);
   }
 
-  const mapsBtn = document.getElementById('res-maps-btn');
+  const mapsBtn = document.getElementById('fb-road-maps-btn') || document.getElementById('res-maps-btn');
   if (mapsBtn) {
-    mapsBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origen)}&destination=${encodeURIComponent(destino)}&travelmode=driving`;
+    if (mapsBtn.id === 'res-maps-btn') {
+      mapsBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origen)}&destination=${encodeURIComponent(destino)}&travelmode=driving`;
+    }
     // Inyectar botón de compartir enlace de ruta junto a Google Maps una sola vez
     if (!document.getElementById('res-share-route-btn') && mapsBtn.parentElement) {
       const shareBtn = document.createElement('button');
@@ -660,11 +679,11 @@ window.calcularRutaWeb = function() {
 
 // Construye y copia una URL compartible con los parámetros actuales del planificador vial
 window.construirUrlRutaCompartible = function () {
-  const origenInp = document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
-  const destInp = document.getElementById('road-destino-input') || document.getElementById('fb-road-dest');
-  const fuelSel = document.getElementById('road-fuel-select') || document.getElementById('fb-road-fuel');
-  const vehSel = document.getElementById('road-veh-select') || document.getElementById('fb-road-veh');
-  const paxSel = document.getElementById('road-pax-select') || document.getElementById('fb-road-pax');
+  const origenInp = document.getElementById('fb-road-origin') || document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
+  const destInp = document.getElementById('fb-road-dest') || document.getElementById('road-destino-input');
+  const fuelSel = document.getElementById('fb-road-fuel') || document.getElementById('road-fuel-select');
+  const vehSel = document.getElementById('fb-road-veh') || document.getElementById('road-veh-select');
+  const paxSel = document.getElementById('fb-road-pax') || document.getElementById('road-pax-select');
 
   const url = new URL(window.location.origin + window.location.pathname);
   if (origenInp && origenInp.value) url.searchParams.set('origen', origenInp.value.trim().slice(0, 60));
@@ -698,15 +717,15 @@ function aplicarParametrosUrlRuta() {
     const vehParam = (params.get('vehiculo') || '').trim().toLowerCase();
     const paxParam = parseInt(params.get('pax') || '', 10);
 
-    const origenInp = document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
-    const destInp = document.getElementById('road-destino-input') || document.getElementById('fb-road-dest');
-    const fuelSel = document.getElementById('road-fuel-select') || document.getElementById('fb-road-fuel');
-    const vehSel = document.getElementById('road-veh-select') || document.getElementById('fb-road-veh');
-    const paxSel = document.getElementById('road-pax-select') || document.getElementById('fb-road-pax');
+    const origenInp = document.getElementById('fb-road-origin') || document.getElementById('road-origen-input') || document.getElementById('fb-road-orig');
+    const destInp = document.getElementById('fb-road-dest') || document.getElementById('road-destino-input');
+    const fuelSel = document.getElementById('fb-road-fuel') || document.getElementById('road-fuel-select');
+    const vehSel = document.getElementById('fb-road-veh') || document.getElementById('road-veh-select');
+    const paxSel = document.getElementById('fb-road-pax') || document.getElementById('road-pax-select');
 
     if (origenInp && origenParam) origenInp.value = origenParam;
     if (destInp && destinoParam) destInp.value = destinoParam;
-    if (fuelSel && ['nafta', 'premium', 'diesel', 'gnc'].includes(fuelParam)) fuelSel.value = fuelParam;
+    if (fuelSel && ['nafta', 'premium', 'diesel', 'gnc', 'electrico'].includes(fuelParam)) fuelSel.value = fuelParam;
     if (vehSel && ['compacto', 'sedan', 'suv', 'pickup'].includes(vehParam)) vehSel.value = vehParam;
     if (paxSel && Number.isFinite(paxParam) && paxParam >= 1 && paxParam <= 8) paxSel.value = String(paxParam);
   } catch (_e) {}
@@ -715,7 +734,25 @@ function aplicarParametrosUrlRuta() {
 // Inicialización automática
 function _iniciarPlanificadorRuta() {
   aplicarParametrosUrlRuta();
-  if (typeof window.calcularRutaWeb === 'function') window.calcularRutaWeb();
+  if (typeof window.actualizarContadoresEscapadas === 'function') window.actualizarContadoresEscapadas();
+  if (typeof window.updateFlightBotRoadPlanner === 'function') {
+    window.updateFlightBotRoadPlanner();
+    // Asegurar botón de compartir ruta en escapadas.html
+    const mapsBtn = document.getElementById('fb-road-maps-btn');
+    if (mapsBtn && !document.getElementById('res-share-route-btn') && mapsBtn.parentElement) {
+      const shareBtn = document.createElement('button');
+      shareBtn.id = 'res-share-route-btn';
+      shareBtn.type = 'button';
+      shareBtn.className = 'px-4 py-2.5 rounded-xl text-xs font-bold dark:bg-slate-800 bg-slate-100 dark:text-slate-200 text-slate-800 border dark:border-slate-700 border-slate-200 hover:border-blue-500 transition-all cursor-pointer';
+      shareBtn.textContent = '🔗 Copiar enlace de ruta';
+      shareBtn.addEventListener('click', function () {
+        if (typeof window.compartirRutaActual === 'function') window.compartirRutaActual(shareBtn);
+      });
+      mapsBtn.parentElement.appendChild(shareBtn);
+    }
+  } else if (typeof window.calcularRutaWeb === 'function') {
+    window.calcularRutaWeb();
+  }
 }
 
 if (document.readyState === 'complete' || document.readyState === 'interactive') {
