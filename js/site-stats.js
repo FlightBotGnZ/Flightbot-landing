@@ -20,6 +20,6 @@
     "descuento_pct": 4,
     "sargazo_nivel": "Bajo"
   },
-  "actualizado_utc": "2026-12-09T06:36:51Z"
+  "actualizado_utc": "2026-12-09T15:47:38Z"
 };
 })();

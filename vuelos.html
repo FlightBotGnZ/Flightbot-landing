@@ -3238,21 +3238,23 @@
         if (dropdown) dropdown.classList.add('hidden');
 
         if (type === 'dest') {
-          // Verificar y sincronizar con radar si aplica
+          // Verificar y sincronizar el banner del radar sin sobrescribir las fechas elegidas por el usuario
           window.checkRadarMatch(iata);
 
-          // Si el destino está en el radar, sincronizar las fechas reales del vuelo vigente
-          if (esRadar && window.RADAR_DATA) {
+          // Solo completar fechas automáticamente si ambos campos están vacíos (nunca pisar la selección del usuario)
+          const depInput = document.getElementById('fb-search-depart-date');
+          const retInput = document.getElementById('fb-search-return-date');
+          const hasExistingDates = Boolean((depInput && depInput.value) || (retInput && retInput.value));
+          if (!hasExistingDates && !window._fbUserEditedDates && esRadar && window.RADAR_DATA) {
             const match = window.RADAR_DATA.find(d => (d.iata || '').toUpperCase() === iata.toUpperCase());
             if (match && match.vuelos && match.vuelos[0]) {
               const v0 = match.vuelos[0];
               const hoy = new Date();
-              hoy.setHours(0,0,0,0);
-              
+              hoy.setHours(0, 0, 0, 0);
+
               let fechaIda = v0.fecha_ida;
               let fechaVuelta = v0.fecha_vuelta;
 
-              // Si no tiene fecha_ida o está en el pasado, calcular usando helper ISO
               if (!fechaIda || new Date(fechaIda + 'T00:00:00') < hoy) {
                 if (window.obtenerFechasISO) {
                   const fIso = window.obtenerFechasISO(v0.fechas, v0);
@@ -3263,10 +3265,11 @@
                 }
               }
 
-              const depInput = document.getElementById('fb-search-depart-date');
-              const retInput = document.getElementById('fb-search-return-date');
               if (depInput && fechaIda) depInput.value = fechaIda;
-              if (retInput && fechaVuelta) retInput.value = fechaVuelta;
+              if (retInput && fechaVuelta) {
+                if (fechaIda) retInput.min = fechaIda;
+                retInput.value = fechaVuelta;
+              }
             }
           }
         }
@@ -3506,25 +3509,76 @@
         }
       });
 
-      // Inicializar fechas por defecto (Ida: +14 días, Vuelta: +21 días)
+      // Formatear fecha local a ISO YYYY-MM-DD sin desfase UTC nocturno
+      function formatLocalDateIso(dateObj) {
+        const y = dateObj.getFullYear();
+        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+        const d = String(dateObj.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      // Formatear ISO YYYY-MM-DD a texto legible en español (ej. "20 Dic 2026")
+      function formatReadableDateEs(isoDate) {
+        const clean = normalizarFechaIso(isoDate);
+        if (!clean) return '';
+        const parts = clean.split('-');
+        const monthsEs = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+        const mIdx = parseInt(parts[1], 10) - 1;
+        return `${parts[2]} ${monthsEs[mIdx] || parts[1]} ${parts[0]}`;
+      }
+
+      // Conjunto de códigos IATA de cabotaje argentino para asignar moneda ARS automáticamente
+      const ARG_DOMESTIC_IATAS = new Set([
+        'BUE', 'AEP', 'EZE', 'BRC', 'COR', 'MDZ', 'IGR', 'SLA', 'USH',
+        'FTE', 'CPC', 'JUJ', 'NQN', 'TUC', 'ROS', 'MDQ', 'REL', 'CRD'
+      ]);
+
+      function resolveSearchCurrency(originIata, destIata, matchRadar) {
+        const globalCurr = (typeof window.getMonedaGlobal === 'function') ? window.getMonedaGlobal() : 'NATIVO';
+        if (globalCurr === 'ARS') return 'ARS';
+        if (globalCurr === 'USD') return 'USD';
+        const isDomestic = Boolean(
+          (matchRadar && (matchRadar.es_cabotaje === true || matchRadar.categoria_region === 'cabotaje')) ||
+          (ARG_DOMESTIC_IATAS.has(String(originIata || '').toUpperCase()) && ARG_DOMESTIC_IATAS.has(String(destIata || '').toUpperCase()))
+        );
+        return isDomestic ? 'ARS' : 'USD';
+      }
+
+      // Inicializar fechas por defecto (Ida: +14 días, Vuelta: +21 días) y sincronizar Ida -> Vuelta
       function initSearchDates() {
         const today = new Date();
-        const depDate = new Date();
-        depDate.setDate(today.getDate() + 14);
-        const retDate = new Date();
-        retDate.setDate(today.getDate() + 21);
+        today.setHours(0, 0, 0, 0);
+        const depDate = new Date(today.getTime());
+        depDate.setDate(depDate.getDate() + 14);
+        const retDate = new Date(today.getTime());
+        retDate.setDate(retDate.getDate() + 21);
 
-        const formatDate = (d) => d.toISOString().split('T')[0];
-        
         const depInput = document.getElementById('fb-search-depart-date');
         const retInput = document.getElementById('fb-search-return-date');
         if (depInput) {
-          depInput.min = formatDate(today);
-          depInput.value = formatDate(depDate);
+          depInput.min = formatLocalDateIso(today);
+          depInput.value = formatLocalDateIso(depDate);
+          depInput.addEventListener('change', function() {
+            window._fbUserEditedDates = true;
+            const newDep = normalizarFechaIso(depInput.value);
+            if (retInput && newDep) {
+              retInput.min = newDep;
+              const currentRet = normalizarFechaIso(retInput.value);
+              // Evitar enviar fecha de vuelta anterior a la de ida (error en Despegar / Google Flights)
+              if (currentRet && currentRet < newDep) {
+                const autoRet = new Date(newDep + 'T00:00:00');
+                autoRet.setDate(autoRet.getDate() + 7);
+                retInput.value = formatLocalDateIso(autoRet);
+              }
+            }
+          });
         }
         if (retInput) {
-          retInput.min = formatDate(depDate);
-          retInput.value = formatDate(retDate);
+          retInput.min = formatLocalDateIso(depDate);
+          retInput.value = formatLocalDateIso(retDate);
+          retInput.addEventListener('change', function() {
+            window._fbUserEditedDates = true;
+          });
         }
       }
 
@@ -3641,153 +3695,6 @@
         return saneado || 'BUE';
       }
 
-      // ==============================================================================
-      // CATÁLOGO REGIONAL DE AEROLÍNEAS Y HUBS PARA GENERACIÓN DE FEED DE RESULTADOS
-      // ==============================================================================
-      const AIRPORT_HUB_AIRLINES = {
-        // Rutas Cabotaje Argentino
-        'BRC': {
-          aerolinea_lider: 'JetSMART', emoji: '✈️', directo: true, duracion: '2h 20m',
-          precio_base_usd: 137, equipaje: '🎒 Mochila incluida (Carry-on opcional)',
-          frecuencias_ida: ['06:15 - 08:35', '11:30 - 13:50', '16:00 - 18:20', '19:45 - 22:05'],
-          frecuencias_vuelta: ['09:15 - 11:30', '14:35 - 16:50', '19:05 - 21:20', '22:45 - 01:00 (+1)'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (AEP ➔ BRC)', duracion: '2h 15m', mult: 1.22, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '08:40 - 10:55', vuelta: '17:50 - 20:00' },
-            { aerolinea: 'JetSMART Madrugada', emoji: '⚡', escalas: 'Directo (EZE ➔ BRC)', duracion: '2h 20m', mult: 0.95, equipaje: '🎒 Mochila incluida', ida: '05:30 - 07:50', vuelta: '12:00 - 14:15' }
-          ]
-        },
-        'MDZ': {
-          aerolinea_lider: 'JetSMART', emoji: '✈️', directo: true, duracion: '1h 55m',
-          precio_base_usd: 115, equipaje: '🎒 Mochila incluida',
-          frecuencias_ida: ['07:45 - 09:40', '13:20 - 15:15', '18:10 - 20:05'],
-          frecuencias_vuelta: ['10:20 - 12:10', '16:00 - 17:50', '20:45 - 22:35'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (AEP ➔ MDZ)', duracion: '1h 50m', mult: 1.25, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '09:00 - 10:50', vuelta: '19:30 - 21:15' }
-          ]
-        },
-        'IGR': {
-          aerolinea_lider: 'JetSMART', emoji: '✈️', directo: true, duracion: '1h 50m',
-          precio_base_usd: 120, equipaje: '🎒 Mochila incluida',
-          frecuencias_ida: ['08:00 - 09:50', '14:30 - 16:20', '18:50 - 20:40'],
-          frecuencias_vuelta: ['10:30 - 12:20', '17:00 - 18:50', '21:20 - 23:10'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (AEP ➔ IGR)', duracion: '1h 45m', mult: 1.20, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '11:15 - 13:00', vuelta: '16:40 - 18:25' }
-          ]
-        },
-
-        // Caribe & Centroamérica (Caso de Panamá PTY)
-        'PTY': {
-          aerolinea_lider: 'Copa Airlines', emoji: '🇵🇦', directo: true, duracion: '7h 15m',
-          precio_base_usd: 540, equipaje: '🎒 Mochila + carry-on incluidos',
-          frecuencias_ida: ['01:30 - 06:45', '11:20 - 16:35', '18:40 - 23:55'],
-          frecuencias_vuelta: ['15:20 - 00:35 (+1)', '21:00 - 06:15 (+1)', '11:45 - 21:00'],
-          alternativas: [
-            { aerolinea: 'Avianca', emoji: '🇨🇴', escalas: '1 escala en BOG (1h 40m)', duracion: '9h 30m', mult: 0.92, equipaje: '🎒 Mochila incluida', ida: '06:50 - 14:20', vuelta: '13:10 - 04:30 (+1)' },
-            { aerolinea: 'LATAM Airlines', emoji: '✈️', escalas: '1 escala en LIM (2h 10m)', duracion: '10h 15m', mult: 0.96, equipaje: '🎒 Mochila + carry-on', ida: '08:20 - 16:35', vuelta: '14:00 - 05:40 (+1)' },
-            { aerolinea: 'Aeroméxico', emoji: '🇲🇽', escalas: '1 escala en MEX (3h)', duracion: '13h 40m', mult: 1.10, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '22:50 - 10:30 (+1)', vuelta: '15:00 - 09:30 (+1)' }
-          ]
-        },
-        'CUN': {
-          aerolinea_lider: 'Copa Airlines', emoji: '🇵🇦', directo: false, duracion: '10h 40m',
-          precio_base_usd: 620, equipaje: '🎒 Mochila + carry-on incluidos',
-          frecuencias_ida: ['01:30 - 10:10 (Escala PTY 1h 20m)', '11:20 - 20:00 (Escala PTY 1h 25m)'],
-          frecuencias_vuelta: ['14:15 - 00:35 (+1)', '09:30 - 20:45'],
-          alternativas: [
-            { aerolinea: 'Arajet', emoji: '🇩🇴', escalas: '1 escala en SDQ (2h 15m)', duracion: '11h 20m', mult: 0.88, equipaje: '🎒 Mochila incluida', ida: '04:30 - 13:50', vuelta: '16:00 - 03:30 (+1)' },
-            { aerolinea: 'Avianca', emoji: '🇨🇴', escalas: '1 escala en BOG (2h)', duracion: '10h 50m', mult: 0.94, equipaje: '🎒 Mochila incluida', ida: '06:50 - 15:40', vuelta: '12:30 - 04:30 (+1)' }
-          ]
-        },
-        'PUJ': {
-          aerolinea_lider: 'Arajet', emoji: '🇩🇴', directo: true, duracion: '8h 15m',
-          precio_base_usd: 580, equipaje: '🎒 Mochila incluida',
-          frecuencias_ida: ['04:30 - 10:45', '16:00 - 22:15'],
-          frecuencias_vuelta: ['18:30 - 02:45 (+1)', '09:00 - 17:15'],
-          alternativas: [
-            { aerolinea: 'Copa Airlines', emoji: '🇵🇦', escalas: '1 escala en PTY (1h 30m)', duracion: '10h 10m', mult: 1.08, equipaje: '🎒 Mochila + carry-on', ida: '01:30 - 09:40', vuelta: '13:00 - 00:35 (+1)' },
-            { aerolinea: 'Avianca', emoji: '🇨🇴', escalas: '1 escala en BOG (1h 50m)', duracion: '10h 30m', mult: 0.95, equipaje: '🎒 Mochila incluida', ida: '06:50 - 15:20', vuelta: '14:10 - 04:30 (+1)' }
-          ]
-        },
-
-        // Brasil
-        'GIG': {
-          aerolinea_lider: 'Gol Linhas Aéreas', emoji: '🇧🇷', directo: true, duracion: '3h 05m',
-          precio_base_usd: 240, equipaje: '🎒 Mochila incluida',
-          frecuencias_ida: ['07:00 - 10:05', '15:30 - 18:35', '21:15 - 00:20 (+1)'],
-          frecuencias_vuelta: ['11:00 - 14:15', '19:30 - 22:45', '06:30 - 09:45'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (AEP ➔ GIG)', duracion: '3h 00m', mult: 1.15, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '09:10 - 12:10', vuelta: '18:00 - 21:10' },
-            { aerolinea: 'JetSMART', emoji: '✈️', escalas: 'Directo (EZE ➔ GIG)', duracion: '3h 05m', mult: 0.92, equipaje: '🎒 Mochila incluida', ida: '13:40 - 16:45', vuelta: '17:35 - 20:45' }
-          ]
-        },
-
-        // Estados Unidos
-        'MIA': {
-          aerolinea_lider: 'American Airlines', emoji: '🇺🇸', directo: true, duracion: '9h 05m',
-          precio_base_usd: 720, equipaje: 'Carry-on + 1 valija bodega',
-          frecuencias_ida: ['20:45 - 04:50 (+1)', '22:30 - 06:35 (+1)'],
-          frecuencias_vuelta: ['10:15 - 20:25', '20:00 - 06:10 (+1)'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (EZE ➔ MIA)', duracion: '9h 00m', mult: 1.05, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '23:30 - 07:30 (+1)', vuelta: '09:30 - 19:35' },
-            { aerolinea: 'Copa Airlines', emoji: '🇵🇦', escalas: '1 escala en PTY (1h 35m)', duracion: '11h 40m', mult: 0.85, equipaje: '🎒 Mochila + carry-on', ida: '01:30 - 11:10', vuelta: '14:20 - 00:35 (+1)' },
-            { aerolinea: 'Avianca', emoji: '🇨🇴', escalas: '1 escala en BOG (2h 10m)', duracion: '12h 15m', mult: 0.82, equipaje: '🎒 Mochila incluida', ida: '06:50 - 17:05', vuelta: '11:15 - 04:30 (+1)' }
-          ]
-        },
-
-        // Europa
-        'MAD': {
-          aerolinea_lider: 'Iberia', emoji: '🇪🇸', directo: true, duracion: '12h 10m',
-          precio_base_usd: 950, equipaje: 'Carry-on + 1 valija bodega',
-          frecuencias_ida: ['13:00 - 06:10 (+1)', '21:40 - 14:50 (+1)'],
-          frecuencias_vuelta: ['00:15 - 08:35', '11:55 - 20:15'],
-          alternativas: [
-            { aerolinea: 'Air Europa', emoji: '✈️', escalas: 'Directo (EZE ➔ MAD)', duracion: '12h 05m', mult: 0.94, equipaje: '🎒 Carry-on incluido', ida: '12:15 - 05:20 (+1)', vuelta: '23:55 - 08:00 (+1)' },
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (EZE ➔ MAD)', duracion: '12h 15m', mult: 1.02, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '22:45 - 15:50 (+1)', vuelta: '19:10 - 03:25 (+1)' },
-            { aerolinea: 'LATAM Airlines', emoji: '✈️', escalas: '1 escala en GRU (2h 30m)', duracion: '15h 20m', mult: 0.88, equipaje: '🎒 Mochila + carry-on', ida: '10:00 - 06:20 (+1)', vuelta: '23:45 - 09:15 (+1)' }
-          ]
-        },
-        'FCO': {
-          aerolinea_lider: 'ITA Airways', emoji: '🇮🇹', directo: true, duracion: '13h 15m',
-          precio_base_usd: 1050, equipaje: 'Carry-on + 1 valija bodega',
-          frecuencias_ida: ['12:45 - 07:00 (+1)'],
-          frecuencias_vuelta: ['22:30 - 07:30 (+1)'],
-          alternativas: [
-            { aerolinea: 'Aerolíneas Argentinas', emoji: '🇦🇷', escalas: 'Directo (EZE ➔ FCO)', duracion: '13h 20m', mult: 1.04, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '22:50 - 17:10 (+1)', vuelta: '19:15 - 04:40 (+1)' },
-            { aerolinea: 'Iberia', emoji: '🇪🇸', escalas: '1 escala en MAD (2h)', duracion: '15h 30m', mult: 0.90, equipaje: '🎒 Carry-on + Bodega', ida: '13:00 - 09:30 (+1)', vuelta: '19:00 - 08:35 (+1)' }
-          ]
-        },
-        'LHR': {
-          aerolinea_lider: 'British Airways', emoji: '🇬🇧', directo: true, duracion: '13h 30m',
-          precio_base_usd: 1010, equipaje: 'Carry-on + 1 valija bodega',
-          frecuencias_ida: ['13:25 - 06:55 (+1) (EZE ➔ LHR)'],
-          frecuencias_vuelta: ['22:10 - 07:55 (+1) (LHR ➔ EZE)'],
-          alternativas: [
-            { aerolinea: 'Iberia', emoji: '🇪🇸', escalas: '1 escala corta en MAD (1h 55m)', duracion: '15h 40m', mult: 0.94, equipaje: '🎒 Carry-on incluido', ida: '13:00 - 09:40 (+1)', vuelta: '19:45 - 08:35 (+1)' },
-            { aerolinea: 'LATAM Airlines', emoji: '✈️', escalas: '1 escala en GRU (2h 15m)', duracion: '15h 55m', mult: 0.96, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '17:10 - 14:05 (+1)', vuelta: '20:30 - 07:10 (+1)' },
-            { aerolinea: 'Air France / KLM', emoji: '🇫🇷', escalas: '1 escala en CDG/AMS (2h)', duracion: '16h 10m', mult: 1.03, equipaje: '🧳 Carry-on + Bodega incluidos', ida: '14:20 - 11:30 (+1)', vuelta: '18:50 - 06:50 (+1)' }
-          ]
-        }
-      };
-
-      // Mapeo genérico para aeropuertos mundiales no definidos explícitamente
-      function generarHubGenerico(destIata) {
-        return {
-          aerolinea_lider: 'Aerolínea Internacional Asociada',
-          emoji: '✈️',
-          directo: false,
-          duracion: '11h 30m',
-          precio_base_usd: 680,
-          equipaje: '🎒 Mochila + Carry-on incluidos',
-          frecuencias_ida: ['08:00 - 19:30', '21:00 - 08:30 (+1)'],
-          frecuencias_vuelta: ['10:00 - 21:30', '18:00 - 05:30 (+1)'],
-          alternativas: [
-            { aerolinea: 'Conexión Económica', emoji: '⚡', escalas: '1 escala técnica estándar', duracion: '13h 45m', mult: 0.90, equipaje: '🎒 Mochila incluida', ida: '06:30 - 20:15', vuelta: '12:00 - 01:45 (+1)' },
-            { aerolinea: 'Opción con Equipaje de Bodega', emoji: '🧳', escalas: 'Conexión regulada', duracion: '12h 10m', mult: 1.12, equipaje: '🧳 Carry-on + 1 Valija en bodega', ida: '11:15 - 23:25', vuelta: '16:00 - 04:10 (+1)' }
-          ]
-        };
-      }
-
-      // ==============================================================================
-      // MOTOR DE CONSTRUCCIÓN Y RESOLUCIÓN DE VUELOS PARA EL FEED
       // ==============================================================================
       // HELPER DE ALERTA EN 1 TOQUE (Mini App HMAC + Fallback Deep Link Telegram)
       // ==============================================================================
@@ -3990,17 +3897,7 @@
           ? `Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}%20through%20${safeReturnDate}${paxGfSuffix}`
           : `One%20way%20flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}${paxGfSuffix}`;
 
-        const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
-        const exactUrls = {
-          google: `https://www.google.com/travel/flights?q=${qGf}&hl=es&curr=USD`,
-          kiwi: `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${safeDepartDate}${isRound ? '&return=' + safeReturnDate : ''}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`,
-          despegar: isRound
-            ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${safeDepartDate}/${safeReturnDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
-            : `https://www.despegar.com.ar/shop/flights/results/oneway/${encOrig}/${encDest}/${safeDepartDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`,
-          telegram: `https://t.me/GnZFlightBot?start=alerta_${encodeURIComponent(destIata.replace(/[^A-Z0-9]/g, ''))}_${safeDepartDate}`
-        };
-
-        // Buscar coincidencia exacta en el catálogo real de 57 destinos del Radar
+        // Buscar coincidencia exacta en el catálogo real de destinos del Radar antes de armar URLs
         let matchRadar = null;
         if (typeof window.RADAR_DATA !== 'undefined' && Array.isArray(window.RADAR_DATA)) {
           matchRadar = window.RADAR_DATA.find(d =>
@@ -4010,7 +3907,22 @@
           );
         }
 
-        const isCabotaje = Boolean(matchRadar && (matchRadar.es_cabotaje === true || matchRadar.categoria_region === 'cabotaje'));
+        const isCabotaje = Boolean(
+          (matchRadar && (matchRadar.es_cabotaje === true || matchRadar.categoria_region === 'cabotaje')) ||
+          (ARG_DOMESTIC_IATAS.has(originIata) && ARG_DOMESTIC_IATAS.has(destIata))
+        );
+        const exactCurr = resolveSearchCurrency(originIata, destIata, matchRadar);
+
+        const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
+        const exactUrls = {
+          google: `https://www.google.com/travel/flights?q=${qGf}&hl=es&curr=${exactCurr}`,
+          kiwi: `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${safeDepartDate}${isRound ? '&return=' + safeReturnDate : ''}&currency=${exactCurr}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`,
+          despegar: isRound
+            ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${safeDepartDate}/${safeReturnDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
+            : `https://www.despegar.com.ar/shop/flights/results/oneway/${encOrig}/${encDest}/${safeDepartDate}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`,
+          telegram: `https://t.me/GnZFlightBot?start=alerta_${encodeURIComponent(destIata.replace(/[^A-Z0-9]/g, ''))}_${safeDepartDate}`
+        };
+
         const realDepartures = collectRealRadarDepartures(matchRadar, originIata, destIata, bd, isCabotaje);
 
         // Marcar si alguna salida real coincide exactamente con las fechas solicitadas
@@ -4108,29 +4020,36 @@
         // 0. Banner principal: cotizar tus fechas exactas en vivo sin inventar vuelos
         if (exactBanner) {
           const destTitle = feedData.destRadar ? `${feedData.destRadar.ciudad} (${feedData.destIata})` : feedData.destIata;
+          const departReadable = formatReadableDateEs(feedData.departDate) || feedData.departDate;
+          const returnReadable = feedData.isRound ? (formatReadableDateEs(feedData.returnDate) || feedData.returnDate) : '';
+          const userDatesLabel = feedData.isRound ? `${departReadable} al ${returnReadable}` : `${departReadable} (Solo ida)`;
           const originNotice = (feedData.originIata !== 'BUE' && feedData.originIata !== 'EZE' && feedData.originIata !== 'AEP' && feedData.esRadar)
             ? `<p class="text-[11px] text-amber-500 dark:text-amber-400 mt-1.5 font-semibold">ℹ️ Las referencias inferiores del Radar se monitorean desde Buenos Aires (EZE/AEP). Para volar desde <strong>${escaparHtmlVuelos(feedData.originIata)}</strong>, usá los botones en vivo de acá arriba.</p>`
+            : '';
+          const airportTipNotice = (feedData.originIata === 'BUE' || feedData.esCabotaje)
+            ? `<p class="text-[11px] dark:text-slate-400 text-slate-500 mt-1.5">💡 <strong>Tip aerolíneas (JetSMART / Aerolíneas):</strong> <code>BUE</code> agrupa <strong>Aeroparque (AEP) y Ezeiza (EZE)</strong>. Si validás un horario en la web directa de la aerolínea, chequeá de qué aeropuerto sale y si el resultado de Google Flights incluye 1 escala.</p>`
             : '';
 
           exactBanner.innerHTML = `
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div>
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/15 text-cyan-500 dark:text-cyan-300 border border-cyan-500/30 mb-2">
-                  <span>⚡ Cotización Real en Vivo</span>
+                  <span>⚡ Tus Fechas Exactas en Vivo · ${escaparHtmlVuelos(userDatesLabel)}</span>
                 </div>
                 <h3 class="text-base sm:text-lg font-black dark:text-white text-slate-900">
                   Ver disponibilidad y horarios reales: ${escaparHtmlVuelos(feedData.originIata)} ➔ ${escaparHtmlVuelos(destTitle)}
                 </h3>
                 <p class="text-xs dark:text-slate-400 text-slate-600 mt-1">
-                  En FlightBot no inventamos números de vuelo ni horarios estimados. Abrí tus fechas exactas (${escaparHtmlVuelos(feedData.departDate)}${feedData.isRound ? ' al ' + escaparHtmlVuelos(feedData.returnDate) : ''}) directo en los buscadores oficiales:
+                  Usá estos botones para abrir <strong>tus fechas exactas (${escaparHtmlVuelos(userDatesLabel)})</strong> directo en los buscadores oficiales:
                 </p>
                 ${originNotice}
+                ${airportTipNotice}
               </div>
               <div class="flex flex-wrap items-center gap-2 shrink-0">
                 <a href="${escaparHtmlVuelos(feedData.exactUrls.google)}" target="_blank" rel="noopener noreferrer"
                    class="px-4 py-2.5 rounded-xl text-white font-extrabold text-xs shadow-md hover:brightness-110 active:scale-95 transition-all inline-flex items-center gap-1.5"
                    style="background: var(--brand-gradient);">
-                  <span>✈️ Google Flights (En Vivo)</span>
+                  <span>✈️ Google Flights (Tus fechas)</span>
                   <span>↗</span>
                 </a>
                 <a href="${escaparHtmlVuelos(feedData.exactUrls.kiwi)}" target="_blank" rel="noopener noreferrer sponsored"
@@ -4139,7 +4058,7 @@
                 </a>
                 <a href="${escaparHtmlVuelos(feedData.exactUrls.despegar)}" target="_blank" rel="noopener noreferrer sponsored"
                    class="px-3.5 py-2.5 rounded-xl dark:bg-slate-800 bg-white border dark:border-slate-700 border-slate-200 hover:border-purple-500 text-slate-700 dark:text-slate-200 font-bold text-xs transition-all inline-flex items-center gap-1">
-                  <span>🛫 Despegar</span>
+                  <span>🛫 Despegar (Tus fechas)</span>
                 </a>
                 <button type="button"
                         onclick="window.fbTriggerOneTapPriceAlert('${escaparHtmlVuelos(feedData.destIata)}', ${feedData.suggestedAlertUsd}, this)"
@@ -4149,6 +4068,21 @@
               </div>
             </div>
           `;
+        }
+
+        // Actualizar título del bloque Top 3 para diferenciar claramente fechas flexibles del Radar vs fechas buscadas
+        const top3HeadingEl = document.getElementById('fb-top3-heading');
+        const top3CaptionEl = document.getElementById('fb-top3-caption');
+        const anyExactMatch = feedData.top3.some(c => c.matchesUserDates);
+        if (top3HeadingEl) {
+          top3HeadingEl.innerHTML = anyExactMatch
+            ? '<span>📡</span><span>Mejores Salidas Reales Detectadas por el Radar</span>'
+            : '<span>📅</span><span>Otras fechas más baratas detectadas por el Radar (fechas flexibles)</span>';
+        }
+        if (top3CaptionEl) {
+          top3CaptionEl.textContent = anyExactMatch
+            ? 'Fechas reales cazadas por Aviasales / Radar 24/7'
+            : 'Atención: estas tarjetas corresponden a otras fechas del calendario, no a las fechas de tu búsqueda arriba';
         }
 
         // Guardar último feed para re-renderizar al cambiar moneda o cotización FX
@@ -4214,6 +4148,7 @@
 
                     <!-- Fechas Reales de la Tarifa Detectada -->
                     <div class="p-3.5 rounded-2xl dark:bg-[#0b0c16]/75 bg-slate-50 border dark:border-slate-800/80 border-slate-200/80 mb-3 space-y-1.5">
+                      ${!card.matchesUserDates ? '<div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-500 dark:text-amber-400">⚠️ Otra fecha del Radar (distinta a tu búsqueda)</div>' : ''}
                       <div class="flex items-center justify-between text-xs font-extrabold dark:text-slate-200 text-slate-800">
                         <span>🗓️ ${escaparHtmlVuelos(card.fechas_texto)}</span>
                         <span class="font-normal text-[11px] text-slate-400">${escaparHtmlVuelos(nochesTxt)}</span>
@@ -4239,18 +4174,21 @@
 
                     <a href="${escaparHtmlVuelos(card.url_google)}" target="_blank" rel="noopener noreferrer"
                        class="w-full py-3 px-3 rounded-xl text-white font-extrabold text-xs shadow-md hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer mb-2"
-                       style="background: var(--brand-gradient);">
-                      <span>✈️ Validar estas fechas en Google Flights</span>
+                       style="background: var(--brand-gradient);"
+                       title="Abrir en Google Flights para ${escaparHtmlVuelos(card.fechas_texto)}">
+                      <span>✈️ Google Flights (${escaparHtmlVuelos(card.fechas_texto)})</span>
                       <span>↗</span>
                     </a>
 
                     <div class="grid grid-cols-3 gap-1.5">
                       <a href="${escaparHtmlVuelos(card.url_kiwi)}" target="_blank" rel="noopener noreferrer sponsored"
-                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-emerald-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center">
+                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-emerald-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center"
+                         title="Ver en Kiwi para ${escaparHtmlVuelos(card.fechas_texto)}">
                         <span>🥝 Kiwi</span>
                       </a>
                       <a href="${escaparHtmlVuelos(card.url_despegar)}" target="_blank" rel="noopener noreferrer sponsored"
-                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-purple-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center">
+                         class="py-2 px-2 rounded-xl dark:bg-slate-800 bg-slate-100 hover:border-purple-500 border dark:border-slate-700 border-slate-200 text-slate-700 dark:text-slate-300 font-bold text-[11px] text-center transition-all flex items-center justify-center"
+                         title="Ver en Despegar para ${escaparHtmlVuelos(card.fechas_texto)}">
                         <span>🛫 Despegar</span>
                       </a>
                       <button type="button"
@@ -4362,11 +4300,33 @@
           return;
         }
 
+        if (!departVal) {
+          alert('Por favor seleccioná una fecha de ida.');
+          document.getElementById('fb-search-depart-date').focus();
+          return;
+        }
+
         const originIata = extraerIataOCiudad(originVal) || 'BUE';
         const destIata = extraerIataOCiudad(destVal);
         const isRound = flightSearchMode === 'roundtrip';
+
+        // Validar coherencia de fechas ida/vuelta antes de abrir metabuscadores
+        if (isRound) {
+          if (!returnVal) {
+            alert('Por favor seleccioná una fecha de vuelta o cambiá a modo "Solo Ida".');
+            document.getElementById('fb-search-return-date').focus();
+            return;
+          }
+          if (returnVal < departVal) {
+            alert('La fecha de vuelta no puede ser anterior a la fecha de ida.');
+            document.getElementById('fb-search-return-date').focus();
+            return;
+          }
+        }
+
         const bd = getPaxBreakdown();
         const adtForAirlines = bd.adults + bd.youths;
+        const currDirect = resolveSearchCurrency(originIata, destIata, null);
 
         // Redirección directa únicamente si el usuario hizo clic explícito en los botones inferiores de metabuscadores
         if (metabuscador === 'google_flights') {
@@ -4378,14 +4338,14 @@
           }
           const paxGfSuffix = paxGfParts.length > 0 ? `%20for%20${paxGfParts.join('%20')}` : '';
           const qParam = isRound && returnVal
-            ? `Flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}%20through%20${returnVal}${paxGfSuffix}&hl=es`
-            : `One%20way%20flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}${paxGfSuffix}&hl=es`;
+            ? `Flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}%20through%20${returnVal}${paxGfSuffix}&hl=es&curr=${currDirect}`
+            : `One%20way%20flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}${paxGfSuffix}&hl=es&curr=${currDirect}`;
           window.open(`https://www.google.com/travel/flights?q=${qParam}`, '_blank', 'noopener,noreferrer');
           return;
         } else if (metabuscador === 'kiwi') {
           const retParam = isRound && returnVal ? `&return=${returnVal}` : '';
           const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
-          window.open(`https://www.kiwi.com/deep?from=${encodeURIComponent(originIata)}&to=${encodeURIComponent(destIata)}&departure=${departVal}${retParam}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`, '_blank', 'noopener,noreferrer');
+          window.open(`https://www.kiwi.com/deep?from=${encodeURIComponent(originIata)}&to=${encodeURIComponent(destIata)}&departure=${departVal}${retParam}&currency=${currDirect}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`, '_blank', 'noopener,noreferrer');
           return;
         } else if (metabuscador === 'despegar') {
           const encOrig = encodeURIComponent(originIata.toUpperCase());
