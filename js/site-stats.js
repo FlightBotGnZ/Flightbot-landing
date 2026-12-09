@@ -9,6 +9,17 @@
   "resorts": 31,
   "escapadas": 24,
   "cupones": 4,
-  "actualizado_utc": "2026-12-07T23:31:48Z"
+  "nafta_ars": 2240,
+  "bariloche_peajes_ars": 13106,
+  "destacado_resort": {
+    "nombre": "Dreams Playa Bonita Panama",
+    "cadena": "Dreams (Hyatt Collection)",
+    "precio_noche_usd": 280,
+    "precio_lista_noche_usd": 292,
+    "ahorro_usd": 12,
+    "descuento_pct": 4,
+    "sargazo_nivel": "Bajo"
+  },
+  "actualizado_utc": "2026-12-09T06:36:51Z"
 };
 })();

@@ -1380,14 +1380,16 @@
           const fechaIda = salida.fecha_ida;
           const fechaVuelta = salida.fecha_vuelta;
 
-          // Construir Google Flights siempre desde fechaIda/fechaVuelta para evitar contradicciones con URLs viejas
+          // Construir Google Flights, Kiwi y Despegar siempre desde fechaIda/fechaVuelta y origen real
           const primaryIata = String(iata || '').split(/[\/,\s]+/)[0].trim().toUpperCase();
-          const origGf = dest.es_cabotaje ? 'BUE' : 'EZE';
+          const rawOrig = String(salida.origen_iata || dest.origen_iata || 'BUE').trim().toUpperCase();
+          const safeOrig = /^[A-Z]{3}$/.test(rawOrig) ? rawOrig : 'BUE';
+          const origGf = safeOrig === 'BUE' ? (dest.es_cabotaje ? 'BUE' : 'EZE') : safeOrig;
           const currGf = (currentMoneda === 'USD' || (!dest.es_cabotaje && currentMoneda === 'DEFAULT')) ? 'USD' : 'ARS';
-          const urlGf = `https://www.google.com/travel/flights?q=Flights%20to%20${primaryIata}%20from%20${origGf}%20on%20${fechaIda}%20through%20${fechaVuelta}&hl=es&curr=${currGf}`;
+          const urlGf = `https://www.google.com/travel/flights?q=Flights%20to%20${encodeURIComponent(primaryIata)}%20from%20${encodeURIComponent(origGf)}%20on%20${fechaIda}%20through%20${fechaVuelta}&hl=es&curr=${currGf}`;
           const kiwiAffilId = 'travelpayoutsdeeplink_flightbot-landing.vercel.app_fd35e8e828cf46f19c2af3768-791785';
-          const urlKiwi = `https://www.kiwi.com/deep?from=BUE&to=${primaryIata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${kiwiAffilId}`;
-          const urlDespegar = `https://www.despegar.com.ar/shop/flights/results/roundtrip/BUE/${encodeURIComponent(primaryIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
+          const urlKiwi = `https://www.kiwi.com/deep?from=${encodeURIComponent(safeOrig)}&to=${encodeURIComponent(primaryIata)}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${kiwiAffilId}`;
+          const urlDespegar = `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encodeURIComponent(safeOrig)}/${encodeURIComponent(primaryIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
           const hotelRef = (dest.hoteles && dest.hoteles[0]) ? dest.hoteles[0] : { nombre: '' };
           const urlBooking = generarBookingHotelUrl(hotelRef, dest, fechaIda, fechaVuelta);
 

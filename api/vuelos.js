@@ -17,6 +17,9 @@ const ALLOWED_ORIGINS = new Set([
   'http://127.0.0.1:8000'
 ]);
 
+const KIWI_AFFIL_ID = process.env.KIWI_AFFILID || 'travelpayoutsdeeplink_flightbot-landing.vercel.app_fd35e8e828cf46f19c2af3768-791785';
+const MAX_BOOKING_HORIZON_DAYS = 325;
+
 // Allowlist estricta de aeropuertos de origen soportados para el Radar dinámico (OWASP)
 const SUPPORTED_ORIGIN_IATAS = new Set([
   'BUE', 'EZE', 'AEP', 'COR', 'MDZ', 'ROS', 'SLA', 'BRC', 'IGR', 'USH', 'NQN', 'TUC', 'SCL', 'MVD'
@@ -162,8 +165,7 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
   const ahoraIso = new Date().toISOString();
   const iata = String(dest.iata || '').split(/[\/,\s]+/)[0].trim().toUpperCase();
   const safeReqOrigin = sanitizeOriginIata(requestedOrigin);
-  const originIata = safeReqOrigin === 'BUE' ? (esCabotaje ? 'AEP' : 'EZE') : safeReqOrigin;
-  const kiwiOriginSlug = KIWI_ORIGIN_SLUGS[safeReqOrigin] || safeReqOrigin.toLowerCase();
+  const originIata = safeReqOrigin === 'BUE' ? (esCabotaje ? 'BUE' : 'EZE') : safeReqOrigin;
   const formatArsLocal = (n) => '$ ' + Math.round(n).toLocaleString('es-AR') + ' ARS';
 
   // Excluir Flybondi también en salidas relámpago (directiva obligatoria)
@@ -202,8 +204,8 @@ function construirSalidasRelampagoEnVivo(dest, ofertasValidas, esCabotaje, excha
       precio_usd: precioUsd,
       precio_ars: precioArs,
       precio_texto: esCabotaje ? formatArsLocal(precioArs) : `US$ ${precioUsd}`,
-      google_flights_url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${iata} from ${originIata} on ${oferta.depart_date} through ${oferta.return_date}`)}&hl=es`,
-      kiwi_url: `https://www.kiwi.com/es/search/results/${encodeURIComponent(kiwiOriginSlug)}/${encodeURIComponent(iata.toLowerCase())}/${oferta.depart_date}/${oferta.return_date}?affilid=flightbot`,
+      google_flights_url: `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights to ${iata} from ${originIata} on ${oferta.depart_date} through ${oferta.return_date}`)}&hl=es&curr=${esCabotaje ? 'ARS' : 'USD'}`,
+      kiwi_url: `https://www.kiwi.com/deep?from=${encodeURIComponent(safeReqOrigin)}&to=${encodeURIComponent(iata)}&departure=${oferta.depart_date}&return=${oferta.return_date}&currency=${esCabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${encodeURIComponent(KIWI_AFFIL_ID)}`,
       aerolinea_gate: canal,
       found_at: foundAt,
       antiguedad_hs: Number.isFinite(antiguedadHs) ? antiguedadHs : 0.1,
@@ -600,14 +602,16 @@ module.exports = async function handler(req, res) {
       const secondaryPool = esCabotaje ? recolectarDesdeMapa(mapUsd) : recolectarDesdeMapa(mapArs);
       const ofertasRaw = primaryPool.length > 0 ? primaryPool : secondaryPool;
 
-      // Filtrar vuelos con fecha futura, retorno válido y excluir Flybondi (directiva concurso preventivo)
+      // Filtrar vuelos con fecha futura, retorno válido dentro del horizonte de Google Flights (<=325d) y excluir Flybondi
+      const maxHorizon = new Date(hoy.getTime() + MAX_BOOKING_HORIZON_DAYS * 86400000);
       const ofertasValidas = ofertasRaw.filter(o => {
         if (!o.depart_date || !o.return_date || !o.value) return false;
         const gateLow = String(o.gate || '').toLowerCase();
         const airUp = String(o.airline || '').trim().toUpperCase();
         if (gateLow.includes('flybondi') || airUp.includes('FLYBONDI') || airUp === 'FO') return false;
         const depDate = new Date(o.depart_date + 'T00:00:00');
-        return depDate >= hoy;
+        const retDate = new Date(o.return_date + 'T00:00:00');
+        return depDate >= hoy && retDate > depDate && retDate <= maxHorizon;
       });
 
       if (ofertasValidas.length === 0) {

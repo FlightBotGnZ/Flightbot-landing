@@ -2116,7 +2116,7 @@
         let anio1 = anioBase;
         let anio2 = anioBase;
         if (mes2 < mes1) {
-          anio2 += 1;
+          anio1 = anioBase - 1;
         }
         
         let dt1 = new Date(anio1, mes1, dia1);
@@ -2520,29 +2520,54 @@
         const vuelosHtml = dest.vuelos.map(v => {
           const hoy = new Date();
           hoy.setHours(0, 0, 0, 0);
-          const tieneFechaFutura = v.fecha_ida && new Date(v.fecha_ida + 'T00:00:00') >= hoy;
-          const fechasVigentes = (v.actualizado_en_vivo || tieneFechaFutura)
-            ? v.fechas
-            : (window.normalizarFechasVueloVigente ? window.normalizarFechasVueloVigente(v.fechas, dest) : v.fechas);
+          const maxHorizonDate = new Date(hoy.getTime() + 320 * 86400000);
+          const esIsoValido = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+          const idaRaw = esIsoValido(v.fecha_ida) ? new Date(v.fecha_ida + 'T00:00:00') : null;
+          const vueltaRaw = esIsoValido(v.fecha_vuelta) ? new Date(v.fecha_vuelta + 'T00:00:00') : null;
+          const tieneRangoValido = Boolean(
+            idaRaw && vueltaRaw &&
+            idaRaw >= hoy &&
+            vueltaRaw > idaRaw &&
+            vueltaRaw <= maxHorizonDate
+          );
+
           const fallbackIdaDt = new Date(hoy.getTime() + 60 * 86400000);
           const fallbackVueltaDt = new Date(hoy.getTime() + 67 * 86400000);
           const fallbackIsoDinamico = {
             ida: fallbackIdaDt.toISOString().slice(0, 10),
             vuelta: fallbackVueltaDt.toISOString().slice(0, 10)
           };
-          const fechasIso = (v.fecha_ida && v.fecha_vuelta)
-            ? { ida: v.fecha_ida, vuelta: v.fecha_vuelta }
-            : (window.obtenerFechasISO ? window.obtenerFechasISO(fechasVigentes, v) : fallbackIsoDinamico);
+
+          let fechasVigentes = v.fechas;
+          let fechasIso;
+          if (tieneRangoValido) {
+            fechasIso = { ida: v.fecha_ida, vuelta: v.fecha_vuelta };
+          } else if (idaRaw && vueltaRaw && vueltaRaw > maxHorizonDate) {
+            // Limitar al horizonte de reserva de Google Flights (~320 días) preservando noches
+            const noches = Math.max(1, Math.min(30, Math.round((vueltaRaw - idaRaw) / 86400000)));
+            const vueltaSafe = new Date(maxHorizonDate.getTime());
+            const idaSafe = new Date(vueltaSafe.getTime() - noches * 86400000);
+            const fmtIso = (d) => d.toISOString().slice(0, 10);
+            fechasIso = { ida: fmtIso(idaSafe), vuelta: fmtIso(vueltaSafe) };
+            fechasVigentes = `${String(idaSafe.getDate()).padStart(2, '0')} ${MESES_ABR_RADAR[idaSafe.getMonth()]} - ${String(vueltaSafe.getDate()).padStart(2, '0')} ${MESES_ABR_RADAR[vueltaSafe.getMonth()]} ${vueltaSafe.getFullYear()}`;
+          } else {
+            fechasVigentes = window.normalizarFechasVueloVigente
+              ? window.normalizarFechasVueloVigente(v.fechas, dest)
+              : v.fechas;
+            // Pasar null como segundo argumento para forzar parseo de fechasVigentes rotadas y no reusar fechas pasadas
+            fechasIso = window.obtenerFechasISO
+              ? window.obtenerFechasISO(fechasVigentes, null)
+              : fallbackIsoDinamico;
+          }
+
           const fechaIda = fechasIso.ida;
           const fechaVuelta = fechasIso.vuelta;
 
-          // Filtro por aerolínea específico para que Google Flights y Kiwi muestren la compañía de la tarjeta
-          const aeroLimpia = (v.aerolinea || '').split('/')[0].split('(')[0].trim();
-          const aeroFiltroGf = aeroLimpia ? `%20with%20${encodeURIComponent(aeroLimpia)}` : '';
-          const flightCardGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${primaryDestIata}%20from%20${originIata}%20on%20${fechaIda}%20through%20${fechaVuelta}${aeroFiltroGf}&hl=es`;
-          const kiwiAeroParam = aeroLimpia ? `&airlines=${encodeURIComponent(aeroLimpia)}` : '';
-          const kiwiUrl = `https://www.kiwi.com/deep?from=${originIata}&to=${primaryDestIata}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}${kiwiAeroParam}&lang=es&affilid=${kiwiAffilId}`;
-          const despegarUrl = `https://www.despegar.com.ar/shop/flights/results/roundtrip/${originIata}/${encodeURIComponent(primaryDestIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
+          // Enlaces limpios y verificados sin filtro de OTA/aerolínea (evita que "with Kiwi.com" o nombres compuestos rompan Google Flights)
+          const currGfCard = (typeof window.getMonedaGlobal === 'function' && window.getMonedaGlobal() === 'ARS') || dest.es_cabotaje ? 'ARS' : 'USD';
+          const flightCardGfUrl = `https://www.google.com/travel/flights?q=Flights%20to%20${encodeURIComponent(primaryDestIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${fechaIda}%20through%20${fechaVuelta}&hl=es&curr=${currGfCard}`;
+          const kiwiUrl = `https://www.kiwi.com/deep?from=${encodeURIComponent(originIata)}&to=${encodeURIComponent(primaryDestIata)}&departure=${fechaIda}&return=${fechaVuelta}&currency=${dest.es_cabotaje ? 'ARS' : 'USD'}&lang=es&affilid=${kiwiAffilId}`;
+          const despegarUrl = `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encodeURIComponent(originIata)}/${encodeURIComponent(primaryDestIata)}/${fechaIda}/${fechaVuelta}/1/0/0?from=SB`;
           const bookingHotelUrl = `https://www.booking.com/searchresults.es.html?ss=${encodeURIComponent(ciudadLimpia)}&checkin=${fechaIda}&checkout=${fechaVuelta}`;
 
           const precioFormateado = window.formatearPrecioMoneda ? window.formatearPrecioMoneda(v.precio, dest) : v.precio;
@@ -3903,25 +3928,33 @@
         const encOrig = encodeURIComponent(originIata);
         const encDest = encodeURIComponent(destIata);
         const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
-        const paxGfSuffix = (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1)
-          ? `%20for%20${adtForAirlines}%20adults${bd.children > 0 ? '%20' + bd.children + '%20children' : ''}${bd.infants > 0 ? '%20' + bd.infants + '%20infants' : ''}`
-          : '';
+        const paxGfParts = [];
+        if (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1) {
+          paxGfParts.push(`${adtForAirlines}%20${adtForAirlines === 1 ? 'adult' : 'adults'}`);
+          if (bd.children > 0) paxGfParts.push(`${bd.children}%20${bd.children === 1 ? 'child' : 'children'}`);
+          if (bd.infants > 0) paxGfParts.push(`${bd.infants}%20${bd.infants === 1 ? 'infant' : 'infants'}`);
+        }
+        const paxGfSuffix = paxGfParts.length > 0 ? `%20for%20${paxGfParts.join('%20')}` : '';
+        const currFeedGf = isCabotaje ? 'ARS' : 'USD';
+        const hoyFeed = new Date();
+        hoyFeed.setHours(0, 0, 0, 0);
+        const fbIdaFeed = new Date(hoyFeed.getTime() + 60 * 86400000).toISOString().slice(0, 10);
+        const fbVueltaFeed = new Date(hoyFeed.getTime() + 67 * 86400000).toISOString().slice(0, 10);
 
         return Array.from(dedupMap.values())
           .sort((a, b) => (isCabotaje ? a.precio_ars - b.precio_ars : a.precio_usd - b.precio_usd))
           .map(item => {
-            const hasIsoPair = Boolean(item.fecha_ida && item.fecha_vuelta);
-            const gfUrl = item.google_flights_url && !paxGfSuffix
-              ? item.google_flights_url
-              : (hasIsoPair
-                ? `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${item.fecha_ida}%20through%20${item.fecha_vuelta}${paxGfSuffix}&hl=es&curr=USD`
-                : `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}${paxGfSuffix}&hl=es&curr=USD`);
+            const hasIsoPair = Boolean(item.fecha_ida && item.fecha_vuelta && item.fecha_vuelta > item.fecha_ida);
+            const safeIda = hasIsoPair ? item.fecha_ida : fbIdaFeed;
+            const safeVuelta = hasIsoPair ? item.fecha_vuelta : fbVueltaFeed;
+            // Construir siempre desde originIata/destIata actuales para no heredar URLs de otro origen
+            const gfUrl = hasIsoPair
+              ? `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeIda}%20through%20${safeVuelta}${paxGfSuffix}&hl=es&curr=${currFeedGf}`
+              : `https://www.google.com/travel/flights?q=Flights%20to%20${encDest}%20from%20${encOrig}${paxGfSuffix}&hl=es&curr=${currFeedGf}`;
             const kiwiUrl = hasIsoPair
-              ? `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${item.fecha_ida}&return=${item.fecha_vuelta}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`
-              : (item.kiwi_url || `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`);
-            const despegarUrl = hasIsoPair
-              ? `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${item.fecha_ida}/${item.fecha_vuelta}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`
-              : `https://www.despegar.com.ar/vuelos/${encOrig}/${encDest}`;
+              ? `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&departure=${safeIda}&return=${safeVuelta}&currency=${currFeedGf}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`
+              : `https://www.kiwi.com/deep?from=${encOrig}&to=${encDest}&currency=${currFeedGf}${kiwiPaxParams}&lang=es&affilid=${KIWI_AFFIL_ID}`;
+            const despegarUrl = `https://www.despegar.com.ar/shop/flights/results/roundtrip/${encOrig}/${encDest}/${safeIda}/${safeVuelta}/${adtForAirlines}/${bd.children}/${bd.infants}?from=SB`;
 
             return {
               ...item,
@@ -3946,12 +3979,16 @@
         const paxNum = bd.totalPax || parseInt(pax, 10) || 1;
         const isRound = flightSearchMode === 'roundtrip' && Boolean(safeReturnDate);
         const adtForAirlines = bd.adults + bd.youths;
-        const paxGfSuffix = (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1)
-          ? `%20for%20${adtForAirlines}%20adults${bd.children > 0 ? '%20' + bd.children + '%20children' : ''}${bd.infants > 0 ? '%20' + bd.infants + '%20infants' : ''}`
-          : '';
+        const paxGfParts = [];
+        if (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1) {
+          paxGfParts.push(`${adtForAirlines}%20${adtForAirlines === 1 ? 'adult' : 'adults'}`);
+          if (bd.children > 0) paxGfParts.push(`${bd.children}%20${bd.children === 1 ? 'child' : 'children'}`);
+          if (bd.infants > 0) paxGfParts.push(`${bd.infants}%20${bd.infants === 1 ? 'infant' : 'infants'}`);
+        }
+        const paxGfSuffix = paxGfParts.length > 0 ? `%20for%20${paxGfParts.join('%20')}` : '';
         const qGf = isRound
           ? `Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}%20through%20${safeReturnDate}${paxGfSuffix}`
-          : `Flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}${paxGfSuffix}`;
+          : `One%20way%20flights%20to%20${encDest}%20from%20${encOrig}%20on%20${safeDepartDate}${paxGfSuffix}`;
 
         const kiwiPaxParams = `&adults=${adtForAirlines}&children=${bd.children}&infants=${bd.infants}`;
         const exactUrls = {
@@ -4333,12 +4370,16 @@
 
         // Redirección directa únicamente si el usuario hizo clic explícito en los botones inferiores de metabuscadores
         if (metabuscador === 'google_flights') {
-          const paxGfSuffix = (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1)
-            ? `%20for%20${adtForAirlines}%20adults${bd.children > 0 ? '%20' + bd.children + '%20children' : ''}${bd.infants > 0 ? '%20' + bd.infants + '%20infants' : ''}`
-            : '';
+          const paxGfParts = [];
+          if (bd.children > 0 || bd.infants > 0 || adtForAirlines > 1) {
+            paxGfParts.push(`${adtForAirlines}%20${adtForAirlines === 1 ? 'adult' : 'adults'}`);
+            if (bd.children > 0) paxGfParts.push(`${bd.children}%20${bd.children === 1 ? 'child' : 'children'}`);
+            if (bd.infants > 0) paxGfParts.push(`${bd.infants}%20${bd.infants === 1 ? 'infant' : 'infants'}`);
+          }
+          const paxGfSuffix = paxGfParts.length > 0 ? `%20for%20${paxGfParts.join('%20')}` : '';
           const qParam = isRound && returnVal
             ? `Flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}%20through%20${returnVal}${paxGfSuffix}&hl=es`
-            : `Flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}${paxGfSuffix}&hl=es`;
+            : `One%20way%20flights%20to%20${encodeURIComponent(destIata)}%20from%20${encodeURIComponent(originIata)}%20on%20${departVal}${paxGfSuffix}&hl=es`;
           window.open(`https://www.google.com/travel/flights?q=${qParam}`, '_blank', 'noopener,noreferrer');
           return;
         } else if (metabuscador === 'kiwi') {
